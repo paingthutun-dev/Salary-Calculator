@@ -244,6 +244,33 @@
   body.dark #calEditOtWrap select, body.dark #calEditOt3Wrap select{background:transparent;}
   body.dark #calEditOtWrap select:focus, body.dark #calEditOt3Wrap select:focus{background:transparent;}
   body.dark input:focus, body.dark select:focus{border-color:#6EA8FE; background:#2A2A3E; box-shadow:0 0 0 3px rgba(110,168,254,.18);}
+  /* ===== Reading tab ===== */
+  .read-filters{display:flex; gap:8px; margin:12px 0 4px;}
+  .read-filter{flex:1; min-width:0; padding:9px 6px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--text); font-size:14px; font-weight:600; cursor:pointer; font-family:inherit;}
+  .read-filter.active{background:var(--blue); border-color:var(--blue); color:#fff;}
+  body.dark .read-filter.active{color:#0D0D16;}
+  body.premium .read-filter.active{color:#2E1A47;}
+  .read-today{border:1px solid var(--line); border-left:4px solid var(--blue); border-radius:12px; padding:12px; margin:2px 0 12px; background:var(--bg); cursor:pointer;}
+  .read-today .rd-today-lbl{font-size:12px; font-weight:700; color:var(--blue); margin-bottom:4px;}
+  .read-today h3{margin:0 0 6px; font-size:16px; color:var(--text);}
+  .read-today p{margin:0; font-size:14px; color:var(--muted); line-height:1.6; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;}
+  .read-progress{display:flex; align-items:center; gap:8px; font-size:13px; color:var(--muted);}
+  .read-progress strong{color:var(--text);}
+  .read-bar{flex:1; height:8px; border-radius:99px; background:var(--bg); border:1px solid var(--line); overflow:hidden;}
+  .read-bar > div{height:100%; background:var(--blue); width:0%; transition:width .3s ease;}
+  .read-item{display:flex; gap:10px; align-items:flex-start; width:100%; text-align:left; padding:12px 2px; border:0; border-bottom:1px solid var(--line); background:transparent; color:var(--text); cursor:pointer; font-family:inherit;}
+  .read-item:last-child{border-bottom:0;}
+  .read-item .rd-num{flex:none; width:26px; height:26px; border-radius:50%; background:var(--bg); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:var(--muted);}
+  .read-item.read .rd-num{background:var(--blue); border-color:var(--blue); color:#fff;}
+  body.dark .read-item.read .rd-num{color:#0D0D16;}
+  body.premium .read-item.read .rd-num{color:#2E1A47;}
+  .read-item .rd-t{flex:1; min-width:0;}
+  .read-item .rd-t b{display:block; font-size:15px; line-height:1.5; font-weight:600;}
+  .read-item .rd-t small{color:var(--muted); font-size:12px;}
+  .read-item .rd-check{flex:none; color:var(--blue); font-weight:700; font-size:15px;}
+  .read-article h3{margin:10px 0 4px; font-size:18px; color:var(--text);}
+  .read-article .rd-cat{font-size:12px; color:var(--muted); margin-bottom:12px;}
+  .read-article p{font-size:15px; line-height:1.9; color:var(--text); margin:0 0 14px;}
   @media print{
     body{background:#fff;}
     .wrap{display:none;}
@@ -311,6 +338,7 @@
         <button class="linkbtn" onclick="showSlip()" data-t="slipBtn">🧾 စလစ်</button>
         <button class="linkbtn" onclick="showExchange()" data-t="exBtn">💱 လဲလှယ်</button>
         <button class="linkbtn" onclick="showBudget()" data-t="bgBtn">💰 ဘတ်ဂျက်</button>
+        <button class="linkbtn" onclick="showReading()" data-t="readBtn">📖 စာဖတ်ရန်</button>
         <button class="linkbtn" onclick="shareApp()" id="shareBtn" data-t="shareBtn">📤 မျှဝေ</button>
         <button class="linkbtn" onclick="showSettings()" data-t="settingsBtn">⚙️</button>
       </div>
@@ -665,6 +693,28 @@
     </div>
   </div>
 
+  <!-- ===== Reading ===== -->
+  <div id="readingView" class="hidden">
+    <div class="topbar">
+      <h2 data-t="readTitle">စာဖတ်ရန်</h2>
+      <button class="linkbtn" onclick="showMain()" data-t="back">← ပြန်သွားမယ်</button>
+    </div>
+    <div class="card">
+      <div id="rdListWrap">
+        <div id="rdToday"></div>
+        <div class="read-progress"><span data-t="readProgress">ဖတ်ပြီးပြီ</span>&nbsp;<strong id="rdCount">0/30</strong><div class="read-bar"><div id="rdBarFill"></div></div></div>
+        <div class="read-filters" id="rdFilters">
+          <button type="button" class="read-filter active" data-rdfilter="all" onclick="rdSetFilter('all')" data-t="readAll">အားလုံး</button>
+          <button type="button" class="read-filter" data-rdfilter="ratha" onclick="rdSetFilter('ratha')" data-t="readRatha">ရသ</button>
+          <button type="button" class="read-filter" data-rdfilter="thuta" onclick="rdSetFilter('thuta')" data-t="readThuta">သုတ</button>
+        </div>
+        <p class="note" data-t="readTap">ဖတ်ရန် နှိပ်ပါ</p>
+        <div id="rdList"></div>
+      </div>
+      <div id="rdArticle" class="hidden"></div>
+    </div>
+  </div>
+
 </div>
 
 <div id="printArea"></div>
@@ -721,7 +771,7 @@
       sWage:'လုပ်အားခ — တစ်ရက်ဈေး', sOt:'နေ့စဉ်အချိန်ပို — တစ်နာရီဈေး', sOt3:'OT*3 — တစ်နာရီဈေး', sHoliday:'အားလပ်ရက်အချိန်ပို — တစ်ရက်ဈေး', sPh:'အစိုးရပိတ်ရက် — တစ်ရက်ဈေး', sOtMeal:'OT ထမင်းစရိတ် — တစ်ရက်ဈေး',
       sMeal:'ထမင်းစရိတ် — တစ်ရက်ဈေး', sTrans:'ခရီးစရိတ် — တစ်ရက်ဈေး',
       sAttend:'ရက်မှန်ကြေး — တစ်လစာ', sIns:'အာမခံကြေး — တစ်လစာ',
-      recordMode:'ထည့်သွင်းနည်း', modeCalendar:'ပြက္ခဒိန်', modeCalculator:'တွက်စက်', themeTitle:'Theme', themeDefault:'ပုံမှန်', themeHalloween:'Halloween 🎃', themeThadingyut:'သီတင်းကျွတ် 🪔', themeThingyan:'သင်္ကြန် 💦🌼', themePremium:'Purple Love 💜', themeDark:'အမှောင် 🌙', exBtn:'💱 လဲလှယ်', bgBtn:'💰 ဘတ်ဂျက်', bgTitle:'ဘတ်ဂျက်', bgIncome:'လဝင်ငွေ', bgExpTitle:'နေ့စဉ် သုံးငွေ', bgDayExp:'ဒီနေ့ သုံးငွေ', bgTapHint:'ရက်ကို နှိပ်ပြီး အဲဒီနေ့ သုံးငွေ ထည့်ပါ။', bgMonthlyExp:'တစ်လ သုံးငွေ', bgRemaining:'ကျန်ငွေ', bgDailyBudget:'နေ့စဉ် သုံးလို့ရငွေ', exTitle:'ငွေလဲလှယ်', exAmount:'ပမာဏ', exFrom:'မှ', exTo:'သို့', exSwap:'⇄ နေရာချင်း', exRefresh:'🔄 ဈေးနှုန်း အသစ်ယူမယ်', exCentral:'သတ်မှတ်ဈေး', exOffline:'အင်တာနက်မရှိလို့ နောက်ဆုံးသိမ်းထားတဲ့ ဈေးနဲ့ တွက်ပြထားတယ်။', exNoRate:'ဈေးနှုန်း မရှိသေးဘူး — အင်တာနက် ဖွင့်ပြီး Refresh နှိပ်ပါ။', exAttr:'Rates by ExchangeRate-API', exUpdated:'နောက်ဆုံး update', shareBtn:'📤 မျှဝေ', shareText:'လစာတွက်စက် — ရက်မှန်ကြေး၊ OT၊ အားလပ်ရက်အပါအဝင် လစာကို အလွယ်တွက်လို့ရတယ်။ Free, login မလို, offline ရတယ်။', shareCopied:'ကူးပြီးပြီ', shareCopyManually:'လင့်ခ်ကို ကူးယူပါ', recTitle:'နေ့စဉ်မှတ်တမ်း',
+      recordMode:'ထည့်သွင်းနည်း', modeCalendar:'ပြက္ခဒိန်', modeCalculator:'တွက်စက်', themeTitle:'Theme', themeDefault:'ပုံမှန်', themeHalloween:'Halloween 🎃', themeThadingyut:'သီတင်းကျွတ် 🪔', themeThingyan:'သင်္ကြန် 💦🌼', themePremium:'Purple Love 💜', themeDark:'အမှောင် 🌙', exBtn:'💱 လဲလှယ်', bgBtn:'💰 ဘတ်ဂျက်', readBtn:'📖 စာဖတ်ရန်', readTitle:'စာဖတ်ရန်', readToday:'ဒီနေ့စာ', readAll:'အားလုံး', readRatha:'ရသ', readThuta:'သုတ', readMark:'✓ ဖတ်ပြီးပြီ မှတ်မယ်', readMarked:'✓ ဖတ်ပြီးပြီ', readProgress:'ဖတ်ပြီးပြီ', readMins:'၂ မိနစ်', readTap:'ဖတ်ရန် နှိပ်ပါ', bgTitle:'ဘတ်ဂျက်', bgIncome:'လဝင်ငွေ', bgExpTitle:'နေ့စဉ် သုံးငွေ', bgDayExp:'ဒီနေ့ သုံးငွေ', bgTapHint:'ရက်ကို နှိပ်ပြီး အဲဒီနေ့ သုံးငွေ ထည့်ပါ။', bgMonthlyExp:'တစ်လ သုံးငွေ', bgRemaining:'ကျန်ငွေ', bgDailyBudget:'နေ့စဉ် သုံးလို့ရငွေ', exTitle:'ငွေလဲလှယ်', exAmount:'ပမာဏ', exFrom:'မှ', exTo:'သို့', exSwap:'⇄ နေရာချင်း', exRefresh:'🔄 ဈေးနှုန်း အသစ်ယူမယ်', exCentral:'သတ်မှတ်ဈေး', exOffline:'အင်တာနက်မရှိလို့ နောက်ဆုံးသိမ်းထားတဲ့ ဈေးနဲ့ တွက်ပြထားတယ်။', exNoRate:'ဈေးနှုန်း မရှိသေးဘူး — အင်တာနက် ဖွင့်ပြီး Refresh နှိပ်ပါ။', exAttr:'Rates by ExchangeRate-API', exUpdated:'နောက်ဆုံး update', shareBtn:'📤 မျှဝေ', shareText:'လစာတွက်စက် — ရက်မှန်ကြေး၊ OT၊ အားလပ်ရက်အပါအဝင် လစာကို အလွယ်တွက်လို့ရတယ်။ Free, login မလို, offline ရတယ်။', shareCopied:'ကူးပြီးပြီ', shareCopyManually:'လင့်ခ်ကို ကူးယူပါ', recTitle:'နေ့စဉ်မှတ်တမ်း',
       recColDate:'ရက်စွဲ', recColWork:'အလုပ်ဆင်း', recColHol:'အားလပ်ရက် အလုပ်ဆင်း', recColPh:'နားရက်', recColOt:'OT နာရီ',
       recWorked:'အလုပ်ဆင်းရက်', recOt:'OT နာရီ စုစုပေါင်း', recHol:'အားလပ်ရက်အချိန်ပို (ရက်)', recOtMeal:'OT လုပ်တဲ့ ရက်', recPh:'အစိုးရပိတ်ရက် (ရက်)',
       recClear:'ဒီလရဲ့ မှတ်တမ်း ရှင်းမယ်', recClearConfirm:'ဒီလရဲ့ မှတ်တမ်းအားလုံး ဖျက်မှာလား?', personAdd:'＋ လူထပ်ထည့်မယ်', personDefault:'လူ', personNamePrompt:'နာမည်ထည့်ပါ', personDeleteConfirm:'{name} ရဲ့ မှတ်တမ်းအားလုံး ဖျက်မလား?', splashChecking:'Update စစ်နေသည်…', splashUptoDate:'နောက်ဆုံးဗားရှင်း ဖြစ်နေသည် ✓', splashUpdateAvail:'Update အသစ် ရှိသည်', splashOffline:'Offline — သိမ်းထားတဲ့ ဗားရှင်းကို သုံးနေသည်', splashWhatsNew:'အသစ်ပါဝင်တာများ', splashTap:'ဆက်ရန် နှိပ်ပါ', splashUpdateBtn:'အခု Update လုပ်မယ်', splashContinue:'ဆက်သွားမယ်', aboutTitle:'အကြောင်း', ratesBtn:'ဈေးနှုန်းများ', ratesTitle:'ဈေးနှုန်းများ', aboutVersion:'ဗားရှင်း', aboutContact:'ဆက်သွယ်ရန်', aboutCheck:'Update စစ်မယ်',
@@ -756,7 +806,7 @@
       sWage:'Daily Wage — per day', sOt:'Daily OT — per hour', sOt3:'OT*3 — per hour', sHoliday:'Holiday OT — per day', sPh:'Public Holiday — per day', sOtMeal:'OT Meal Allowance — per OT day',
       sMeal:'Meal Allowance — per day', sTrans:'Transportation Allowance — per day',
       sAttend:'Attendance Bonus — per month', sIns:'Insurance Fee — per month',
-      recordMode:'Entry Method', modeCalendar:'Calendar', modeCalculator:'Calculator', themeTitle:'Theme', themeDefault:'Default', themeHalloween:'Halloween 🎃', themeThadingyut:'Thadingyut 🪔', themeThingyan:'Thingyan 💦🌼', themePremium:'Purple Love 💜', themeDark:'Dark 🌙', exBtn:'💱 Exchange', bgBtn:'💰 Budget', bgTitle:'Budget', bgIncome:'Monthly income', bgExpTitle:'Daily expenses', bgDayExp:"Today's expense", bgTapHint:"Tap a day to enter that day's expense.", bgMonthlyExp:'Monthly expense', bgRemaining:'Remaining', bgDailyBudget:'Daily budget', exTitle:'Currency Exchange', exAmount:'Amount', exFrom:'From', exTo:'To', exSwap:'⇄ Swap', exRefresh:'🔄 Refresh rates', exCentral:'set rate', exOffline:'No internet — showing the last saved rate.', exNoRate:'No rate yet — connect to the internet and tap Refresh.', exAttr:'Rates by ExchangeRate-API', exUpdated:'Last updated', shareBtn:'📤 Share', shareText:'Salary Calculator — easily calculate your salary including attendance bonus, OT and holidays. Free, no login, works offline.', shareCopied:'Copied', shareCopyManually:'Copy the link', recTitle:'Daily Record',
+      recordMode:'Entry Method', modeCalendar:'Calendar', modeCalculator:'Calculator', themeTitle:'Theme', themeDefault:'Default', themeHalloween:'Halloween 🎃', themeThadingyut:'Thadingyut 🪔', themeThingyan:'Thingyan 💦🌼', themePremium:'Purple Love 💜', themeDark:'Dark 🌙', exBtn:'💱 Exchange', bgBtn:'💰 Budget', readBtn:'📖 Reading', readTitle:'Reading', readToday:"Today's pick", readAll:'All', readRatha:'Literary', readThuta:'Practical', readMark:'✓ Mark as read', readMarked:'✓ Read', readProgress:'Read', readMins:'2 min', readTap:'Tap to read', bgTitle:'Budget', bgIncome:'Monthly income', bgExpTitle:'Daily expenses', bgDayExp:"Today's expense", bgTapHint:"Tap a day to enter that day's expense.", bgMonthlyExp:'Monthly expense', bgRemaining:'Remaining', bgDailyBudget:'Daily budget', exTitle:'Currency Exchange', exAmount:'Amount', exFrom:'From', exTo:'To', exSwap:'⇄ Swap', exRefresh:'🔄 Refresh rates', exCentral:'set rate', exOffline:'No internet — showing the last saved rate.', exNoRate:'No rate yet — connect to the internet and tap Refresh.', exAttr:'Rates by ExchangeRate-API', exUpdated:'Last updated', shareBtn:'📤 Share', shareText:'Salary Calculator — easily calculate your salary including attendance bonus, OT and holidays. Free, no login, works offline.', shareCopied:'Copied', shareCopyManually:'Copy the link', recTitle:'Daily Record',
       recColDate:'Date', recColWork:'Worked', recColHol:'Holiday OT', recColPh:'Public Holiday', recColOt:'OT Hours',
       recWorked:'Worked Days', recOt:'Total OT Hours', recHol:'Holiday OT Days', recOtMeal:'OT Days', recPh:'Public Holiday Days',
       recClear:'Clear This Month', recClearConfirm:'Clear all records for this month?', personAdd:'＋ Add person', personDefault:'Person', personNamePrompt:'Enter a name', personDeleteConfirm:'Delete all records for {name}?', splashChecking:'Checking for updates…', splashUptoDate:'Up to date ✓', splashUpdateAvail:'Update available', splashOffline:'Offline — using saved version', splashWhatsNew:"What's new", splashTap:'Tap to continue', splashUpdateBtn:'Update now', splashContinue:'Continue', aboutTitle:'About', ratesBtn:'Rates', ratesTitle:'Rates', aboutVersion:'Version', aboutContact:'Contact', aboutCheck:'Check for updates',
@@ -791,7 +841,7 @@
       sWage:'日薪 — 每天', sOt:'每日加班 — 每小时', sOt3:'OT*3 — 每小时', sHoliday:'假日加班 — 每天', sPh:'公共假日 — 每天', sOtMeal:'加班餐补 — 每天',
       sMeal:'餐补 — 每天', sTrans:'交通补贴 — 每天',
       sAttend:'全勤奖 — 每月', sIns:'保险费 — 每月',
-      recordMode:'输入方式', modeCalendar:'日历', modeCalculator:'计算器', themeTitle:'主题', themeDefault:'默认', themeHalloween:'万圣节 🎃', themeThadingyut:'点灯节 🪔', themeThingyan:'泼水节 💦🌼', themePremium:'Purple Love 💜', themeDark:'深色 🌙', exBtn:'💱 换算', bgBtn:'💰 预算', bgTitle:'预算', bgIncome:'月收入', bgExpTitle:'每日支出', bgDayExp:'当日支出', bgTapHint:'点一天输入当天的支出。', bgMonthlyExp:'每月支出', bgRemaining:'剩余', bgDailyBudget:'每日预算', exTitle:'货币换算', exAmount:'金额', exFrom:'从', exTo:'到', exSwap:'⇄ 互换', exRefresh:'🔄 更新汇率', exCentral:'设定汇率', exOffline:'无网络 — 显示上次保存的汇率。', exNoRate:'暂无汇率 — 请联网后点击刷新。', exAttr:'Rates by ExchangeRate-API', exUpdated:'最后更新', shareBtn:'📤 分享', shareText:'工资计算器 — 轻松计算包含全勤奖、加班和假期的工资。免费、无需登录、可离线使用。', shareCopied:'已复制', shareCopyManually:'复制链接', recTitle:'每日记录',
+      recordMode:'输入方式', modeCalendar:'日历', modeCalculator:'计算器', themeTitle:'主题', themeDefault:'默认', themeHalloween:'万圣节 🎃', themeThadingyut:'点灯节 🪔', themeThingyan:'泼水节 💦🌼', themePremium:'Purple Love 💜', themeDark:'深色 🌙', exBtn:'💱 换算', bgBtn:'💰 预算', readBtn:'📖 阅读', readTitle:'阅读', readToday:'今日推荐', readAll:'全部', readRatha:'文学', readThuta:'知识', readMark:'✓ 标记已读', readMarked:'✓ 已读', readProgress:'已读', readMins:'2 分钟', readTap:'点击阅读', bgTitle:'预算', bgIncome:'月收入', bgExpTitle:'每日支出', bgDayExp:'当日支出', bgTapHint:'点一天输入当天的支出。', bgMonthlyExp:'每月支出', bgRemaining:'剩余', bgDailyBudget:'每日预算', exTitle:'货币换算', exAmount:'金额', exFrom:'从', exTo:'到', exSwap:'⇄ 互换', exRefresh:'🔄 更新汇率', exCentral:'设定汇率', exOffline:'无网络 — 显示上次保存的汇率。', exNoRate:'暂无汇率 — 请联网后点击刷新。', exAttr:'Rates by ExchangeRate-API', exUpdated:'最后更新', shareBtn:'📤 分享', shareText:'工资计算器 — 轻松计算包含全勤奖、加班和假期的工资。免费、无需登录、可离线使用。', shareCopied:'已复制', shareCopyManually:'复制链接', recTitle:'每日记录',
       recColDate:'日期', recColWork:'出勤', recColHol:'假日', recColPh:'公共假日', recColOt:'加班小时',
       recWorked:'出勤天数', recOt:'加班总小时', recHol:'假日加班天数', recOtMeal:'加班天数', recPh:'公共假日天数',
       recClear:'清除本月记录', recClearConfirm:'确定清除本月所有记录吗？', personAdd:'＋ 添加人员', personDefault:'人员', personNamePrompt:'输入姓名', personDeleteConfirm:'删除 {name} 的所有记录吗？', splashChecking:'正在检查更新…', splashUptoDate:'已是最新版本 ✓', splashUpdateAvail:'有新版本', splashOffline:'离线 — 使用已保存版本', splashWhatsNew:'更新内容', splashTap:'点击继续', splashUpdateBtn:'立即更新', splashContinue:'继续', aboutTitle:'关于', ratesBtn:'费率', ratesTitle:'费率', aboutVersion:'版本', aboutContact:'联系方式', aboutCheck:'检查更新',
@@ -826,7 +876,7 @@
       sWage:'ค่าจ้าง — ต่อวัน', sOt:'โอทีรายวัน — ต่อชั่วโมง', sOt3:'OT*3 — ต่อชั่วโมง', sHoliday:'โอทีวันหยุด — ต่อวัน', sPh:'วันหยุดนักขัตฤกษ์ — ต่อวัน', sOtMeal:'ค่าอาหารโอที — ต่อวันโอที',
       sMeal:'ค่าอาหาร — ต่อวัน', sTrans:'ค่าเดินทาง — ต่อวัน',
       sAttend:'เบี้ยขยัน — ต่อเดือน', sIns:'ประกันสังคม — ต่อเดือน',
-      recordMode:'วิธีกรอกข้อมูล', modeCalendar:'ปฏิทิน', modeCalculator:'เครื่องคิดเลข', themeTitle:'ธีม', themeDefault:'ปกติ', themeHalloween:'ฮาโลวีน 🎃', themeThadingyut:'Thadingyut 🪔', themeThingyan:'สงกรานต์ 💦🌼', themePremium:'Purple Love 💜', themeDark:'มืด 🌙', exBtn:'💱 แลกเปลี่ยน', bgBtn:'💰 งบประมาณ', bgTitle:'งบประมาณ', bgIncome:'รายได้ต่อเดือน', bgExpTitle:'ค่าใช้จ่ายรายวัน', bgDayExp:'ค่าใช้จ่ายวันนี้', bgTapHint:'แตะวันที่เพื่อกรอกค่าใช้จ่ายของวันนั้น', bgMonthlyExp:'ค่าใช้จ่ายต่อเดือน', bgRemaining:'คงเหลือ', bgDailyBudget:'งบรายวัน', exTitle:'แลกเปลี่ยนเงิน', exAmount:'จำนวน', exFrom:'จาก', exTo:'เป็น', exSwap:'⇄ สลับ', exRefresh:'🔄 อัปเดตอัตรา', exCentral:'อัตราที่กำหนด', exOffline:'ไม่มีอินเทอร์เน็ต — แสดงอัตราที่บันทึกไว้ล่าสุด', exNoRate:'ยังไม่มีอัตรา — เชื่อมต่ออินเทอร์เน็ตแล้วกดรีเฟรช', exAttr:'Rates by ExchangeRate-API', exUpdated:'อัปเดตล่าสุด', shareBtn:'📤 แชร์', shareText:'เครื่องคำนวณเงินเดือน — คำนวณเงินเดือนรวมเบี้ยขยัน โอที และวันหยุดได้อย่างง่ายดาย ฟรี ไม่ต้องล็อกอิน ใช้งานออฟไลน์ได้', shareCopied:'คัดลอกแล้ว', shareCopyManually:'คัดลอกลิงก์', recTitle:'บันทึกประจำวัน',
+      recordMode:'วิธีกรอกข้อมูล', modeCalendar:'ปฏิทิน', modeCalculator:'เครื่องคิดเลข', themeTitle:'ธีม', themeDefault:'ปกติ', themeHalloween:'ฮาโลวีน 🎃', themeThadingyut:'Thadingyut 🪔', themeThingyan:'สงกรานต์ 💦🌼', themePremium:'Purple Love 💜', themeDark:'มืด 🌙', exBtn:'💱 แลกเปลี่ยน', bgBtn:'💰 งบประมาณ', readBtn:'📖 อ่านหนังสือ', readTitle:'อ่านหนังสือ', readToday:'บทความวันนี้', readAll:'ทั้งหมด', readRatha:'วรรณกรรม', readThuta:'ความรู้', readMark:'✓ ทำเครื่องหมายว่าอ่านแล้ว', readMarked:'✓ อ่านแล้ว', readProgress:'อ่านแล้ว', readMins:'2 นาที', readTap:'แตะเพื่ออ่าน', bgTitle:'งบประมาณ', bgIncome:'รายได้ต่อเดือน', bgExpTitle:'ค่าใช้จ่ายรายวัน', bgDayExp:'ค่าใช้จ่ายวันนี้', bgTapHint:'แตะวันที่เพื่อกรอกค่าใช้จ่ายของวันนั้น', bgMonthlyExp:'ค่าใช้จ่ายต่อเดือน', bgRemaining:'คงเหลือ', bgDailyBudget:'งบรายวัน', exTitle:'แลกเปลี่ยนเงิน', exAmount:'จำนวน', exFrom:'จาก', exTo:'เป็น', exSwap:'⇄ สลับ', exRefresh:'🔄 อัปเดตอัตรา', exCentral:'อัตราที่กำหนด', exOffline:'ไม่มีอินเทอร์เน็ต — แสดงอัตราที่บันทึกไว้ล่าสุด', exNoRate:'ยังไม่มีอัตรา — เชื่อมต่ออินเทอร์เน็ตแล้วกดรีเฟรช', exAttr:'Rates by ExchangeRate-API', exUpdated:'อัปเดตล่าสุด', shareBtn:'📤 แชร์', shareText:'เครื่องคำนวณเงินเดือน — คำนวณเงินเดือนรวมเบี้ยขยัน โอที และวันหยุดได้อย่างง่ายดาย ฟรี ไม่ต้องล็อกอิน ใช้งานออฟไลน์ได้', shareCopied:'คัดลอกแล้ว', shareCopyManually:'คัดลอกลิงก์', recTitle:'บันทึกประจำวัน',
       recColDate:'วันที่', recColWork:'มาทำงาน', recColHol:'โอทีวันหยุด', recColPh:'วันหยุดนักขัตฤกษ์', recColOt:'ชั่วโมงโอที',
       recWorked:'วันทำงาน', recOt:'ชั่วโมงโอทีรวม', recHol:'วันโอทีวันหยุด', recOtMeal:'วันโอที', recPh:'วันหยุดนักขัตฤกษ์',
       recClear:'ล้างบันทึกเดือนนี้', recClearConfirm:'ล้างบันทึกทั้งหมดของเดือนนี้ใช่ไหม?', personAdd:'＋ เพิ่มบุคคล', personDefault:'บุคคล', personNamePrompt:'ใส่ชื่อ', personDeleteConfirm:'ลบระเบียนทั้งหมดของ {name} หรือไม่?', splashChecking:'กำลังตรวจสอบอัปเดต…', splashUptoDate:'เป็นเวอร์ชันล่าสุดแล้ว ✓', splashUpdateAvail:'มีอัปเดตใหม่', splashOffline:'ออฟไลน์ — ใช้เวอร์ชันที่บันทึกไว้', splashWhatsNew:'มีอะไรใหม่', splashTap:'แตะเพื่อดำเนินการต่อ', splashUpdateBtn:'อัปเดตตอนนี้', splashContinue:'ดำเนินการต่อ', aboutTitle:'เกี่ยวกับ', ratesBtn:'อัตรา', ratesTitle:'อัตรา', aboutVersion:'เวอร์ชัน', aboutContact:'ติดต่อ', aboutCheck:'ตรวจสอบอัปเดต',
@@ -911,6 +961,7 @@
     S.lang = lang; persist(); applyLang();
     bannerIdx = -1; showBanner();
     if(S.recordMode) renderRecord(); else calc();
+    if(!document.getElementById('readingView').classList.contains('hidden')) renderReading();
   }
 
   function calc(){
@@ -1471,11 +1522,16 @@
     calc();
     document.getElementById('days').focus();
   }
-  function showSettings(){ fillSettings(); document.getElementById('mainView').classList.add('hidden'); document.getElementById('slipView').classList.add('hidden'); document.getElementById('aboutView').classList.add('hidden'); document.getElementById('ratesView').classList.add('hidden'); document.getElementById('exchangeView').classList.add('hidden'); document.getElementById('budgetView').classList.add('hidden'); document.getElementById('settingsView').classList.remove('hidden'); window.scrollTo(0,0); }
-  function showMain(){ document.getElementById('settingsView').classList.add('hidden'); document.getElementById('slipView').classList.add('hidden'); document.getElementById('aboutView').classList.add('hidden'); document.getElementById('ratesView').classList.add('hidden'); document.getElementById('exchangeView').classList.add('hidden'); document.getElementById('budgetView').classList.add('hidden'); document.getElementById('mainView').classList.remove('hidden'); calc(); window.scrollTo(0,0); }
-  function showSlip(){ calc(); document.getElementById('mainView').classList.add('hidden'); document.getElementById('settingsView').classList.add('hidden'); document.getElementById('aboutView').classList.add('hidden'); document.getElementById('ratesView').classList.add('hidden'); document.getElementById('exchangeView').classList.add('hidden'); document.getElementById('budgetView').classList.add('hidden'); document.getElementById('slipView').classList.remove('hidden'); window.scrollTo(0,0); }
-  function showAbout(){ document.getElementById('mainView').classList.add('hidden'); document.getElementById('settingsView').classList.add('hidden'); document.getElementById('slipView').classList.add('hidden'); document.getElementById('ratesView').classList.add('hidden'); document.getElementById('exchangeView').classList.add('hidden'); document.getElementById('budgetView').classList.add('hidden'); document.getElementById('aboutView').classList.remove('hidden'); window.scrollTo(0,0); }
-  function showRates(){ document.getElementById('mainView').classList.add('hidden'); document.getElementById('settingsView').classList.add('hidden'); document.getElementById('slipView').classList.add('hidden'); document.getElementById('aboutView').classList.add('hidden'); document.getElementById('exchangeView').classList.add('hidden'); document.getElementById('budgetView').classList.add('hidden'); document.getElementById('ratesView').classList.remove('hidden'); window.scrollTo(0,0); }
+  function showSettings(){ fillSettings(); document.getElementById('mainView').classList.add('hidden'); document.getElementById('slipView').classList.add('hidden'); document.getElementById('aboutView').classList.add('hidden'); document.getElementById('ratesView').classList.add('hidden'); document.getElementById('exchangeView').classList.add('hidden'); document.getElementById('budgetView').classList.add('hidden');
+    document.getElementById('readingView').classList.add('hidden'); document.getElementById('settingsView').classList.remove('hidden'); window.scrollTo(0,0); }
+  function showMain(){ document.getElementById('settingsView').classList.add('hidden'); document.getElementById('slipView').classList.add('hidden'); document.getElementById('aboutView').classList.add('hidden'); document.getElementById('ratesView').classList.add('hidden'); document.getElementById('exchangeView').classList.add('hidden'); document.getElementById('budgetView').classList.add('hidden');
+    document.getElementById('readingView').classList.add('hidden'); document.getElementById('mainView').classList.remove('hidden'); calc(); window.scrollTo(0,0); }
+  function showSlip(){ calc(); document.getElementById('mainView').classList.add('hidden'); document.getElementById('settingsView').classList.add('hidden'); document.getElementById('aboutView').classList.add('hidden'); document.getElementById('ratesView').classList.add('hidden'); document.getElementById('exchangeView').classList.add('hidden'); document.getElementById('budgetView').classList.add('hidden');
+    document.getElementById('readingView').classList.add('hidden'); document.getElementById('slipView').classList.remove('hidden'); window.scrollTo(0,0); }
+  function showAbout(){ document.getElementById('mainView').classList.add('hidden'); document.getElementById('settingsView').classList.add('hidden'); document.getElementById('slipView').classList.add('hidden'); document.getElementById('ratesView').classList.add('hidden'); document.getElementById('exchangeView').classList.add('hidden'); document.getElementById('budgetView').classList.add('hidden');
+    document.getElementById('readingView').classList.add('hidden'); document.getElementById('aboutView').classList.remove('hidden'); window.scrollTo(0,0); }
+  function showRates(){ document.getElementById('mainView').classList.add('hidden'); document.getElementById('settingsView').classList.add('hidden'); document.getElementById('slipView').classList.add('hidden'); document.getElementById('aboutView').classList.add('hidden'); document.getElementById('exchangeView').classList.add('hidden'); document.getElementById('budgetView').classList.add('hidden');
+    document.getElementById('readingView').classList.add('hidden'); document.getElementById('ratesView').classList.remove('hidden'); window.scrollTo(0,0); }
   /* ===== Exchange ===== */
   const EX_KEY = 'salaryCalcExchange.v1';
   let EX = (function(){
@@ -1597,6 +1653,7 @@
     document.getElementById('aboutView').classList.add('hidden');
     document.getElementById('ratesView').classList.add('hidden');
     document.getElementById('budgetView').classList.add('hidden');
+    document.getElementById('readingView').classList.add('hidden');
     document.getElementById('exchangeView').classList.remove('hidden');
     exPairChanged();
     fetchCentral();
@@ -1718,9 +1775,102 @@
     document.getElementById('ratesView').classList.add('hidden');
     document.getElementById('exchangeView').classList.add('hidden');
     document.getElementById('budgetView').classList.remove('hidden');
+    document.getElementById('readingView').classList.add('hidden');
     document.getElementById('bgIncome').value = BG.income ? BG.income : '';
     renderBgCal();
     renderBg();
+    window.scrollTo(0, 0);
+  }
+  /* ===== Reading tab (စာဖတ်ရန်) — articles embedded, read state local-only ===== */
+  const RD_KEY = 'salaryCalcReading.v1';
+  const READING_ARTICLES = [{"id": 1, "cat": "ratha", "title": "မနက်ခင်းတစ်ခု", "body": ["မနက်ခင်း ငါးနာရီခွဲ။ လမ်းပေါ်မှာ လူမရှိသေးဘူး။ လက်ဖက်ရည်ဆိုင်က မီးလင်းလာပြီ၊ ရေနွေးအိုးသံက တိုးတိုးလေး ကြားရတယ်။", "ဒီအချိန်လေးက တစ်နေ့တာရဲ့ အငြိမ်ဆုံးအချိန်ပဲ။ ဘာမှ မဖြစ်သေးဘူး၊ ဘာမှ မပျက်သေးဘူး။ မနက်ဖြန် ဘာဖြစ်မယ်ဆိုတာ ဘယ်သူမှ မသိဘူး — ဒါပေမဲ့ ဒီနေ့ကတော့ ကိုယ့်လက်ထဲမှာ ရှိတယ်။", "လူအများစုက မနက်ခင်းကို အလုပ်သွားဖို့ ပြင်ဆင်ချိန်လို့ပဲ မြင်ကြတယ်။ တကယ်တော့ မနက်ခင်းဟာ ကိုယ့်အတွက်ကိုယ် ပေးတဲ့ လက်ဆောင်တစ်ခုပါ။ ငါးမိနစ်လောက် ထိုင်ပြီး ဘာမှ မလုပ်ဘဲ နေကြည့်ပါ။ တစ်နေ့လုံး အလုပ်လုပ်ဖို့ အားအင်က အဲဒီ ငါးမိနစ်ထဲက လာတာပါ။"]}, {"id": 2, "cat": "ratha", "title": "အိမ်ပြန်လမ်း", "body": ["အလုပ်ဆင်းချိန်မှာ လမ်းက ကြာတယ်။ ကားတွေ ပိတ်တယ်၊ လူတွေ များတယ်။ ဒါပေမဲ့ အိမ်ရောက်ခါနီးလေ၊ ခြေလှမ်းက မြန်လာလေပဲ။", "အိမ်ဆိုတာ အဆောက်အအုံတစ်ခုထက် ပိုတယ်။ ကိုယ်ပင်ပန်းတာကို ချွတ်ချထားလို့ရတဲ့ နေရာ၊ ဘယ်သူမှ ကိုယ့်ကို ဘာမှ မတောင်းတဲ့ နေရာ။ တံခါးဖွင့်လိုက်တာနဲ့ တစ်နေ့တာရဲ့ အလေးအပင်တွေ တစ်ဝက်လောက် ကျသွားတယ်။", "တချို့ရက်တွေမှာ အိမ်ပြန်လမ်းက ရှည်တယ်။ တချို့ရက်တွေမှာ တိုတယ်။ ဒါပေမဲ့ ပြန်စရာအိမ်တစ်လုံး ရှိတာကိုက ကံကောင်းခြင်းတစ်မျိုးပါ။ ဒီနေ့ အိမ်ရောက်ရင် ဖုန်းကို ခဏချပြီး အိမ်ကလူတွေနဲ့ စကားနည်းနည်း ပြောကြည့်ပါ။"]}, {"id": 3, "cat": "ratha", "title": "မိုးရွာတဲ့ည", "body": ["မိုးရွာတဲ့ညမှာ လူတိုင်းက တစ်နေရာရာမှာ ခိုနေကြတယ်။ ဆိုင်အမိုးအောက်မှာ၊ ကားထဲမှာ၊ အိမ်ထဲမှာ။ မိုးသံက တညီတည်း ရွာနေတယ်။", "မိုးဟာ လူကို ရပ်တန့်စေတယ်။ အပြင်ထွက်လို့မရဘူး၊ ဘာမှ လုပ်လို့မရဘူး။ ဒါကြောင့်ပဲ မိုးရွာတဲ့ညဟာ စဉ်းစားဖို့ အကောင်းဆုံးအချိန်ဖြစ်တယ်။", "ဒီနေ့ ကိုယ်ဘာတွေ လုပ်ခဲ့လဲ။ ဘာတွေ မှားခဲ့လဲ။ မနက်ဖြန် ဘာကို အရင်ဆုံး လုပ်ချင်လဲ။ မိုးသံနားထောင်ရင်း ဒီမေးခွန်းတွေကို ဖြေးဖြေးချင်း မေးကြည့်ပါ။ အဖြေက ချက်ချင်းမလာလည်း ရတယ်။ မေးထားတာကိုက အစဖြစ်နေပြီ။"]}, {"id": 4, "cat": "ratha", "title": "အမေ့လက်ရာ", "body": ["အမေချက်တဲ့ ဟင်းက အရသာထူးပြီး ကောင်းနေလို့ မဟုတ်ဘူး။ ကိုယ်ငယ်ငယ်က စားခဲ့တဲ့ အရသာနဲ့ တူလို့ပါ။", "လူတွေက အစားအသောက်ကို အရသာနဲ့ပဲ မှတ်ကြတာ မဟုတ်ဘူး။ ဘယ်သူနဲ့ စားခဲ့လဲ၊ ဘယ်အချိန်မှာ စားခဲ့လဲ ဆိုတာနဲ့ပါ မှတ်ကြတယ်။ အမေ့လက်ရာဟာ အဲဒီမှတ်ဉာဏ်တွေ အားလုံးကို တစ်ခါတည်း ပြန်ခေါ်လာပေးတယ်။", "ဒီနေ့ အမေကို ဖုန်းဆက်ကြည့်ပါ။ ဟင်းချက်နည်းကို မေးစရာ မလိုဘူး။ \"နေကောင်းလား\" လို့ပဲ မေးပါ။ အဲဒီစကားတစ်ခွန်းက အမေ့အတွက် ဟင်းတစ်ခွက်ထက် ပိုအရသာရှိတယ်။"]}, {"id": 5, "cat": "ratha", "title": "စောင့်ဆိုင်းခြင်း", "body": ["စောင့်ရတာကို ဘယ်သူမှ မကြိုက်ဘူး။ ကားစောင့်ရတာ၊ လစာစောင့်ရတာ၊ အဖြေစောင့်ရတာ — အားလုံးက စိတ်ပျက်စရာပဲ။", "ဒါပေမဲ့ စောင့်ဆိုင်းခြင်းမှာလည်း အလုပ်တစ်ခုရှိတယ်။ သစ်ပင်က အသီးသီးဖို့ စောင့်ရတယ်၊ မိုးရွာဖို့ တိမ်တွေ စုရတယ်။ အချိန်တန်မှ ဖြစ်တဲ့အရာတွေက အချိန်တန်မှ ဖြစ်တယ်။ အတင်းလုပ်ယူလို့ မရဘူး။", "စောင့်နေရတဲ့အချိန်မှာ ကိုယ်လုပ်နိုင်တာကို လုပ်ပါ။ စောင့်နေတဲ့ကိစ္စကို စဉ်းစားနေတာက အချိန်ဖြုန်းတာပဲ။ ကိုယ့်လက်ထဲရှိတာကို လုပ်နေရင်းနဲ့ စောင့်ပါ။ အချိန်တန်ရင် အဖြေက သူ့ဘာသာ ရောက်လာလိမ့်မယ်။"]}, {"id": 6, "cat": "ratha", "title": "ခရီးသည်တစ်ယောက်", "body": ["လမ်းမှာ လူစိမ်းတစ်ယောက်က ကိုယ့်ကို လမ်းညွှန်ပေးဖူးလား။ ဘာမှ မမျှော်လင့်ဘဲ ကူညီပေးဖူးလား။ အဲဒီအချိန်လေးတွေက သေးသေးလေးပေမယ့် မှတ်မိတယ်။", "ကြင်နာမှုဆိုတာ ကြီးကြီးမားမား လုပ်ရတာ မဟုတ်ဘူး။ တံခါးကို တစ်ယောက်အတွက် ခဏဖွင့်ပေးတာ၊ လမ်းမေးတဲ့သူကို စိတ်ရှည်ရှည် ပြောပြတာ၊ ဆိုင်လာတဲ့သူကို ပြုံးပြတာ — ဒါတွေအားလုံးက ကြင်နာမှုပဲ။", "ဒီနေ့ တစ်ယောက်ယောက်ကို သေးသေးလေး ကူညီကြည့်ပါ။ ကိုယ့်အတွက် ဘာမှ မကုန်ဘူး။ ဒါပေမဲ့ တစ်ဖက်လူအတွက်တော့ တစ်နေ့လုံး မှတ်မိနေမယ့် အချိန်လေး ဖြစ်သွားနိုင်တယ်။"]}, {"id": 7, "cat": "thuta", "title": "လစာရတာနဲ့ အရင်ဆုံး လုပ်ရမယ့် ၃ ခု", "body": ["လစာရတဲ့နေ့မှာ ပျော်တယ်။ ဒါပေမဲ့ ပျော်ပြီး သုံးပစ်လိုက်ရင် လလယ်မှာ ပြန်ခက်တယ်။ လစာရတာနဲ့ ဒီ ၃ ခုကို အရင်လုပ်ပါ။", "ပထမ — အကြွေး (ရှိရင်) နဲ့ မဖြစ်မနေ ပေးရမယ့် ငွေကို အရင်ဖယ်ပါ။ ဒုတိယ — စုမယ့်ငွေကို အရင်ဖယ်ပါ။ ကျန်တာကို သုံးတာ မဟုတ်ဘူး၊ စုမယ့်ငွေကို အရင်ဖယ်ပြီး ကျန်တာကို သုံးပါ။ အဲဒါမှ စုဖြစ်တယ်။ တတိယ — တစ်လစာ သုံးငွေကို ရက်နဲ့ စားပါ။ လစာကို ၃၀ နဲ့ စားပြီး တစ်ရက် ဘယ်လောက်သုံးလို့ရလဲ သိထားရင် လလယ်မှာ ငွေကုန်တာ နည်းသွားတယ်။", "ဒီ ၃ ခုကို လစာရတိုင်း လုပ်ပါ။ တစ်လ၊ နှစ်လဆို အကျင့်ဖြစ်သွားတယ်။"]}, {"id": 8, "cat": "thuta", "title": "နည်းနည်းချင်း ငွေစုနည်း", "body": ["ငွေစုဖို့ ငွေအများကြီး လိုတယ်လို့ ထင်နေလား။ မလိုဘူး။ နေ့တိုင်း နည်းနည်းလေး စုတာက အစပြုဖို့ လုံလောက်တယ်။", "ဥပမာ — တစ်နေ့ ၁,၀၀၀ ကျပ် (သို့) ၁၀ ဘတ် စုရင် တစ်လမှာ ၃၀,၀၀၀ ကျပ် (သို့) ၃၀၀ ဘတ် ဖြစ်တယ်။ တစ်နှစ်ဆို ၃၆၀,၀၀၀ ကျပ် (သို့) ၃,၆၀၀ ဘတ်။ မမြင်ရတဲ့ ငွေက တစ်နှစ်ကြာတော့ မြင်ရတယ်။", "အရေးကြီးတာက ပမာဏ မဟုတ်ဘူး၊ အကျင့်ပါ။ လစာရတာနဲ့ စုမယ့်ငွေကို သီးသန့်ဖယ်ထားပါ။ မျက်စိရှေ့မှာ မရှိတဲ့ ငွေက သုံးဖို့ ခက်တယ်။ ဒါက ငွေစုနည်း အရိုးရှင်းဆုံးပါပဲ။"]}, {"id": 9, "cat": "thuta", "title": "အိပ်ရေးဝအောင် အိပ်နည်း", "body": ["အိပ်ရေးမဝရင် တစ်နေ့လုံး ပင်ပန်းတယ်၊ စိတ်တိုလွယ်တယ်၊ အလုပ်မှားတယ်။ ဒါပေမဲ့ အိပ်ဖို့က အချိန်ရှိမှ အိပ်လို့ရတာပါ။", "ဒီ ၃ ချက်ကို စမ်းကြည့်ပါ။ တစ်ခု — အိပ်ရာမဝင်ခင် နာရီဝက်မှာ ဖုန်းကို ချထားပါ။ ဖုန်းမီးက ဦးနှောက်ကို နိုးနေစေတယ်။ နှစ်ခု — နေ့တိုင်း အချိန်တူ အိပ်ပြီး အချိန်တူ ထပါ။ ခန္ဓာကိုယ်က အချိန်မှန်ကို ကြိုက်တယ်။ သုံးခု — အိပ်ခန်းကို အေးပြီး မှောင်အောင် လုပ်ပါ။", "အိပ်ရေးဝတယ်ဆိုတာ ဇိမ်ခံတာ မဟုတ်ဘူး။ မနက်ဖြန် အလုပ်ကောင်းကောင်း လုပ်နိုင်ဖို့ အခြေခံလိုအပ်ချက်ပါ။"]}, {"id": 10, "cat": "thuta", "title": "ဖုန်းကို ကြာကြာခံအောင် ထိန်းသိမ်းနည်း", "body": ["ဖုန်းက ဈေးကြီးတယ်။ နည်းနည်းဂရုစိုက်ရင် နှစ်နဲ့ချီ သုံးလို့ရတယ်။", "ပထမ — ဘက်ထရီ ၂၀% အောက် မကျခင် အားသွင်းပါ၊ ၁၀၀% ပြည့်ပြီး ဆက်သွင်းထားတာကိုလည်း ရှောင်ပါ။ ဒုတိယ — ဖုန်းကို နေပူထဲမှာ မထားပါနဲ့၊ အပူက ဘက်ထရီကို အမြန်ဆုံး ပျက်စေတယ်။ တတိယ — သိုလှောင်မှု (storage) ပြည့်ခါနီးရင် မလိုတဲ့ ဓာတ်ပုံနဲ့ အက်ပ်တွေကို ရှင်းပါ။ ဖုန်းနှေးတာက အများအားဖြင့် storage ပြည့်လို့ပါ။", "ဖုန်းဆိုင်ပိုင်ရှင်တစ်ယောက်အနေနဲ့ ဒါတွေကို သိထားရင် ကိုယ့်ဖုန်းလည်း ခံတယ်၊ ဝယ်သူတွေကိုလည်း အကြံပေးလို့ရတယ်။"]}, {"id": 11, "cat": "thuta", "title": "အလုပ်မှာ ပင်ပန်းတဲ့အခါ", "body": ["ပင်ပန်းတယ်ဆိုတာ အလုပ်ကြိုးစားလို့ပါ။ ဒါပေမဲ့ ပင်ပန်းလွန်းရင် အလုပ်ကောင်းကောင်း မလုပ်နိုင်တော့ဘူး။", "ပင်ပန်းနေတဲ့အခါ ဒီလိုလုပ်ပါ။ တစ်ခု — ငါးမိနစ် နားပါ။ ရေသောက်ပါ၊ လမ်းလျှောက်ပါ၊ ပြတင်းပေါက်က ကြည့်ပါ။ ငါးမိနစ်နားတာက အချိန်ဖြုန်းတာ မဟုတ်ဘူး၊ အားပြန်ဖြည့်တာပါ။ နှစ်ခု — ဒီနေ့ ပြီးရမယ့် အရေးကြီးဆုံး တစ်ခုကိုပဲ ရွေးပါ။ အကုန်လုံး တစ်ပြိုင်တည်း လုပ်လို့မရဘူး။ သုံးခု — အလုပ်ပြီးရင် အလုပ်ကို အလုပ်မှာပဲ ထားခဲ့ပါ။ အိမ်ရောက်ရင် နားဖို့ အချိန်ပေးပါ။", "နားခြင်းက ပျင်းတာ မဟုတ်ဘူး။ နောက်နေ့ ဆက်လုပ်နိုင်ဖို့ လိုအပ်တဲ့ အစိတ်အပိုင်းပါ။"]}, {"id": 12, "cat": "thuta", "title": "အကြွေးမတင်အောင် နေနည်း", "body": ["အကြွေးက အစမှာ ပေါ့တယ်။ နည်းနည်းလေး ချေးတာ၊ နောက်မှ ပေးမယ်ဆိုတာ။ ဒါပေမဲ့ စုသွားရင် လေးတယ်။ အတိုးက တက်လာတယ်၊ စိတ်က ပူလာတယ်။", "အကြွေးမတင်အောင် ဒီ ၃ ချက်ကို မှတ်ပါ။ တစ်ခု — ဝင်ငွေထက် ပိုမသုံးပါနဲ့။ ပိုသုံးချင်တဲ့အခါ အဲဒီငွေ ဘယ်ကလာမလဲ အရင်မေးပါ။ နှစ်ခု — အရေးပေါ် ငွေကြေးအတွက် သီးသန့် နည်းနည်းစုထားပါ။ အရေးပေါ်ကိစ္စ ဖြစ်လာရင် ချေးစရာ မလိုတော့ဘူး။ သုံးခု — ချေးရမယ်ဆိုရင် ဘယ်တော့ ပြန်ပေးမလဲ၊ ဘယ်လို ပြန်ပေးမလဲ ဆိုတာကို အရင်ဆုံး ရေးချထားပါ။", "အကြွေးကင်းတဲ့ဘဝက ချမ်းသာတဲ့ဘဝထက် စိတ်အေးချမ်းတယ်။"]}, {"id": 13, "cat": "ratha", "title": "နေဝင်ချိန်", "body": ["နေဝင်ချိန်မှာ ကောင်းကင်က ပြောင်းသွားတယ်။ အနီရောင်၊ လိမ္မော်ရောင်၊ ပြီးတော့ ခရမ်းရောင် — ခဏလေးပဲ ခံတယ်၊ ဓာတ်ပုံရိုက်ဖို့ အချိန်တောင် မလုံလောက်ဘူး။", "လူတွေက နေဝင်ချိန်ကို ကြည့်ပြီး တစ်နေ့တာ ပြီးသွားပြီလို့ တွေးကြတယ်။ တကယ်တော့ နေဝင်ချိန်ဟာ အဆုံးမဟုတ်ဘူး၊ နားချိန်ပါ။ နေက မနက်ဖြန် ပြန်ထွက်လာမယ် — အဲဒါကို သိထားတာကိုက စိတ်အေးချမ်းစရာပါ။", "ဒီနေ့ နေဝင်ချိန်ကို ခဏလောက် ကြည့်ကြည့်ပါ။ ဘာမှ မလုပ်ဘဲ၊ ဖုန်းကို ခဏချထားပြီး။ တစ်နေ့တာမှာ ကိုယ်လုပ်ခဲ့တဲ့ အလုပ်တွေ အားလုံး ပြီးသွားပြီ — ကျန်တာကို မနက်ဖြန်မှ ဆက်လုပ်လို့ရတယ်။"]}, {"id": 14, "cat": "ratha", "title": "သူငယ်ချင်းဟောင်း", "body": ["သူငယ်ချင်းဟောင်းတစ်ယောက်ရဲ့ အသံကို ဖုန်းထဲမှာ ကြားလိုက်ရတဲ့အခါ၊ အချိန်က ရုတ်တရက် နောက်ပြန်သွားတယ်။ ကျောင်းတုန်းက၊ ရွာတုန်းက၊ အတူတူ ရယ်ခဲ့တဲ့ နေ့တွေက မျက်စိရှေ့မှာ ပြန်ပေါ်လာတယ်။", "လူတွေက အလုပ်တွေနဲ့ ဝေးသွားကြတယ်။ တစ်ယောက်က တစ်မြို့မှာ၊ တစ်ယောက်က တစ်နိုင်ငံမှာ။ ဒါပေမဲ့ သူငယ်ချင်းဆိုတာ အကွာအဝေးနဲ့ တိုင်းတာရတာ မဟုတ်ဘူး — နှစ်နဲ့ချီ မတွေ့လည်း၊ စကားစပြောလိုက်တာနဲ့ အရင်အတိုင်း ဖြစ်သွားတာပါ။", "ဒီနေ့ သူငယ်ချင်းဟောင်းတစ်ယောက်ကို စာတစ်စောင် ပို့ကြည့်ပါ။ ရှည်ရှည်ဝေးဝေး ရေးစရာ မလိုဘူး။ \"နေကောင်းလား\" ဆိုတဲ့ စာတစ်ကြောင်းက လုံလောက်တယ်။ သူ့ဘက်က ပြန်လာတဲ့ စာက ကိုယ့်တစ်နေ့လုံးကို လင်းသွားစေလိမ့်မယ်။"]}, {"id": 15, "cat": "ratha", "title": "အဖေ့စကား", "body": ["အဖေက စကားနည်းတယ်။ \"ဂရုစိုက်ပါ\" လို့ပဲ ပြောတယ်။ အဲဒီစကားက တိုပေမယ့် အဓိပ္ပာယ်က ကျယ်တယ် — ကျန်းမာရေး ဂရုစိုက်ပါ၊ ငွေ ဂရုစိုက်ပါ၊ ကိုယ့်ကိုယ်ကို ဂရုစိုက်ပါ။", "ငယ်ငယ်တုန်းက အဖေ့စကားကို သိပ်နားမလည်ခဲ့ဘူး။ ကြီးလာတော့မှ သိလာတယ် — အဖေက စကားများများ မပြောတတ်လို့ တိုတိုပဲ ပြောတာပါ။ ဒါပေမဲ့ အဲဒီတိုတိုစကားထဲမှာ စိုးရိမ်မှုတွေ အကုန်ပါဝင်နေတယ်။", "ဒီနေ့ အဖေ့ကို ဖုန်းဆက်ကြည့်ပါ။ ဘာအကြောင်းမှ မရှိလည်း ရတယ်။ အဖေ့အသံကို ကြားရတာကိုက အဖေ့အတွက် ဝမ်းသာစရာပါ။ \"သားနေကောင်းတယ်\" လို့ ပြောလိုက်ပါ — အဲဒါ အဖေကြားချင်ဆုံး စကားပါ။"]}, {"id": 16, "cat": "ratha", "title": "စာဖတ်ခြင်း", "body": ["စာတစ်ပုဒ်က တိုတိုလေးပါ။ နှစ်မိနစ်လောက် ဖတ်ရတယ်။ ဒါပေမဲ့ အဲဒီနှစ်မိနစ်ထဲမှာ စိတ်က တစ်နေရာရာကို ရောက်သွားတယ် — မနက်ခင်းလမ်းပေါ်ကို၊ မိုးရွာတဲ့ညထဲကို၊ အမေ့မီးဖိုချောင်ထဲကို။", "စာဖတ်တာက အချိန်ဖြုန်းတာ မဟုတ်ဘူး။ စာဖတ်တဲ့အချိန်မှာ ဦးနှောက်က နားရတယ်၊ စိတ်က ငြိမ်သွားတယ်။ ဖုန်းကို ပွတ်နေတာနဲ့ စာဖတ်နေတာ ချင်းမတူဘူး — တစ်ခုက စိတ်ကို ပင်ပန်းစေတယ်၊ နောက်တစ်ခုက စိတ်ကို အနားပေးတယ်။", "တစ်နေ့ကို တစ်ပုဒ်လောက် ဖတ်ကြည့်ပါ။ မနက်ခင်း လစာမှတ်ပြီးတဲ့အခါ၊ ဒါမှမဟုတ် ညအိပ်ရာမဝင်ခင်။ နှစ်မိနစ်ထဲက ရတဲ့ ငြိမ်သက်မှုက တစ်နေ့လုံးကို ပိုကောင်းသွားစေလိမ့်မယ်။"]}, {"id": 17, "cat": "ratha", "title": "ရွာက နွေ", "body": ["ရွာက နွေရာသီကို မှတ်မိလား။ နေပူတယ်၊ သစ်ပင်အောက်မှာ ထိုင်တယ်၊ ရေအေးအေးလေး သောက်တယ်။ အချိန်က နှေးနှေးလေး သွားနေသလို ခံစားရတယ်။", "မြို့မှာ အချိန်က အမြဲလျင်မြန်နေတယ်။ အလုပ်သွားရတယ်၊ ကားစီးရတယ်၊ ဖုန်းကြည့်ရတယ်။ တစ်နေ့တာက ဘယ်လို ကုန်သွားမှန်း မသိဘူး။ ရွာမှာတော့ အချိန်က ကိုယ့်ဘက်မှာ ရှိတယ် — ထိုင်ချင်သလောက် ထိုင်လို့ရတယ်၊ ဘာမှ အရေးမကြီးဘူး။", "ရွာကို ပြန်လို့ မရသေးရင်လည်း ရပါတယ်။ ဒီနေ့ ငါးမိနစ်လောက် ရွာက နွေကို သတိရကြည့်ပါ။ မျက်လုံးမှိတ်ပြီး နေပူတဲ့ သစ်ပင်အောက်ကို ပြန်သွားကြည့်ပါ။ စိတ်က အဲဒီကို ရောက်သွားရင် ခန္ဓာကိုယ်က ခဏနားရတယ်။"]}, {"id": 18, "cat": "ratha", "title": "တစ်ယောက်တည်း နေရခြင်း", "body": ["တစ်ယောက်တည်း နေရတာကို လူတွေက အထီးကျန်တယ်လို့ ထင်ကြတယ်။ တကယ်တော့ မတူဘူး။ အထီးကျန်တာက လူတွေကြားထဲမှာလည်း ဖြစ်နိုင်တယ်။ တစ်ယောက်တည်း နေရတာကတော့ ကိုယ့်ကိုယ်ကို တွေ့ရတဲ့ အချိန်ပါ။", "တစ်ယောက်တည်း နေတဲ့အခါ ကိုယ်ဘာကြိုက်လဲ၊ ကိုယ်ဘာတွေးလဲ၊ ကိုယ်ဘာဖြစ်ချင်လဲ ဆိုတာ ပြန်သိလာတယ်။ အလုပ်ထဲမှာ၊ လူတွေကြားမှာ မေ့နေတဲ့အရာတွေ ပြန်ပေါ်လာတယ်။", "ဒီနေ့ တစ်ယောက်တည်း ဆယ်မိနစ်လောက် နေကြည့်ပါ။ ဖုန်းမကြည့်ဘဲ၊ သီချင်းမဖွင့်ဘဲ၊ ဘာမှ မလုပ်ဘဲ။ အစမှာ ထူးဆန်းမယ်။ ဒါပေမဲ့ ခဏနေရင် စိတ်က ငြိမ်လာတယ် — ကိုယ့်ကိုယ်ကို ပြန်တွေ့ရတာ ကောင်းတယ်ဆိုတာ သိလာလိမ့်မယ်။"]}, {"id": 19, "cat": "ratha", "title": "မျှော်လင့်ချက်", "body": ["မျှော်လင့်ချက်ဆိုတာ ကြီးကြီးမားမား ဖြစ်စရာ မလိုဘူး။ မနက်ဖြန် မိုးလင်းမယ်၊ လစာထုတ်ရက်ရောက်မယ်၊ အိမ်ကို ဖုန်းဆက်မယ် — ဒါတွေအားလုံးက မျှော်လင့်ချက်ပဲ။", "ခက်ခဲတဲ့နေ့တွေမှာ မျှော်လင့်ချက်က သေးသေးလေးပဲ ဖြစ်နေတတ်တယ်။ ဒါပေမဲ့ သေးသေးလေးဖြစ်နေလည်း အလုပ်လုပ်တယ်။ \"မနက်ဖြန် ပိုကောင်းမယ်\" လို့ တွေးမိတာနဲ့ ဒီနေ့ကို ဖြတ်ကျော်နိုင်တယ်။", "ဒီနေ့ မမျှော်လင့်နိုင်တော့ဘူးလို့ ခံစားရရင်၊ အသေးဆုံးအရာက စပါ။ မနက်ဖြန် မနက်ခင်း ကော်ဖီတစ်ခွက်၊ လမ်းမှာ ကြားရမယ့် ငှက်သံ၊ ပြီးစရာရှိတဲ့ အလုပ်တစ်ခုခု။ မျှော်လင့်ချက်က သေးရာက စပြီး ကြီးလာတတ်တယ်။"]}, {"id": 20, "cat": "ratha", "title": "ပန်းတစ်ပွင့်", "body": ["ပန်းတစ်ပွင့်က ဘယ်သူ့အတွက်မှ ပွင့်တာ မဟုတ်ဘူး။ ဘယ်သူ ကြည့်ကြည့်၊ မကြည့်ကြည့်၊ သူ့အချိန်တန်ရင် ပွင့်တယ်။ သူ့ရနံ့ကို သူ ပေးတယ်။", "လူတွေကတော့ ပန်းနဲ့ ပြောင်းပြန်ပါ။ ဘယ်သူ မြင်မလဲ၊ ဘယ်သူ ချီးကျူးမလဲ ဆိုတာ စောင့်နေတတ်တယ်။ ချီးကျူးမခံရရင် လုပ်ရကျိုးမနပ်ဘူးလို့ ထင်တယ်။", "ပန်းလို နေကြည့်ပါ။ ကိုယ်လုပ်တာ ကောင်းရင်၊ ဘယ်သူမှ မသိလည်း ကောင်းနေတာပဲ။ အလုပ်ကို စေ့စေ့စပ်စပ် လုပ်တာ၊ လူကို ကြင်ကြင်နာနာ ဆက်ဆံတာ — ဒါတွေက ချီးကျူးခံရဖို့ မဟုတ်ဘူး၊ ကိုယ်ကိုယ်တိုင် ဖြစ်ချင်လို့ပါ။"]}, {"id": 21, "cat": "ratha", "title": "လမ်းခွဲခြင်း", "body": ["လမ်းခွဲတယ်ဆိုတာ ဝမ်းနည်းစရာပါ။ ဒါပေမဲ့ လမ်းခွဲတိုင်းက အဆိုးမဟုတ်ဘူး။ တချို့လမ်းခွဲမှုတွေက လူကို ကြီးထွားစေတယ် — ကိုယ့်ခြေထောက်ပေါ် ကိုယ် ရပ်တတ်အောင် သင်ပေးတယ်။", "အိမ်က ထွက်လာခဲ့တဲ့နေ့ကို မှတ်မိလား။ ဝမ်းနည်းခဲ့တယ်၊ ကြောက်ခဲ့တယ်။ ဒါပေမဲ့ အဲဒီလမ်းခွဲမှုမရှိရင် ဒီနေ့ ကိုယ်ရောက်နေတဲ့ နေရာကို ရောက်လာမှာ မဟုတ်ဘူး။", "လမ်းခွဲရတဲ့အခါ နောက်ပြန်မကြည့်ဘဲ ရှေ့ကို ကြည့်ပါ။ ထားခဲ့တဲ့အရာတွေကို ကျေးဇူးတင်ပြီး၊ ရှေ့မှာ ရှိတဲ့အရာတွေကို လက်ခံကြည့်ပါ။ လမ်းခွဲခြင်းက အဆုံးမဟုတ်ဘူး — လမ်းသစ်တစ်ခု စတာပါ။"]}, {"id": 22, "cat": "thuta", "title": "လစာကို စာရင်းမှတ်နည်း", "body": ["လစာဘယ်လောက်ရလဲ သိတာနဲ့ လစာဘယ်ရောက်သွားလဲ သိတာ မတူဘူး။ မှတ်မထားရင် ငွေက ဘယ်ရောက်သွားမှန်း မသိဘူး။ မှတ်ထားရင် တော့ ရှင်းတယ် — ဘယ်နေ့ ဘယ်လောက်သုံးလဲ၊ ဘာကို သုံးလဲ။", "ဒီ app ထဲမှာပဲ မှတ်လို့ရတယ်။ ပြက္ခဒိန်မှာ နေ့တိုင်း အလုပ်လုပ်တဲ့ ရက်ကို မှတ်ပါ၊ Budget tab မှာ နေ့တိုင်း သုံးငွေကို မှတ်ပါ။ တစ်ရက် တစ်မိနစ်ပဲ ကြာတယ်။ လပြီးတဲ့အခါ ကိုယ့်ငွေ ဘယ်သွားလဲ အဖြေက သူ့ဘာသာ ထွက်လာတယ်။", "စာရင်းမှတ်တာက ချွေတာတာ မဟုတ်ဘူး။ သိတာပါ။ သိပြီးမှ ရွေးချယ်လို့ရတယ် — ဘာကို ဆက်သုံးမလဲ၊ ဘာကို လျှော့မလဲ။ မသိဘဲနဲ့ ရွေးလို့မရဘူး။"]}, {"id": 23, "cat": "thuta", "title": "ငွေလွှဲတဲ့အခါ သတိထားရမယ့်အချက်", "body": ["အိမ်ကို ငွေလွှဲတဲ့အခါ ဈေးက အရေးကြီးတယ်။ ဈေးတစ်ရက်နဲ့ တစ်ရက် မတူဘူး — ဒီနေ့ ၆၅၃ ဆိုရင် မနက်ဖြန် ၆၉၀ ဖြစ်နိုင်တယ်၊ ၆၈၀ ဖြစ်နိုင်တယ်။ လွှဲခါနီး ဈေးကို အရင် စစ်ပါ။", "ဒီ app ရဲ့ Exchange tab မှာ ဈေးအသစ်ကို နေ့တိုင်း ကြည့်လို့ရတယ်။ ဈေးကောင်းတဲ့နေ့မှာ လွှဲရင် တူညီတဲ့ ဘတ်ငွေနဲ့ ကျပ်ငွေ ပိုရတယ်။ နည်းနည်းလေးကွာတာက ငွေအများကြီး လွှဲတဲ့အခါ ကွာခြားချက် ကြီးတယ်။", "နောက်တစ်ခု — လွှဲမယ့်လူကို သေချာစစ်ပါ။ အကောင့်နံပါတ်၊ နာမည်ကို နှစ်ခါစစ်ပြီးမှ လွှဲပါ။ လွှဲပြီးရင် ပြေစာကို သိမ်းထားပါ။ ငွေလွှဲတာက မြန်တယ်၊ ပြန်ပြင်ဖို့က ခက်တယ်။"]}, {"id": 24, "cat": "thuta", "title": "အင်တာနက်လိမ်လည်မှု သတိထားနည်း", "body": ["\"မင်းအကောင့် ပြဿနာရှိတယ်၊ ဒီလင့်ခ်ကို နှိပ်ပါ\" — အဲဒီလို စာရရင် ချက်ချင်း မနှိပ်ပါနဲ့။ ဘဏ်တွေ၊ Google တွေ၊ Facebook တွေက လင့်ခ်နှိပ်ခိုင်းပြီး password တောင်းတာ မရှိသလောက်ပါ။", "လိမ်လည်သူတွေက အရေးပေါ်စကားနဲ့ လာတတ်တယ် — \"အခုချက်ချင်း မဟုတ်ရင် အကောင့်ပိတ်မယ်\"၊ \"ငွေပြန်ရမယ်\"။ အရေးပေါ်လို့ ခံစားရလေ၊ ခဏရပ်ပြီး စဉ်းစားလေပါ။ အစစ်အမှန်ဆိုရင် စောင့်နိုင်တယ်။ လိမ်တာဆိုရင်တော့ အလျင်လိုတယ်။", "Password ကို ဘယ်သူ့ကိုမှ မပေးပါနဲ့ — သူငယ်ချင်းလို့ ပြောလည်း၊ ဝန်ထမ်းလို့ ပြောလည်း။ သံသယဖြစ်ရင် တရားဝင် app ကိုပဲ တိုက်ရိုက်ဖွင့်ပြီး စစ်ပါ။"]}, {"id": 25, "cat": "thuta", "title": "အချိန်စီမံခန့်ခွဲနည်း", "body": ["တစ်နေ့မှာ အချိန် ၂၄ နာရီပဲ ရှိတယ်။ ဘယ်သူ့ကိုမှ ပိုမပေးဘူး။ ကွာခြားတာက ဘယ်လို သုံးလဲဆိုတာပဲ။", "မနက်ခင်း အရေးကြီးဆုံးအလုပ်ကို အရင်လုပ်ပါ။ ခက်တဲ့အလုပ်ကို မနက်မှာ လုပ်ရင် ပိုလွယ်တယ် — ဦးနှောက် လတ်ဆတ်နေသေးတယ်။ လွယ်တဲ့အလုပ်တွေ၊ စာပြန်တာတွေ၊ ဖုန်းကြည့်တာတွေကို နေ့လယ်ပိုင်းမှ လုပ်ပါ။", "တစ်နေ့ကို လုပ်စရာသုံးခုပဲ ရွေးပါ။ သုံးခုပြီးရင် တစ်နေ့တာ အောင်မြင်ပြီ။ ဆယ်ခုရေးထားပြီး သုံးခုပဲ ပြီးရင် စိတ်ပျက်တယ်။ သုံးခုရေးပြီး သုံးခုလုံး ပြီးရင် စိတ်ချမ်းသာတယ်။ အတူတူပဲ — ခံစားချက်ပဲ ကွာတယ်။"]}, {"id": 26, "cat": "thuta", "title": "စိတ်ဖိစီးမှု လျှော့ချနည်း", "body": ["စိတ်ဖိစီးတယ်ဆိုတာ အလုပ်များလို့ချည်း မဟုတ်ဘူး။ စဉ်းစားစရာ များလို့ပါ။ ခေါင်းထဲမှာ အလုပ်တွေ၊ ငွေတွေ၊ အိမ်အကြောင်းတွေ တစ်ပြိုင်တည်း လည်နေရင် ပင်ပန်းတယ်။", "စိတ်ဖိစီးနေတဲ့အခါ ဒီလိုလုပ်ပါ။ တစ်ခု — အသက်ကို ဖြည်းဖြည်းချင်း ငါးခါရှူပါ။ ဝင်လေရှူပြီး ထွက်လေရှူပါ။ နှစ်ခု — စိုးရိမ်နေတဲ့အရာကို စာရွက်ပေါ်မှာ ရေးချပါ။ ခေါင်းထဲက ထွက်သွားတာနဲ့ ပေါ့သွားတယ်။ သုံးခု — လမ်းလျှောက်ပါ။ ဆယ်မိနစ်လျှောက်တာက ခေါင်းကို ရှင်းစေတယ်။", "စိတ်ဖိစီးမှုကို ပျောက်အောင် လုပ်လို့မရဘူး။ ဒါပေမဲ့ နည်းနည်းလေး လျှော့လို့ရတယ် — အဲဒီနည်းနည်းလေးက ဆက်လုပ်နိုင်ဖို့ လုံလောက်တယ်။"]}, {"id": 27, "cat": "thuta", "title": "အိမ်မှာ ချက်စားပြီး ငွေခြွေတာနည်း", "body": ["အပြင်မှာ တစ်နပ်စားရင် တစ်လ ဘယ်လောက်ကုန်လဲ တွက်ကြည့်ဖူးလား။ တစ်နေ့ သုံးနပ် အပြင်စားရင် တစ်လ ဘတ်ငွေ ထောင်နဲ့ချီ ကုန်တယ်။ အိမ်မှာ ချက်စားရင် ထက်ဝက်လောက် သက်သာတယ်။", "မချက်တတ်လည်း ရပါတယ်။ ဆန်ပြုတ်၊ ကြက်ဥကြော်၊ အသီးအရွက်ကြော် — ဒါတွေက လွယ်တယ်၊ ဈေးလည်း သက်သာတယ်။ တစ်ပတ်စာ ဈေးကို တစ်ခါတည်း ဝယ်ထားရင် ပိုသက်သာတယ်။ ဝယ်ပြီးသား ပစ္စည်းကို သုံးဖြစ်အောင် အရင်ချက်ပါ။", "ချက်စားတာက ငွေသက်သာရုံမဟုတ်ဘူး။ ကျန်းမာရေးလည်း ကောင်းတယ်။ အပြင်စာက အငန်များတယ်၊ အဆီများတယ်။ ကိုယ်ချက်တဲ့အစာက ကိုယ်သိတယ် — ဘာထည့်ထားလဲ၊ ဘယ်လောက်သန့်လဲ။"]}, {"id": 28, "cat": "thuta", "title": "ငွေစုပန်းတိုင် ချမှတ်နည်း", "body": ["\"ငွေစုမယ်\" လို့ပဲ ပြောရင် ဘယ်တော့မှ မစုဖြစ်ဘူး။ ပန်းတိုင်က မတိကျလို့ပါ။ \"ဘယ်လောက်၊ ဘယ်တော့အထိ\" ဆိုတာ ပါမှ စုဖြစ်တယ်။", "ဥပမာ — \"၆ လအတွင်း ဘတ် ၆,၀၀၀ စုမယ်\"။ ဒါဆို တစ်လ ဘတ် ၁,၀၀၀ စုရမယ်၊ တစ်နေ့ ဘတ် ၃၃ လောက်။ တစ်နေ့ ၃၃ ဆိုတာ လုပ်နိုင်တဲ့ ပမာဏပါ။ ပန်းတိုင်ကို ခွဲလိုက်တာနဲ့ ကြောက်စရာ မရှိတော့ဘူး။", "ပန်းတိုင်ကို မျက်စိရှေ့မှာ ထားပါ။ စာရွက်ပေါ်မှာ ရေးပြီး နံရံမှာ ကပ်ထားပါ၊ ဒါမှမဟုတ် ဖုန်းမှာ မှတ်ထားပါ။ တိုးတက်မှုကို တွေ့ရင် စုချင်စိတ် ပိုလာတယ်။ ပန်းတိုင်ပြည့်တဲ့အခါ ကိုယ့်ကိုယ်ကို နည်းနည်း ဆုချပါ — ဒါမှ နောက်ပန်းတိုင်ကို ဆက်သွားချင်စိတ် ရှိမယ်။"]}, {"id": 29, "cat": "thuta", "title": "အလုပ်အင်တာဗျူး ပြင်ဆင်နည်း", "body": ["အင်တာဗျူးဆိုတာ စာမေးပွဲ မဟုတ်ဘူး။ နှစ်ဖက်စလုံး အချင်းချင်း သိဖို့ စကားပြောတာပါ။ ကြောက်စရာ မလိုဘူး — ပြင်ဆင်ထားရင် လုံလောက်တယ်။", "မသွားခင် ကုမ္ပဏီအကြောင်း နည်းနည်း လေ့လာပါ။ ဘာလုပ်တဲ့ ကုမ္ပဏီလဲ၊ ဘယ်နေရာမှာ လဲ။ ကိုယ့်အကြောင်းကို တိုတိုရှင်းရှင်း ပြောနိုင်အောင် ကြိုစဉ်းစားပါ — \"ကျွန်တော် ဘယ်မှာ ဘာလုပ်ခဲ့ဖူးတယ်၊ ဘာတတ်တယ်\"။ မေးခွန်းတွေ ကြိုတွေးထားရင် အင်တာဗျူးမှာ တုန်မှာ နည်းတယ်။", "သွားတဲ့အခါ စောစောသွားပါ၊ သပ်သပ်ရပ်ရပ် ဝတ်ပါ၊ ဖုန်းကို တိတ်ထားပါ။ အင်တာဗျူး ပြီးတဲ့အခါ ကျေးဇူးတင်စကား ပြောဖို့ မမေ့ပါနဲ့။ အလုပ်ရရ၊ မရရ — ပြင်ဆင်ခဲ့တဲ့ အတွေ့အကြုံက နောက်တစ်ခါ အသုံးဝင်တယ်။"]}, {"id": 30, "cat": "thuta", "title": "မိသားစုကို ငွေပို့နည်း", "body": ["အိမ်ကို ငွေပို့တာက တာဝန်တစ်ခုပါ — ဒါပေမဲ့ ကိုယ့်ကိုယ်ကိုယ် မေ့ပြီး ပို့လိုက်ရင် ကိုယ်ပါ ခက်ခဲသွားတယ်။ ပို့ငွေနဲ့ သုံးငွေကို အရင် ခွဲပါ။", "လစာရတာနဲ့ သုံးပိုင်းခွဲပါ။ တစ်ပိုင်း — အိမ်ပို့ငွေ။ တစ်ပိုင်း — ကိုယ့်သုံးငွေ။ တစ်ပိုင်း — ကိုယ်စုငွေ။ သုံးပိုင်းလုံး မဖြစ်မနေ လိုတယ်။ အိမ်ပို့ငွေပဲ ရှိပြီး ကိုယ်စုငွေ မရှိရင် အရေးပေါ်ကိစ္စ ဖြစ်လာတဲ့အခါ အိမ်ကိုပဲ ဝန်ထုပ်ဝန်ပိုး ဖြစ်သွားလိမ့်မယ်။", "အိမ်က လူတွေနဲ့ ငွေအကြောင်း ပွင့်ပွင့်လင်းလင်း ပြောပါ။ ဘယ်လောက်ပို့နိုင်လဲ၊ ဘယ်တော့ ပို့နိုင်လဲ။ နားလည်မှုရှိရင် ဖိအား နည်းတယ်။ မိသားစုဆိုတာ ငွေနဲ့ တိုင်းတာရတာ မဟုတ်ဘူး — အချင်းချင်း နားလည်မှုနဲ့ တိုင်းတာရတာပါ။"]}];
+  let rdRead = (function(){
+    try{
+      const p = JSON.parse(localStorage.getItem(RD_KEY));
+      if(p && Array.isArray(p.read)) return p.read.filter(function(n){ return typeof n === 'number'; });
+    }catch(e){}
+    return [];
+  })();
+  let rdFilter = 'all';
+  let rdOpenId = 0;
+  function saveRd(){ try{ localStorage.setItem(RD_KEY, JSON.stringify({read: rdRead})); }catch(e){} }
+  function rdIsRead(id){ return rdRead.indexOf(id) !== -1; }
+  function rdTodayId(){
+    const now = new Date();
+    const doy = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
+    return (doy % 30) + 1;
+  }
+  function rdCatLabel(cat){ return cat === 'ratha' ? t('readRatha') : t('readThuta'); }
+  function rdById(id){
+    for(let i = 0; i < READING_ARTICLES.length; i++) if(READING_ARTICLES[i].id === id) return READING_ARTICLES[i];
+    return null;
+  }
+  function rdSetFilter(f){ rdFilter = f; renderReading(); }
+  function rdOpen(id){ rdOpenId = id; renderReading(); window.scrollTo(0, 0); }
+  function rdBack(){ rdOpenId = 0; renderReading(); window.scrollTo(0, 0); }
+  function rdToggle(id){
+    const i = rdRead.indexOf(id);
+    if(i === -1) rdRead.push(id); else rdRead.splice(i, 1);
+    saveRd(); renderReading();
+  }
+  function renderReading(){
+    const done = rdRead.length;
+    document.getElementById('rdCount').textContent = done + '/30';
+    document.getElementById('rdBarFill').style.width = (done / 30 * 100) + '%';
+    const listWrap = document.getElementById('rdListWrap');
+    const artBox = document.getElementById('rdArticle');
+    document.querySelectorAll('#rdFilters .read-filter').forEach(function(b){
+      b.classList.toggle('active', b.dataset.rdfilter === rdFilter);
+    });
+    if(rdOpenId){
+      const a = rdById(rdOpenId);
+      listWrap.classList.add('hidden');
+      artBox.classList.remove('hidden');
+      if(!a){ artBox.innerHTML = ''; return; }
+      let h = '<div class="read-article">';
+      h += '<button class="linkbtn" onclick="rdBack()">' + escHtml(t('back')) + '</button>';
+      h += '<h3>' + escHtml(a.title) + '</h3>';
+      h += '<div class="rd-cat">' + escHtml(rdCatLabel(a.cat)) + ' · ' + escHtml(t('readMins')) + '</div>';
+      a.body.forEach(function(p){ h += '<p>' + escHtml(p) + '</p>'; });
+      h += '<button class="btn ' + (rdIsRead(a.id) ? 'btn-ghost' : 'btn-blue') + '" style="margin-top:6px;" onclick="rdToggle(' + a.id + ')">' + escHtml(rdIsRead(a.id) ? t('readMarked') : t('readMark')) + '</button>';
+      h += '</div>';
+      artBox.innerHTML = h;
+      return;
+    }
+    artBox.classList.add('hidden');
+    listWrap.classList.remove('hidden');
+    const today = rdById(rdTodayId());
+    let th = '';
+    if(today){
+      th += '<div class="read-today" onclick="rdOpen(' + today.id + ')">';
+      th += '<div class="rd-today-lbl">' + escHtml(t('readToday')) + '</div>';
+      th += '<h3>' + escHtml(today.title) + '</h3>';
+      th += '<p>' + escHtml(today.body[0] || '') + '</p>';
+      th += '</div>';
+    }
+    document.getElementById('rdToday').innerHTML = th;
+    const list = READING_ARTICLES.filter(function(a){ return rdFilter === 'all' || a.cat === rdFilter; });
+    let h = '';
+    list.forEach(function(a){
+      h += '<button type="button" class="read-item' + (rdIsRead(a.id) ? ' read' : '') + '" onclick="rdOpen(' + a.id + ')">';
+      h += '<span class="rd-num">' + (rdIsRead(a.id) ? '✓' : a.id) + '</span>';
+      h += '<span class="rd-t"><b>' + escHtml(a.title) + '</b><small>' + escHtml(rdCatLabel(a.cat)) + ' · ' + escHtml(t('readMins')) + '</small></span>';
+      h += '<span class="rd-check">' + (rdIsRead(a.id) ? '✓' : '') + '</span>';
+      h += '</button>';
+    });
+    document.getElementById('rdList').innerHTML = h;
+  }
+  function showReading(){
+    document.getElementById('mainView').classList.add('hidden');
+    document.getElementById('settingsView').classList.add('hidden');
+    document.getElementById('slipView').classList.add('hidden');
+    document.getElementById('aboutView').classList.add('hidden');
+    document.getElementById('ratesView').classList.add('hidden');
+    document.getElementById('exchangeView').classList.add('hidden');
+    document.getElementById('budgetView').classList.add('hidden');
+    document.getElementById('readingView').classList.remove('hidden');
+    rdOpenId = 0;
+    renderReading();
     window.scrollTo(0, 0);
   }
   async function shareApp(){
