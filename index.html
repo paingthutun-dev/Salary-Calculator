@@ -244,6 +244,54 @@
   body.dark #calEditOtWrap select, body.dark #calEditOt3Wrap select{background:transparent;}
   body.dark #calEditOtWrap select:focus, body.dark #calEditOt3Wrap select:focus{background:transparent;}
   body.dark input:focus, body.dark select:focus{border-color:#6EA8FE; background:#2A2A3E; box-shadow:0 0 0 3px rgba(110,168,254,.18);}
+
+  /* ===== NativeSay tab ===== */
+  .ns-tagline{font-size:13px; color:var(--muted); margin:-6px 0 12px;}
+  .ns-langrow{display:flex; gap:8px; align-items:stretch; margin-bottom:12px;}
+  .ns-langrow select{flex:1; min-width:0; font-size:16px; padding:12px 8px;}
+  .ns-swap{flex:none; width:48px; border:1.5px solid var(--line); border-radius:12px; background:var(--bg); color:var(--blue-dark); font-size:20px; cursor:pointer; font-family:inherit;}
+  .ns-swap:active{transform:translateY(1px);}
+  .ns-chips{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;}
+  .ns-chip{flex:1; min-width:64px; min-height:44px; padding:9px 6px; border-radius:999px; border:1.5px solid var(--line); background:var(--card); color:var(--text); font-size:14px; font-weight:600; cursor:pointer; font-family:inherit;}
+  .ns-chip.active{background:var(--blue); border-color:var(--blue); color:#fff;}
+  body.dark .ns-chip.active{color:#0D0D16;}
+  body.premium .ns-chip.active{color:#2E1A47;}
+  .ns-textarea{width:100%; min-height:104px; padding:13px 14px; font-size:17px; line-height:1.6; border:1.5px solid var(--line); border-radius:12px; outline:none; background:#F8FAFE; color:var(--text); font-family:inherit; resize:vertical;}
+  .ns-textarea:focus{border-color:var(--blue); background:#fff; box-shadow:0 0 0 3px rgba(11,94,215,.15);}
+  .ns-keyinput{width:100%; padding:13px 14px; font-size:16px; border:1.5px solid var(--line); border-radius:12px; outline:none; background:#F8FAFE; color:var(--text); font-family:inherit;}
+  .ns-keyinput:focus{border-color:var(--blue); background:#fff; box-shadow:0 0 0 3px rgba(11,94,215,.15);}
+  body.dark .ns-textarea, body.dark .ns-keyinput{background:#23233A; color:var(--text);}
+  body.dark .ns-textarea:focus, body.dark .ns-keyinput:focus{background:#2A2A3E; border-color:#6EA8FE; box-shadow:0 0 0 3px rgba(110,168,254,.18);}
+  .ns-inputmeta{display:flex; justify-content:space-between; align-items:center; margin:6px 0 12px;}
+  .ns-count{font-size:12px; color:var(--muted);}
+  .ns-settingspanel{border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:14px; background:var(--bg);}
+  .ns-settingspanel h3{margin:0; font-size:16px;}
+  .ns-settingspanel .note{margin:8px 0;}
+  .ns-settings-head{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:6px;}
+  .ns-masked{display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:16px; font-weight:600; margin-bottom:10px;}
+  .ns-error{border:1px solid rgba(185,28,28,.4); background:rgba(185,28,28,.08); color:#B91C1C; border-radius:12px; padding:12px 14px; font-size:15px; line-height:1.6; margin-bottom:14px;}
+  body.dark .ns-error{color:#FF9D9D;}
+  .ns-badge{display:inline-block; font-size:12px; font-weight:700; border-radius:999px; padding:4px 10px; border:1px solid var(--line); color:var(--muted); margin-bottom:10px;}
+  .ns-badge.native{background:var(--blue); border-color:var(--blue); color:#fff;}
+  body.dark .ns-badge.native{color:#0D0D16;}
+  body.premium .ns-badge.native{color:#2E1A47;}
+  .ns-result-text{font-size:21px; font-weight:600; line-height:1.65; white-space:pre-wrap; overflow-wrap:anywhere;}
+  .ns-pron{font-size:15px; color:var(--muted); line-height:1.6; margin-top:6px; overflow-wrap:anywhere;}
+  .ns-actions{display:flex; gap:8px; margin-top:14px;}
+  .ns-actions .btn{flex:1;}
+  .ns-alt{border-top:1px solid var(--line); padding:10px 0 2px; margin-top:12px;}
+  .ns-alt h4{margin:0 0 8px; font-size:14px; color:var(--muted);}
+  .ns-alt-item{padding:8px 0; border-bottom:1px dashed var(--line);}
+  .ns-alt-item:last-child{border-bottom:0;}
+  .ns-alt-item .ns-alt-text{font-size:16px; line-height:1.6; overflow-wrap:anywhere;}
+  .ns-alt-item small{display:block; color:var(--muted); font-size:13px; line-height:1.5; margin-top:2px;}
+  .ns-note{font-size:14px; color:var(--muted); line-height:1.7; margin-top:12px; overflow-wrap:anywhere;}
+  .ns-hist-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;}
+  .ns-hist-head h3{margin:0; font-size:16px;}
+  .ns-hist-item{display:block; width:100%; text-align:left; padding:11px 2px; border:0; border-bottom:1px solid var(--line); background:transparent; color:var(--text); cursor:pointer; font-family:inherit;}
+  .ns-hist-item:last-child{border-bottom:0;}
+  .ns-hist-item b{display:block; font-size:15px; line-height:1.55; font-weight:600; overflow-wrap:anywhere;}
+  .ns-hist-item small{display:block; color:var(--muted); font-size:13px; line-height:1.55; overflow-wrap:anywhere;}
   /* ===== Reading tab ===== */
   .read-filters{display:flex; gap:8px; margin:12px 0 4px;}
   .read-filter{flex:1; min-width:0; padding:9px 6px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--text); font-size:14px; font-weight:600; cursor:pointer; font-family:inherit;}
@@ -339,6 +387,7 @@
         <button class="linkbtn" onclick="showExchange()" data-t="exBtn">💱 လဲလှယ်</button>
         <button class="linkbtn" onclick="showBudget()" data-t="bgBtn">💰 ဘတ်ဂျက်</button>
         <button class="linkbtn" onclick="showReading()" data-t="readBtn">📖 စာဖတ်ရန်</button>
+        <button class="linkbtn" onclick="showNativeSay()" data-t="nsBtn">💬 NativeSay</button>
         <button class="linkbtn" onclick="shareApp()" id="shareBtn" data-t="shareBtn">📤 မျှဝေ</button>
         <button class="linkbtn" onclick="showSettings()" data-t="settingsBtn">⚙️</button>
       </div>
@@ -715,6 +764,101 @@
     </div>
   </div>
 
+  <!-- ===== NativeSay (translate) ===== -->
+  <div id="nativeSayView" class="hidden">
+    <div class="topbar">
+      <h2 data-t="nsTitle">💬 NativeSay</h2>
+      <div class="actions">
+        <button class="linkbtn" id="nsGearBtn" onclick="nsToggleSettings()" aria-label="NativeSay setting">⚙</button>
+        <button class="linkbtn" onclick="showMain()" data-t="back">← ပြန်သွားမယ်</button>
+      </div>
+    </div>
+    <p class="ns-tagline" data-t="nsTagline">ဘာသာပြန်ရုံမဟုတ်၊ native လိုပြောပါ</p>
+
+    <div id="nsSettingsPanel" class="ns-settingspanel hidden">
+      <div class="ns-settings-head">
+        <h3 data-t="nsSettingsTitle">⚙ NativeSay setting — Gemini API</h3>
+        <button type="button" class="linkbtn" onclick="nsCloseSettings()" data-t="back">← ပြန်သွားမယ်</button>
+      </div>
+      <p class="note" style="margin-top:0" data-t="nsKeyExplain">Gemini API key ထည့်ထားရင် NativeSay မှာ native လို သဘာဝကျတဲ့ အရည်အသွေးနဲ့ ဘာသာပြန်ပေးပါမယ်။ Key မရှိရင် အခြေခံ အခမဲ့ engine နဲ့ ပြန်ပေးပါတယ်။</p>
+      <div id="nsKeySaved" class="hidden">
+        <div class="ns-masked"><span id="nsKeyMasked">••••</span>
+          <button type="button" class="linkbtn" onclick="nsDeleteKey()" data-t="nsKeyDelete">ဖျက်မည်</button>
+        </div>
+        <p class="note" data-t="nsKeyOn">✨ Native quality (Gemini) ဖွင့်ထားပြီးပါပြီ။</p>
+      </div>
+      <div id="nsKeyForm">
+        <input type="password" id="nsKeyInput" class="ns-keyinput" autocomplete="off" data-tp="nsKeyPh" placeholder="Gemini API key ကို ဒီမှာ paste လုပ်ပါ">
+        <p class="note"><span data-t="nsKeyHow">Key ယူနည်း: Google AI Studio ကို ဖွင့်ပြီး Google account နဲ့ login ဝင်၊ “Create API key” နှိပ်ပြီး key ကို copy လုပ်လာပါ။ အခမဲ့ဖြစ်ပြီး card မလိုပါ။</span>
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" data-t="nsKeyGet">Key အခမဲ့ ယူရန် ↗</a></p>
+        <button type="button" class="btn btn-blue" id="nsKeySaveBtn" onclick="nsSaveKey()" data-t="nsKeySave">စမ်းပြီး သိမ်းမည်</button>
+      </div>
+      <p class="note" data-t="nsKeyWarn">⚠️ Key ကို ဒီဖုန်း browser ထဲမှာပဲ သိမ်းထားပြီး code/cloud ထဲ မတင်ပါ။ Free tier မှာ ပို့လိုက်တဲ့စာကို Google က product တိုးတက်ဖို့ သုံးနိုင်လို့ လျှို့ဝှက်စာ မပြန်ပါနဲ့။</p>
+      <div id="nsKeyMsg" class="ok"></div>
+    </div>
+
+    <div class="card">
+      <div class="ns-langrow">
+        <select id="nsSrc" onchange="nsPrefsChanged()" aria-label="Source language">
+          <option value="auto" data-t="nsAuto">အလိုအလျောက် သိမည်</option>
+          <option value="my">မြန်မာ</option>
+          <option value="en">English</option>
+          <option value="zh">中文</option>
+          <option value="th">ไทย</option>
+        </select>
+        <button type="button" class="ns-swap" onclick="nsSwap()" aria-label="Swap languages">⇄</button>
+        <select id="nsTgt" onchange="nsPrefsChanged()" aria-label="Target language">
+          <option value="my">မြန်မာ</option>
+          <option value="en">English</option>
+          <option value="zh">中文</option>
+          <option value="th">ไทย</option>
+        </select>
+      </div>
+      <div class="ns-chips" id="nsTones">
+        <button type="button" class="ns-chip active" data-nstone="normal" onclick="nsSetTone('normal')" data-t="nsToneNormal">ပုံမှန်</button>
+        <button type="button" class="ns-chip" data-nstone="polite" onclick="nsSetTone('polite')" data-t="nsTonePolite">ယဉ်ကျေး</button>
+        <button type="button" class="ns-chip" data-nstone="casual" onclick="nsSetTone('casual')" data-t="nsToneCasual">ရင်းနှီး</button>
+        <button type="button" class="ns-chip" data-nstone="business" onclick="nsSetTone('business')" data-t="nsToneBusiness">စီးပွားရေး</button>
+      </div>
+      <div class="field">
+        <input type="text" id="nsContext" data-tp="nsContextPh" placeholder="အခြေအနေ (မထည့်လည်း ရသည်) — ဥပမာ ဆိုင်မှာ ဈေးမေးတာ">
+      </div>
+      <textarea id="nsInput" class="ns-textarea" maxlength="2000" data-tp="nsInputPh" placeholder="ဘာသာပြန်ချင်တဲ့စာ ရိုက်ပါ…" oninput="nsCount()"></textarea>
+      <div class="ns-inputmeta">
+        <span class="ns-count"><span id="nsCharCount">0</span> / 2000</span>
+        <button type="button" class="linkbtn" onclick="nsClearInput()" data-t="nsClear">✕ ရှင်းမည်</button>
+      </div>
+      <div id="nsError" class="ns-error hidden"></div>
+      <button type="button" class="btn btn-blue" id="nsTranslateBtn" onclick="nsTranslate()" data-t="nsTranslate">ဘာသာပြန်မည်</button>
+      <p class="note" id="nsEngineNote" style="margin-top:10px;"></p>
+    </div>
+
+    <div id="nsResult" class="card hidden">
+      <span id="nsBadge" class="ns-badge"></span>
+      <div id="nsResultText" class="ns-result-text"></div>
+      <div id="nsPron" class="ns-pron hidden"></div>
+      <div class="ns-actions">
+        <button type="button" class="btn btn-ghost" id="nsCopyBtn" onclick="nsCopy()" data-t="nsCopy">📋 ကူးယူမည်</button>
+        <button type="button" class="btn btn-ghost" id="nsListenBtn" onclick="nsListen()" data-t="nsListen">🔊 နားထောင်မည်</button>
+      </div>
+      <p class="note hidden" id="nsNoVoice" data-t="nsNoVoice" style="margin-top:10px;">ဒီဖုန်းမှာ ဒီဘာသာစကားအတွက် အသံထွက် မရှိပါ။</p>
+      <div id="nsAlts" class="ns-alt hidden">
+        <h4 data-t="nsAlternatives">နောက်တစ်မျိုး ပြောနည်း</h4>
+        <div id="nsAltList"></div>
+      </div>
+      <div id="nsNote" class="ns-note hidden"></div>
+    </div>
+
+    <div class="card">
+      <div class="ns-hist-head">
+        <h3 data-t="nsHistory">မှတ်တမ်း</h3>
+        <button type="button" class="linkbtn" onclick="nsClearHistory()" data-t="nsClearHistory">ရှင်းမည်</button>
+      </div>
+      <div id="nsHistList"></div>
+      <p class="note" id="nsNoHist" data-t="nsNoHistory">မှတ်တမ်း မရှိသေးပါ။</p>
+    </div>
+  </div>
+
 </div>
 
 <div id="printArea"></div>
@@ -789,6 +933,54 @@
       invalidMsg:'ဖိုင်မမှန်ပါ — JSON ဖိုင်အမှန်ကို ရွေးပေးပါ',
       curNames:{ MMK:'မြန်မာကျပ်', THB:'ထိုင်းဘတ်', JPY:'ဂျပန်ယန်း', CNY:'တရုတ်ယွမ်' },
       acctTitle:'အကောင့်', acctLogin:'Google နဲ့ Login', acctNote:'ဖုန်းပြောင်းလည်း data မပျောက်ချင်မှ login လုပ်ပါ — data ကို cloud မှာ သိမ်းပေးမယ်။', acctLogout:'Logout လုပ်မယ်', acctSyncSynced:'✓ Sync ပြီးပါပြီ', acctSyncSyncing:'Sync လုပ်နေသည်…', acctSyncWaiting:'Offline — အင်တာနက်ရရင် sync လုပ်မယ်', acctOffline:'Offline — cloud sync အတွက် အင်တာနက်လိုတယ်',
+      nsBtn:"💬 NativeSay",
+      nsTitle:"💬 NativeSay",
+      nsSettingsTitle:"⚙ NativeSay setting — Gemini API",
+      nsKeyExplain:"Gemini API key ထည့်ထားရင် NativeSay မှာ native လို သဘာဝကျတဲ့ အရည်အသွေးနဲ့ ဘာသာပြန်ပေးပါမယ်။ Key မရှိရင် အခြေခံ အခမဲ့ engine နဲ့ ပြန်ပေးပါတယ်။",
+ 
+      nsTagline:"ဘာသာပြန်ရုံမဟုတ်၊ native လိုပြောပါ",
+      nsAuto:"အလိုအလျောက် သိမည်",
+      nsToneNormal:"ပုံမှန်",
+      nsTonePolite:"ယဉ်ကျေး",
+      nsToneCasual:"ရင်းနှီး",
+      nsToneBusiness:"စီးပွားရေး",
+      nsContextPh:"အခြေအနေ (မထည့်လည်း ရသည်) — ဥပမာ ဆိုင်မှာ ဈေးမေးတာ",
+      nsInputPh:"ဘာသာပြန်ချင်တဲ့စာ ရိုက်ပါ…",
+      nsTranslate:"ဘာသာပြန်မည်",
+      nsTranslating:"ဘာသာပြန်နေသည်…",
+      nsClear:"✕ ရှင်းမည်",
+      nsCopy:"📋 ကူးယူမည်",
+      nsCopied:"✓ ကူးယူပြီးပါပြီ",
+      nsListen:"🔊 နားထောင်မည်",
+      nsNoVoice:"ဒီဖုန်းမှာ ဒီဘာသာစကားအတွက် အသံထွက် မရှိပါ။",
+      nsBasic:"အခြေခံ (အခမဲ့)",
+      nsNative:"✨ Native (Gemini)",
+      nsBasicNote:"အခြေခံ အခမဲ့ engine နဲ့ ပြန်နေပါတယ် — အရည်အသွေးက ပုံမှန်အဆင့်ပါ။ Native လို သဘာဝကျချင်ရင် NativeSay ⚙ setting မှာ Gemini key အခမဲ့ ထည့်ပါ။",
+      nsNativeNote:"✨ Gemini နဲ့ native quality ပြန်ပေးနေပါတယ်။",
+      nsAlternatives:"နောက်တစ်မျိုး ပြောနည်း",
+      nsHistory:"မှတ်တမ်း",
+      nsClearHistory:"ရှင်းမည်",
+      nsClearHistoryConfirm:"မှတ်တမ်းအားလုံး ဖျက်မှာလား?",
+      nsNoHistory:"မှတ်တမ်း မရှိသေးပါ။",
+      nsKeyPh:"Gemini API key ကို ဒီမှာ paste လုပ်ပါ",
+      nsKeyHow:"Key ယူနည်း: Google AI Studio ကို ဖွင့်ပြီး Google account နဲ့ login ဝင်၊ “Create API key” နှိပ်ပြီး key ကို copy လုပ်လာပါ။ အခမဲ့ဖြစ်ပြီး card မလိုပါ။",
+      nsKeyGet:"Key အခမဲ့ ယူရန် ↗",
+      nsKeySave:"စမ်းပြီး သိမ်းမည်",
+      nsKeyTesting:"Key စမ်းနေသည်…",
+      nsKeySaved:"✓ Key သိမ်းပြီးပါပြီ — native quality ရပါပြီ",
+      nsKeyDelete:"ဖျက်မည်",
+      nsKeyDeleted:"Key ဖျက်ပြီးပါပြီ — အခြေခံ engine ပြန်သုံးနေပါတယ်",
+      nsKeyOn:"✨ Native quality (Gemini) ဖွင့်ထားပြီးပါပြီ။",
+      nsKeyWarn:"⚠️ Key ကို ဒီဖုန်း browser ထဲမှာပဲ သိမ်းထားပြီး code/cloud ထဲ မတင်ပါ။ Free tier မှာ ပို့လိုက်တဲ့စာကို Google က product တိုးတက်ဖို့ သုံးနိုင်လို့ လျှို့ဝှက်စာ မပြန်ပါနဲ့။",
+      nsKeyEmpty:"Key အရင် ထည့်ပေးပါ။",
+      nsErrOffline:"အင်တာနက် မရှိပါ — ဘာသာပြန်ဖို့ internet လိုပါတယ်။ မှတ်တမ်းတော့ ကြည့်လို့ရပါတယ်။",
+      nsErrKey:"API key မှားနေပါတယ် — key ကို ပြန်စစ်ပြီး ထပ်ထည့်ပေးပါ။",
+      nsErrQuota:"Gemini အခမဲ့ ပမာဏ (quota) ကုန်သွားပါပြီ — ခဏစောင့်ပြီး ပြန်စမ်းပါ၊ ဒါမှမဟုတ် မနက်ဖြန် ပြန်ရပါမယ်။",
+      nsErrBasicQuota:"အခြေခံ အခမဲ့ engine ရဲ့ ဒီနေ့ပမာဏ ကုန်သွားပါပြီ — မနက်ဖြန် ပြန်ရပါမယ်။ NativeSay ⚙ setting မှာ Gemini key ထည့်ထားရင် ဆက်သုံးလို့ရပါတယ်။",
+      nsErrBasic:"အခြေခံ engine နဲ့ ပြန်လို့ မရပါ — ခဏနေ ပြန်စမ်းပေးပါ။",
+      nsErrFail:"ဘာသာပြန်လို့ မရပါ — ခဏနေ ပြန်စမ်းပေးပါ။",
+      nsErrEmpty:"ဘာသာပြန်ချင်တဲ့စာ အရင် ရိုက်ပေးပါ။",
+      nsErrSame:"မူရင်းနဲ့ ပြန်မယ့် ဘာသာစကား တူနေပါတယ် — တစ်ခု ပြောင်းပေးပါ။",
       banner:["လစာရတာနဲ့ အရင်ဆုံး ၁၀% စုပါ — ကျန်တာနဲ့မှ သုံးပါ。","အရေးပေါ်ငွေ အနည်းဆုံး ၃ လစာ စုထားပါ။","ဝင်ငွေထက် ထွက်ငွေ မများအောင် အမြဲ သတိထားပါ။","အကြွေးကို အတိုးများတဲ့ဟာက အရင် ဆပ်ပါ။","နေ့စဉ် သုံးငွေကို မှတ်ထားရင် ပိုငွေ ဘယ်လောက် ထွက်လဲ မြင်ရမယ်။","OT ကြေးကို သုံးမယ့်အစား စုငွေထဲ ထည့်ပါ။","စျေးဝယ်တိုင်း လိုအပ်လား၊ လိုချင်လားလို့ အရင် မေးပါ။","လစာတိုးတိုင်း သုံးငွေတိုးတာထက် စုငွေတိုးအောင် လုပ်ပါ။","ခြေလှမ်းသေးသေးလေးတွေက ရလဒ်ကြီးတွေ ဖြစ်စေတယ်။","ဒီနေ့ စုတဲ့ ငွေသေးသေးလေးက မနက်ဖြန်ရဲ့ လုံခြုံမှုပဲ။","ငွေကို ထိန်းနိုင်တဲ့သူက ဘဝကို ထိန်းနိုင်တယ်။","သည်းခံပြီး စုပါ — ရလဒ်က အချိန်နဲ့အမျှ ကြီးလာမယ်။","တစ်ရက်ချင်း တိုးတက်တာက အောင်မြင်မှုရဲ့ လျှို့ဝှက်ချက်ပဲ။","ပန်းတိုင်ကြီးကို ခြေလှမ်းသေးသေးလေးတွေနဲ့ လျှောက်ပါ။"]
     },
     en: {
@@ -824,6 +1016,54 @@
       invalidMsg:'Invalid file — please choose a valid JSON file',
       curNames:{ MMK:'Myanmar Kyat', THB:'Thai Baht', JPY:'Japanese Yen', CNY:'Chinese Yuan' },
       acctTitle:'Account', acctLogin:'Login with Google', acctNote:'Login only if you want your data saved to the cloud so it survives phone switches.', acctLogout:'Logout', acctSyncSynced:'✓ Synced', acctSyncSyncing:'Syncing…', acctSyncWaiting:'Offline — will sync when back online', acctOffline:'Offline — internet is needed for cloud sync',
+      nsBtn:"💬 NativeSay",
+      nsTitle:"💬 NativeSay",
+      nsSettingsTitle:"⚙ NativeSay setting — Gemini API",
+      nsKeyExplain:"Add a Gemini API key and NativeSay translates with native-like quality. Without a key it uses the free basic engine.",
+ 
+      nsTagline:"Don't just translate. Say it like a native.",
+      nsAuto:"Auto-detect",
+      nsToneNormal:"Normal",
+      nsTonePolite:"Polite",
+      nsToneCasual:"Casual",
+      nsToneBusiness:"Business",
+      nsContextPh:"Context (optional) — e.g. asking a price in a shop",
+      nsInputPh:"Type text to translate…",
+      nsTranslate:"Translate",
+      nsTranslating:"Translating…",
+      nsClear:"✕ Clear",
+      nsCopy:"📋 Copy",
+      nsCopied:"✓ Copied",
+      nsListen:"🔊 Listen",
+      nsNoVoice:"This phone has no voice for this language.",
+      nsBasic:"Basic (free)",
+      nsNative:"✨ Native (Gemini)",
+      nsBasicNote:"Using the free basic engine — ordinary quality. Add a free Gemini key in the NativeSay ⚙ setting for native-like quality.",
+      nsNativeNote:"✨ Translating with Gemini native quality.",
+      nsAlternatives:"Other ways to say it",
+      nsHistory:"History",
+      nsClearHistory:"Clear",
+      nsClearHistoryConfirm:"Clear all history?",
+      nsNoHistory:"No history yet.",
+      nsKeyPh:"Paste your Gemini API key here",
+      nsKeyHow:"How to get a key: open Google AI Studio, sign in with your Google account, tap “Create API key” and copy the key. It is free and needs no card.",
+      nsKeyGet:"Get a free key ↗",
+      nsKeySave:"Test & save",
+      nsKeyTesting:"Testing key…",
+      nsKeySaved:"✓ Key saved — native quality is on",
+      nsKeyDelete:"Delete",
+      nsKeyDeleted:"Key deleted — back to the basic engine",
+      nsKeyOn:"✨ Native quality (Gemini) is on.",
+      nsKeyWarn:"⚠️ The key is stored only in this phone’s browser, never in code or cloud. On the free tier Google may use sent text to improve its products, so do not translate secrets.",
+      nsKeyEmpty:"Please enter a key first.",
+      nsErrOffline:"No internet — translation needs a connection. History still works.",
+      nsErrKey:"The API key is invalid — please check it and enter it again.",
+      nsErrQuota:"Gemini free quota is used up — wait a while or try again tomorrow.",
+      nsErrBasicQuota:"The free basic engine’s daily limit is used up — it resets tomorrow. Adding a Gemini key in the NativeSay ⚙ setting keeps it working.",
+      nsErrBasic:"The basic engine could not translate — please try again shortly.",
+      nsErrFail:"Translation failed — please try again shortly.",
+      nsErrEmpty:"Please type something to translate first.",
+      nsErrSame:"Source and target languages are the same — please change one.",
       banner:["When your salary arrives, save 10% first — spend the rest.","Keep at least 3 months' salary as emergency money.","Always make sure your spending never exceeds your income.","Pay off the highest-interest debt first.","Track your daily spending and you'll see where the extra money goes.","Put your OT pay into savings instead of spending it.","Before you buy anything, ask: do I need it, or just want it?","When your salary rises, grow your savings more than your spending.","Small steps lead to big results.","The small amount you save today is tomorrow's security.","Whoever controls their money controls their life.","Save patiently — the result grows with time.","Improving a little each day is the secret of success.","Walk toward big goals with small steps."]
     },
     zh: {
@@ -859,6 +1099,54 @@
       invalidMsg:'文件无效 — 请选择有效的 JSON 文件',
       curNames:{ MMK:'缅甸元', THB:'泰铢', JPY:'日元', CNY:'人民币' },
       acctTitle:'账号', acctLogin:'使用 Google 登录', acctNote:'只有希望数据保存到云端、换手机也不丢失时才需要登录。', acctLogout:'退出登录', acctSyncSynced:'✓ 已同步', acctSyncSyncing:'正在同步…', acctSyncWaiting:'离线 — 恢复网络后将同步', acctOffline:'离线 — 云同步需要网络',
+      nsBtn:"💬 NativeSay",
+      nsTitle:"💬 NativeSay",
+      nsSettingsTitle:"⚙ NativeSay 设置 — Gemini API",
+      nsKeyExplain:"添加 Gemini API 密钥后，NativeSay 将以本地人般的质量翻译。没有密钥时使用免费基础引擎。",
+ 
+      nsTagline:"不只是翻译，像本地人一样说话",
+      nsAuto:"自动检测",
+      nsToneNormal:"普通",
+      nsTonePolite:"礼貌",
+      nsToneCasual:"亲切",
+      nsToneBusiness:"商务",
+      nsContextPh:"场景（可选）— 例如：在店里问价格",
+      nsInputPh:"输入要翻译的文字…",
+      nsTranslate:"翻译",
+      nsTranslating:"翻译中…",
+      nsClear:"✕ 清除",
+      nsCopy:"📋 复制",
+      nsCopied:"✓ 已复制",
+      nsListen:"🔊 朗读",
+      nsNoVoice:"这部手机没有该语言的语音。",
+      nsBasic:"基础（免费）",
+      nsNative:"✨ Native (Gemini)",
+      nsBasicNote:"正在使用免费基础引擎 — 质量一般。在 NativeSay ⚙ 设置中添加免费 Gemini 密钥可获得本地人般的质量。",
+      nsNativeNote:"✨ 正在使用 Gemini 本地人般的质量翻译。",
+      nsAlternatives:"其他说法",
+      nsHistory:"历史记录",
+      nsClearHistory:"清除",
+      nsClearHistoryConfirm:"清除全部历史记录？",
+      nsNoHistory:"暂无历史记录。",
+      nsKeyPh:"在此粘贴 Gemini API 密钥",
+      nsKeyHow:"获取方法：打开 Google AI Studio，用 Google 账号登录，点击“Create API key”并复制密钥。免费，无需银行卡。",
+      nsKeyGet:"免费获取密钥 ↗",
+      nsKeySave:"测试并保存",
+      nsKeyTesting:"正在测试密钥…",
+      nsKeySaved:"✓ 密钥已保存 — 本地人般的质量已开启",
+      nsKeyDelete:"删除",
+      nsKeyDeleted:"密钥已删除 — 已回到基础引擎",
+      nsKeyOn:"✨ 本地人般的质量 (Gemini) 已开启。",
+      nsKeyWarn:"⚠️ 密钥仅保存在本机浏览器中，绝不上传到代码或云端。免费版中 Google 可能使用发送的文字改进产品，请勿翻译秘密内容。",
+      nsKeyEmpty:"请先输入密钥。",
+      nsErrOffline:"无网络 — 翻译需要联网。历史记录仍可查看。",
+      nsErrKey:"API 密钥无效 — 请检查后重新输入。",
+      nsErrQuota:"Gemini 免费额度已用完 — 请稍后再试或明天再试。",
+      nsErrBasicQuota:"免费基础引擎的今日额度已用完 — 明天恢复。在 NativeSay ⚙ 设置中添加 Gemini 密钥后仍可使用。",
+      nsErrBasic:"基础引擎无法翻译 — 请稍后再试。",
+      nsErrFail:"翻译失败 — 请稍后再试。",
+      nsErrEmpty:"请先输入要翻译的文字。",
+      nsErrSame:"源语言和目标语言相同 — 请更改一个。",
       banner:["发工资后先存10%，剩下的再花。","至少存够3个月工资作为应急金。","时刻注意：支出不要超过收入。","先还利息最高的债务。","记下每天的花销，你就会看到多余的钱花在哪里了。","把加班费存起来，别花掉。","每次购物前先问自己：是需要，还是想要？","每次涨工资，让存款涨得比花销多。","小步前进，终成大事。","今天存下的一点钱，就是明天的保障。","能管住钱的人，就能管住生活。","耐心存钱——成果会随时间增长。","每天进步一点点，就是成功的秘诀。","用小步伐走向大目标。"]
     },
     th: {
@@ -894,6 +1182,54 @@
       invalidMsg:'ไฟล์ไม่ถูกต้อง — โปรดเลือกไฟล์ JSON ที่ถูกต้อง',
       curNames:{ MMK:'จ๊าดพม่า', THB:'บาทไทย', JPY:'เยนญี่ปุ่น', CNY:'หยวนจีน' },
       acctTitle:'บัญชี', acctLogin:'เข้าสู่ระบบด้วย Google', acctNote:'เข้าสู่ระบบเฉพาะเมื่อต้องการบันทึกข้อมูลไว้บนคลาวด์ เพื่อไม่ให้ข้อมูลหายเมื่อเปลี่ยนโทรศัพท์', acctLogout:'ออกจากระบบ', acctSyncSynced:'✓ ซิงก์แล้ว', acctSyncSyncing:'กำลังซิงก์…', acctSyncWaiting:'ออฟไลน์ — จะซิงก์เมื่อกลับมาออนไลน์', acctOffline:'ออฟไลน์ — การซิงก์คลาวด์ต้องใช้อินเทอร์เน็ต',
+      nsBtn:"💬 NativeSay",
+      nsTitle:"💬 NativeSay",
+      nsSettingsTitle:"⚙ การตั้งค่า NativeSay — Gemini API",
+      nsKeyExplain:"เพิ่มคีย์ Gemini API แล้ว NativeSay จะแปลด้วยคุณภาพเหมือนเจ้าของภาษา หากไม่มีคีย์จะใช้เครื่องแปลพื้นฐานฟรี",
+ 
+      nsTagline:"ไม่ใช่แค่แปล แต่พูดให้เหมือนเจ้าของภาษา",
+      nsAuto:"ตรวจจับอัตโนมัติ",
+      nsToneNormal:"ปกติ",
+      nsTonePolite:"สุภาพ",
+      nsToneCasual:"เป็นกันเอง",
+      nsToneBusiness:"ธุรกิจ",
+      nsContextPh:"สถานการณ์ (ไม่บังคับ) — เช่น ถามราคาในร้าน",
+      nsInputPh:"พิมพ์ข้อความที่จะแปล…",
+      nsTranslate:"แปล",
+      nsTranslating:"กำลังแปล…",
+      nsClear:"✕ ล้าง",
+      nsCopy:"📋 คัดลอก",
+      nsCopied:"✓ คัดลอกแล้ว",
+      nsListen:"🔊 ฟังเสียง",
+      nsNoVoice:"โทรศัพท์เครื่องนี้ไม่มีเสียงสำหรับภาษานี้",
+      nsBasic:"พื้นฐาน (ฟรี)",
+      nsNative:"✨ Native (Gemini)",
+      nsBasicNote:"กำลังใช้เครื่องแปลพื้นฐานฟรี — คุณภาพทั่วไป เพิ่มคีย์ Gemini ฟรีในการตั้งค่า NativeSay ⚙ เพื่อคุณภาพเหมือนเจ้าของภาษา",
+      nsNativeNote:"✨ กำลังแปลด้วยคุณภาพเหมือนเจ้าของภาษาจาก Gemini",
+      nsAlternatives:"วิธีพูดแบบอื่น",
+      nsHistory:"ประวัติ",
+      nsClearHistory:"ล้าง",
+      nsClearHistoryConfirm:"ล้างประวัติทั้งหมดใช่ไหม?",
+      nsNoHistory:"ยังไม่มีประวัติ",
+      nsKeyPh:"วางคีย์ Gemini API ที่นี่",
+      nsKeyHow:"วิธีรับคีย์: เปิด Google AI Studio เข้าสู่ระบบด้วยบัญชี Google กด “Create API key” แล้วคัดลอกคีย์ ฟรี ไม่ต้องใช้บัตร",
+      nsKeyGet:"รับคีย์ฟรี ↗",
+      nsKeySave:"ทดสอบและบันทึก",
+      nsKeyTesting:"กำลังทดสอบคีย์…",
+      nsKeySaved:"✓ บันทึกคีย์แล้ว — เปิดคุณภาพเหมือนเจ้าของภาษาแล้ว",
+      nsKeyDelete:"ลบ",
+      nsKeyDeleted:"ลบคีย์แล้ว — กลับไปใช้เครื่องแปลพื้นฐาน",
+      nsKeyOn:"✨ เปิดคุณภาพเหมือนเจ้าของภาษา (Gemini) แล้ว",
+      nsKeyWarn:"⚠️ คีย์ถูกเก็บไว้ในเบราว์เซอร์ของโทรศัพท์เครื่องนี้เท่านั้น ไม่เคยอยู่ในโค้ดหรือคลาวด์ ในแพ็กเกจฟรี Google อาจใช้ข้อความที่ส่งไปเพื่อปรับปรุงผลิตภัณฑ์ จึงอย่าแปลเรื่องลับ",
+      nsKeyEmpty:"กรุณาใส่คีย์ก่อน",
+      nsErrOffline:"ไม่มีอินเทอร์เน็ต — การแปลต้องใช้การเชื่อมต่อ ประวัติยังดูได้",
+      nsErrKey:"คีย์ API ไม่ถูกต้อง — กรุณาตรวจสอบและใส่อีกครั้ง",
+      nsErrQuota:"โควตาฟรีของ Gemini หมดแล้ว — รอสักครู่หรือลองใหม่พรุ่งนี้",
+      nsErrBasicQuota:"โควตารายวันของเครื่องแปลพื้นฐานฟรีหมดแล้ว — รีเซ็ตพรุ่งนี้ เพิ่มคีย์ Gemini ในการตั้งค่า NativeSay ⚙ แล้วยังใช้ได้",
+      nsErrBasic:"เครื่องแปลพื้นฐานแปลไม่ได้ — กรุณาลองใหม่ในอีกสักครู่",
+      nsErrFail:"การแปลล้มเหลว — กรุณาลองใหม่ในอีกสักครู่",
+      nsErrEmpty:"กรุณาพิมพ์ข้อความที่จะแปลก่อน",
+      nsErrSame:"ภาษาต้นทางและปลายทางเหมือนกัน — กรุณาเปลี่ยนหนึ่งภาษา",
       banner:["เงินเดือนออกให้เก็บ 10% ก่อน แล้วค่อยใช้ส่วนที่เหลือ","เก็บเงินฉุกเฉินไว้อย่างน้อย 3 เดือนของเงินเดือน","ระวังอย่าให้รายจ่ายมากกว่ารายรับเสมอ","ชำระหนี้ที่ดอกเบี้ยสูงที่สุดก่อน","จดรายจ่ายทุกวัน แล้วจะเห็นว่าเงินรั่วไหลไปทางไหน","เอาเงิน OT ไปออมแทนที่จะใช้","ก่อนซื้ออะไร ถามตัวเองก่อนว่า จำเป็นหรือแค่อยากได้","ทุกครั้งที่เงินเดือนขึ้น ให้เงินออมโตมากกว่าค่าใช้จ่าย","ก้าวเล็กๆ นำไปสู่ผลลัพธ์ที่ยิ่งใหญ่","เงินเล็กๆ ที่ออมวันนี้คือความมั่นคงของพรุ่งนี้","ใครควบคุมเงินได้ ก็ควบคุมชีวิตได้","ออมอย่างอดทน ผลลัพธ์จะเติบโตไปตามเวลา","พัฒนาขึ้นทีละน้อยทุกวันคือเคล็ดลับของความสำเร็จ","เดินสู่เป้าหมายใหญ่ด้วยก้าวเล็กๆ"]
     }
   };
@@ -962,6 +1298,7 @@
     bannerIdx = -1; showBanner();
     if(S.recordMode) renderRecord(); else calc();
     if(!document.getElementById('readingView').classList.contains('hidden')) renderReading();
+    if(!document.getElementById('nativeSayView').classList.contains('hidden')) nsRenderAll();
   }
 
   function calc(){
@@ -1523,15 +1860,15 @@
     document.getElementById('days').focus();
   }
   function showSettings(){ fillSettings(); document.getElementById('mainView').classList.add('hidden'); document.getElementById('slipView').classList.add('hidden'); document.getElementById('aboutView').classList.add('hidden'); document.getElementById('ratesView').classList.add('hidden'); document.getElementById('exchangeView').classList.add('hidden'); document.getElementById('budgetView').classList.add('hidden');
-    document.getElementById('readingView').classList.add('hidden'); document.getElementById('settingsView').classList.remove('hidden'); window.scrollTo(0,0); }
+    document.getElementById('readingView').classList.add('hidden'); document.getElementById('nativeSayView').classList.add('hidden'); document.getElementById('settingsView').classList.remove('hidden'); window.scrollTo(0,0); }
   function showMain(){ document.getElementById('settingsView').classList.add('hidden'); document.getElementById('slipView').classList.add('hidden'); document.getElementById('aboutView').classList.add('hidden'); document.getElementById('ratesView').classList.add('hidden'); document.getElementById('exchangeView').classList.add('hidden'); document.getElementById('budgetView').classList.add('hidden');
-    document.getElementById('readingView').classList.add('hidden'); document.getElementById('mainView').classList.remove('hidden'); calc(); window.scrollTo(0,0); }
+    document.getElementById('readingView').classList.add('hidden'); document.getElementById('nativeSayView').classList.add('hidden'); document.getElementById('mainView').classList.remove('hidden'); calc(); window.scrollTo(0,0); }
   function showSlip(){ calc(); document.getElementById('mainView').classList.add('hidden'); document.getElementById('settingsView').classList.add('hidden'); document.getElementById('aboutView').classList.add('hidden'); document.getElementById('ratesView').classList.add('hidden'); document.getElementById('exchangeView').classList.add('hidden'); document.getElementById('budgetView').classList.add('hidden');
-    document.getElementById('readingView').classList.add('hidden'); document.getElementById('slipView').classList.remove('hidden'); window.scrollTo(0,0); }
+    document.getElementById('readingView').classList.add('hidden'); document.getElementById('nativeSayView').classList.add('hidden'); document.getElementById('slipView').classList.remove('hidden'); window.scrollTo(0,0); }
   function showAbout(){ document.getElementById('mainView').classList.add('hidden'); document.getElementById('settingsView').classList.add('hidden'); document.getElementById('slipView').classList.add('hidden'); document.getElementById('ratesView').classList.add('hidden'); document.getElementById('exchangeView').classList.add('hidden'); document.getElementById('budgetView').classList.add('hidden');
-    document.getElementById('readingView').classList.add('hidden'); document.getElementById('aboutView').classList.remove('hidden'); window.scrollTo(0,0); }
+    document.getElementById('readingView').classList.add('hidden'); document.getElementById('nativeSayView').classList.add('hidden'); document.getElementById('aboutView').classList.remove('hidden'); window.scrollTo(0,0); }
   function showRates(){ document.getElementById('mainView').classList.add('hidden'); document.getElementById('settingsView').classList.add('hidden'); document.getElementById('slipView').classList.add('hidden'); document.getElementById('aboutView').classList.add('hidden'); document.getElementById('exchangeView').classList.add('hidden'); document.getElementById('budgetView').classList.add('hidden');
-    document.getElementById('readingView').classList.add('hidden'); document.getElementById('ratesView').classList.remove('hidden'); window.scrollTo(0,0); }
+    document.getElementById('readingView').classList.add('hidden'); document.getElementById('nativeSayView').classList.add('hidden'); document.getElementById('ratesView').classList.remove('hidden'); window.scrollTo(0,0); }
   /* ===== Exchange ===== */
   const EX_KEY = 'salaryCalcExchange.v1';
   let EX = (function(){
@@ -1653,7 +1990,7 @@
     document.getElementById('aboutView').classList.add('hidden');
     document.getElementById('ratesView').classList.add('hidden');
     document.getElementById('budgetView').classList.add('hidden');
-    document.getElementById('readingView').classList.add('hidden');
+    document.getElementById('readingView').classList.add('hidden'); document.getElementById('nativeSayView').classList.add('hidden');
     document.getElementById('exchangeView').classList.remove('hidden');
     exPairChanged();
     fetchCentral();
@@ -1775,7 +2112,7 @@
     document.getElementById('ratesView').classList.add('hidden');
     document.getElementById('exchangeView').classList.add('hidden');
     document.getElementById('budgetView').classList.remove('hidden');
-    document.getElementById('readingView').classList.add('hidden');
+    document.getElementById('readingView').classList.add('hidden'); document.getElementById('nativeSayView').classList.add('hidden');
     document.getElementById('bgIncome').value = BG.income ? BG.income : '';
     renderBgCal();
     renderBg();
@@ -1872,6 +2209,360 @@
     rdOpenId = 0;
     renderReading();
     window.scrollTo(0, 0);
+  }
+
+  /* ===== NativeSay tab (translate) — local-only key/history, salary data untouched ===== */
+  const NS_MODEL = 'gemini-3.5-flash-lite';
+  const NS_KEY_LS = 'salaryCalcNativeSayKey.v1';
+  const NS_LS = 'salaryCalcNativeSay.v1';
+  const NS_LANGS = { my:'Myanmar (Burmese)', en:'English', zh:'Chinese (Simplified)', th:'Thai' };
+  const NS_MM = { my:'my', en:'en', zh:'zh-CN', th:'th' };
+  const NS_TTS = { my:'my-MM', en:'en-US', zh:'zh-CN', th:'th-TH' };
+  let nsTone = 'normal';
+  let nsLast = null; /* {src,tgt,tone,input,translation,pronunciation,alternatives,note,engine,detected} */
+  let nsBusy = false;
+  function nsLoad(){
+    try{
+      const p = JSON.parse(localStorage.getItem(NS_LS));
+      if(p && typeof p === 'object') return {
+        history: Array.isArray(p.history) ? p.history.slice(0,50) : [],
+        src: ['auto','my','en','zh','th'].includes(p.src) ? p.src : 'auto',
+        tgt: ['my','en','zh','th'].includes(p.tgt) ? p.tgt : 'zh',
+        tone: ['normal','polite','casual','business'].includes(p.tone) ? p.tone : 'normal'
+      };
+    }catch(e){}
+    return { history:[], src:'auto', tgt:'zh', tone:'normal' };
+  }
+  let NS = nsLoad();
+  nsTone = NS.tone;
+  function nsSave(){ try{ localStorage.setItem(NS_LS, JSON.stringify(NS)); }catch(e){} }
+  function nsGetKey(){ try{ return (localStorage.getItem(NS_KEY_LS) || '').trim(); }catch(e){ return ''; } }
+  function nsEl(id){ return document.getElementById(id); }
+  function showNativeSay(){
+    ['mainView','settingsView','slipView','aboutView','ratesView','exchangeView','budgetView','readingView'].forEach(function(id){
+      nsEl(id).classList.add('hidden');
+    });
+    nsEl('nativeSayView').classList.remove('hidden');
+    nsEl('nsSettingsPanel').classList.add('hidden');
+    nsEl('nsSrc').value = NS.src;
+    nsEl('nsTgt').value = NS.tgt;
+    nsRenderAll();
+    window.scrollTo(0, 0);
+  }
+  function nsRenderAll(){
+    document.querySelectorAll('#nsTones .ns-chip').forEach(function(b){
+      b.classList.toggle('active', b.dataset.nstone === nsTone);
+    });
+    nsRenderKeyState();
+    nsEl('nsEngineNote').textContent = nsGetKey() ? t('nsNativeNote') : t('nsBasicNote');
+    nsCount();
+    nsRenderHistory();
+    if(nsLast) nsRenderResult(nsLast);
+  }
+  function nsRenderKeyState(){
+    const key = nsGetKey();
+    if(nsEl('nsKeySaved')) nsEl('nsKeySaved').classList.toggle('hidden', !key);
+    if(nsEl('nsKeyForm')) nsEl('nsKeyForm').classList.toggle('hidden', !!key);
+    if(key && nsEl('nsKeyMasked')) nsEl('nsKeyMasked').textContent = '••••••••' + key.slice(-4);
+  }
+  function nsToggleSettings(){
+    nsRenderKeyState();
+    nsEl('nsSettingsPanel').classList.toggle('hidden');
+  }
+  function nsCloseSettings(){ nsEl('nsSettingsPanel').classList.add('hidden'); }
+  function nsPrefsChanged(){
+    NS.src = nsEl('nsSrc').value; NS.tgt = nsEl('nsTgt').value; nsSave();
+  }
+  function nsSetTone(tone){
+    nsTone = tone; NS.tone = tone; nsSave();
+    document.querySelectorAll('#nsTones .ns-chip').forEach(function(b){
+      b.classList.toggle('active', b.dataset.nstone === nsTone);
+    });
+  }
+  function nsSwap(){
+    const src = nsEl('nsSrc').value, tgt = nsEl('nsTgt').value;
+    if(src === 'auto'){
+      const det = nsLast && nsLast.detected;
+      if(det && det !== tgt){ nsEl('nsSrc').value = tgt; nsEl('nsTgt').value = det; }
+      else { nsEl('nsSrc').value = tgt; nsEl('nsTgt').value = (tgt === 'my' ? 'en' : 'my'); }
+    } else {
+      nsEl('nsSrc').value = tgt; nsEl('nsTgt').value = src;
+    }
+    if(nsLast && nsLast.translation){
+      nsEl('nsInput').value = nsLast.translation;
+      nsCount();
+    }
+    nsPrefsChanged();
+  }
+  function nsCount(){ nsEl('nsCharCount').textContent = nsEl('nsInput').value.length; }
+  function nsClearInput(){
+    nsEl('nsInput').value = ''; nsCount(); nsShowError(''); nsEl('nsInput').focus();
+  }
+  function nsShowError(msg){
+    const e = nsEl('nsError');
+    e.textContent = msg || '';
+    e.classList.toggle('hidden', !msg);
+  }
+  function nsDetect(text){
+    if(/[\u1000-\u109F]/.test(text)) return 'my';
+    if(/[\u0E00-\u0E7F]/.test(text)) return 'th';
+    if(/[\u4E00-\u9FFF]/.test(text)) return 'zh';
+    return 'en';
+  }
+  async function nsTranslate(){
+    if(nsBusy) return;
+    const text = nsEl('nsInput').value.trim();
+    if(!text){ nsShowError(t('nsErrEmpty')); return; }
+    let src = nsEl('nsSrc').value;
+    const tgt = nsEl('nsTgt').value;
+    const detected = (src === 'auto') ? nsDetect(text) : src;
+    if(detected === tgt && src !== 'auto'){ nsShowError(t('nsErrSame')); return; }
+    if(src === 'auto' && detected === tgt){ nsShowError(t('nsErrSame')); return; }
+    if(!navigator.onLine){ nsShowError(t('nsErrOffline')); return; }
+    nsShowError('');
+    nsBusy = true;
+    const btn = nsEl('nsTranslateBtn');
+    btn.disabled = true; btn.textContent = t('nsTranslating');
+    try{
+      const key = nsGetKey();
+      let r;
+      if(key) r = await nsGemini(key, text, src, tgt, nsEl('nsContext').value.trim());
+      else r = await nsBasic(text, detected, tgt);
+      r.src = src; r.tgt = tgt; r.tone = nsTone; r.input = text;
+      if(!r.detected) r.detected = detected;
+      nsLast = r;
+      nsRenderResult(r);
+      NS.history = NS.history.filter(function(h){ return !(h.input === r.input && h.tgt === r.tgt && h.engine === r.engine); });
+      NS.history.unshift({ src:r.src, tgt:r.tgt, tone:r.tone, input:r.input, translation:r.translation,
+        pronunciation:r.pronunciation || '', alternatives:r.alternatives || [], note:r.note || '',
+        engine:r.engine, detected:r.detected });
+      NS.history = NS.history.slice(0, 50);
+      nsSave(); nsRenderHistory();
+    }catch(err){
+      nsShowError(nsErrText(err));
+    }finally{
+      nsBusy = false;
+      btn.disabled = false; btn.textContent = t('nsTranslate');
+    }
+  }
+  function nsErrText(err){
+    const code = err && err.nsCode;
+    if(code === 'offline') return t('nsErrOffline');
+    if(code === 'key') return t('nsErrKey');
+    if(code === 'quota') return t('nsErrQuota');
+    if(code === 'basicQuota') return t('nsErrBasicQuota');
+    if(code === 'basic') return t('nsErrBasic');
+    return t('nsErrFail');
+  }
+  function nsFail(code){ const e = new Error(code); e.nsCode = code; return e; }
+  async function nsFetch(url, opts){
+    let res;
+    try{ res = await fetch(url, opts); }
+    catch(e){ throw nsFail('offline'); }
+    return res;
+  }
+  async function nsBasic(text, src, tgt){
+    /* MyMemory free anonymous tier; chunk long text under its per-request limit. */
+    const chunks = [];
+    let rest = text;
+    while(rest.length > 450){
+      let cut = rest.lastIndexOf('\n', 450);
+      if(cut < 200) cut = rest.lastIndexOf(' ', 450);
+      if(cut < 200) cut = 450;
+      chunks.push(rest.slice(0, cut)); rest = rest.slice(cut).replace(/^\s+/, '');
+    }
+    if(rest) chunks.push(rest);
+    const out = [];
+    for(const chunk of chunks){
+      const url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(chunk) +
+        '&langpair=' + encodeURIComponent(NS_MM[src] + '|' + NS_MM[tgt]);
+      const res = await nsFetch(url);
+      let data = null;
+      try{ data = await res.json(); }catch(e){}
+      const status = data && data.responseStatus;
+      const translated = data && data.responseData && data.responseData.translatedText;
+      if(status === 429 || (translated && /^MYMEMORY WARNING/i.test(translated))) throw nsFail('basicQuota');
+      if(!res.ok || status !== 200 || !translated || /^INVALID/i.test(translated)) throw nsFail('basic');
+      out.push(translated);
+    }
+    return { translation: out.join(' '), pronunciation:'', alternatives:[], note:'', engine:'basic', detected:src };
+  }
+  function nsPrompt(text, src, tgt, context){
+    const toneTxt = { normal:'normal everyday tone', polite:'polite, respectful tone',
+      casual:'casual, friendly tone like talking to a close friend',
+      business:'professional business tone' }[nsTone];
+    const srcTxt = (src === 'auto') ? 'the language of the text (detect it)' : NS_LANGS[src];
+    return 'You are a native-level translator for Myanmar, English, Chinese and Thai.\n' +
+      'Translate the text below from ' + srcTxt + ' into ' + NS_LANGS[tgt] + '.\n' +
+      'Rules:\n' +
+      '- Sound like a native speaker actually talking, NOT a word-for-word literal translation. Use natural phrasing, idioms and sentence structure of the target language.\n' +
+      '- Tone: ' + toneTxt + '.\n' +
+      '- Myanmar target: use natural spoken Burmese (not bookish written style) unless business tone; use ကျွန်တော်/ကျွန်မ correctly and politely.\n' +
+      '- Thai target: use correct polite particles ครับ/ค่ะ when the tone calls for it; natural spoken Thai.\n' +
+      '- Chinese target: Simplified Chinese; choose 你 vs 您 correctly for the tone; natural spoken Mandarin.\n' +
+      '- English target: natural American conversational English.\n' +
+      '- Keep names, numbers, money amounts and dates accurate. Do not add information that is not in the text.\n' +
+      (context ? '- Situation/context: ' + context + '\n' : '') +
+      '- pronunciation: pinyin with tone marks if target is Chinese; simple romanization if target is Thai; a helpful reading aid if target is Myanmar or English, otherwise empty string.\n' +
+      '- alternatives: up to 2 other natural ways to say it, each with a short note (in the source language) on when to use it. Empty array if none.\n' +
+      '- note: one short note (in the source language) only if an idiom/slang/cultural point needs explaining, otherwise empty string.\n' +
+      '- detectedSource: one of "my", "en", "zh", "th".\n' +
+      'Reply with JSON only, no markdown, in exactly this shape:\n' +
+      '{"detectedSource":"my","translation":"...","pronunciation":"...","alternatives":[{"text":"...","note":"..."}],"note":"..."}\n' +
+      'Text to translate:\n' + text;
+  }
+  async function nsGeminiCall(key, prompt, maxTokens){
+    const res = await nsFetch('https://generativelanguage.googleapis.com/v1beta/models/' + NS_MODEL + ':generateContent', {
+      method:'POST',
+      headers:{ 'Content-Type':'application/json', 'x-goog-api-key': key },
+      body: JSON.stringify({
+        contents:[{ parts:[{ text: prompt }] }],
+        generationConfig:{ temperature:0.4, maxOutputTokens: maxTokens || 1024, responseMimeType:'application/json' }
+      })
+    });
+    if(res.status === 400 || res.status === 401 || res.status === 403) throw nsFail('key');
+    if(res.status === 429) throw nsFail('quota');
+    if(!res.ok) throw nsFail('fail');
+    let data = null;
+    try{ data = await res.json(); }catch(e){ throw nsFail('fail'); }
+    const parts = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts;
+    const txt = Array.isArray(parts) ? parts.map(function(p){ return p.text || ''; }).join('') : '';
+    if(!txt) throw nsFail('fail');
+    return txt;
+  }
+  async function nsGemini(key, text, src, tgt, context){
+    const raw = await nsGeminiCall(key, nsPrompt(text, src, tgt, context), 1024);
+    const cleaned = raw.replace(/^\s*```(?:json)?\s*/i, '').replace(/\s*```\s*$/, '').trim();
+    let obj = null;
+    try{ obj = JSON.parse(cleaned); }
+    catch(e){
+      const m = cleaned.match(/\{[\s\S]*\}/);
+      if(m){ try{ obj = JSON.parse(m[0]); }catch(e2){} }
+    }
+    if(!obj || !obj.translation) throw nsFail('fail');
+    return {
+      translation: String(obj.translation),
+      pronunciation: obj.pronunciation ? String(obj.pronunciation) : '',
+      alternatives: Array.isArray(obj.alternatives) ? obj.alternatives.slice(0,2).map(function(a){
+        return { text: String(a && a.text || ''), note: String(a && a.note || '') };
+      }).filter(function(a){ return a.text; }) : [],
+      note: obj.note ? String(obj.note) : '',
+      engine:'gemini',
+      detected: ['my','en','zh','th'].includes(obj.detectedSource) ? obj.detectedSource : null
+    };
+  }
+  function nsRenderResult(r){
+    nsEl('nsResult').classList.remove('hidden');
+    const badge = nsEl('nsBadge');
+    badge.textContent = (r.engine === 'gemini') ? t('nsNative') : t('nsBasic');
+    badge.classList.toggle('native', r.engine === 'gemini');
+    nsEl('nsResultText').textContent = r.translation;
+    const pron = nsEl('nsPron');
+    pron.textContent = r.pronunciation || '';
+    pron.classList.toggle('hidden', !r.pronunciation);
+    const alts = r.alternatives || [];
+    nsEl('nsAlts').classList.toggle('hidden', !alts.length);
+    nsEl('nsAltList').innerHTML = alts.map(function(a){
+      return '<div class="ns-alt-item"><span class="ns-alt-text">' + escHtml(a.text) + '</span>' +
+        (a.note ? '<small>' + escHtml(a.note) + '</small>' : '') + '</div>';
+    }).join('');
+    const note = nsEl('nsNote');
+    note.textContent = r.note || '';
+    note.classList.toggle('hidden', !r.note);
+    nsUpdateListen(r.tgt);
+  }
+  function nsVoiceFor(lang){
+    if(!('speechSynthesis' in window)) return null;
+    const voices = window.speechSynthesis.getVoices() || [];
+    const prefix = NS_TTS[lang].split('-')[0].toLowerCase();
+    return voices.find(function(v){ return (v.lang || '').toLowerCase().replace('_','-').startsWith(prefix); }) || null;
+  }
+  function nsUpdateListen(tgt){
+    const has = !!nsVoiceFor(tgt);
+    nsEl('nsListenBtn').classList.toggle('hidden', !has);
+    nsEl('nsNoVoice').classList.toggle('hidden', has);
+  }
+  if('speechSynthesis' in window){
+    window.speechSynthesis.onvoiceschanged = function(){ if(nsLast) nsUpdateListen(nsLast.tgt); };
+  }
+  function nsListen(){
+    if(!nsLast || !('speechSynthesis' in window)) return;
+    const voice = nsVoiceFor(nsLast.tgt);
+    if(!voice){ nsUpdateListen(nsLast.tgt); return; }
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(nsLast.translation);
+    u.lang = NS_TTS[nsLast.tgt];
+    u.voice = voice;
+    window.speechSynthesis.speak(u);
+  }
+  async function nsCopy(){
+    if(!nsLast) return;
+    let ok = false;
+    try{ await navigator.clipboard.writeText(nsLast.translation); ok = true; }catch(e){}
+    if(!ok){
+      try{
+        const ta = document.createElement('textarea');
+        ta.value = nsLast.translation; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+      }catch(e){}
+    }
+    if(ok){
+      const btn = nsEl('nsCopyBtn');
+      btn.textContent = t('nsCopied');
+      setTimeout(function(){ btn.textContent = t('nsCopy'); }, 1600);
+    }
+  }
+  function nsRenderHistory(){
+    const list = nsEl('nsHistList');
+    nsEl('nsNoHist').classList.toggle('hidden', !!NS.history.length);
+    list.innerHTML = NS.history.map(function(h, i){
+      return '<button type="button" class="ns-hist-item" onclick="nsRestore(' + i + ')">' +
+        '<b>' + escHtml(h.input) + '</b><small>' + escHtml(h.translation) + '</small></button>';
+    }).join('');
+  }
+  function nsRestore(i){
+    const h = NS.history[i];
+    if(!h) return;
+    nsEl('nsSrc').value = h.src; nsEl('nsTgt').value = h.tgt;
+    nsSetTone(h.tone || 'normal');
+    nsEl('nsInput').value = h.input;
+    nsCount(); nsPrefsChanged(); nsShowError('');
+    nsLast = { src:h.src, tgt:h.tgt, tone:h.tone, input:h.input, translation:h.translation,
+      pronunciation:h.pronunciation || '', alternatives:h.alternatives || [], note:h.note || '',
+      engine:h.engine, detected:h.detected };
+    nsRenderResult(nsLast);
+    window.scrollTo(0, 0);
+  }
+  function nsClearHistory(){
+    if(!NS.history.length) return;
+    if(!confirm(t('nsClearHistoryConfirm'))) return;
+    NS.history = []; nsSave(); nsRenderHistory();
+  }
+  async function nsSaveKey(){
+    const key = nsEl('nsKeyInput').value.trim();
+    const msg = nsEl('nsKeyMsg');
+    if(!key){ msg.textContent = t('nsKeyEmpty'); return; }
+    if(!navigator.onLine){ msg.textContent = t('nsErrOffline'); return; }
+    const btn = nsEl('nsKeySaveBtn');
+    btn.disabled = true; btn.textContent = t('nsKeyTesting'); msg.textContent = '';
+    try{
+      await nsGeminiCall(key, 'Reply with JSON only: {"ok":true}', 64);
+      try{ localStorage.setItem(NS_KEY_LS, key); }catch(e){}
+      nsEl('nsKeyInput').value = '';
+      msg.textContent = t('nsKeySaved');
+      nsRenderKeyState();
+    }catch(err){
+      msg.textContent = nsErrText(err);
+    }finally{
+      btn.disabled = false; btn.textContent = t('nsKeySave');
+    }
+  }
+  function nsDeleteKey(){
+    try{ localStorage.removeItem(NS_KEY_LS); }catch(e){}
+    nsEl('nsKeyMsg').textContent = t('nsKeyDeleted');
+    nsRenderKeyState();
   }
   async function shareApp(){
     const url = 'https://paingthutun-dev.github.io/Salary-Calculator/';
