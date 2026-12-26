@@ -2,7 +2,7 @@
    Navigation (index.html) is network-first so updates appear immediately
    when online, with the cached copy as the offline fallback.
    Static assets are cache-first. Bump CACHE when an asset changes. */
-const CACHE = 'salary-calc-v2';
+const CACHE = 'salary-calc-v3';
 const ASSETS = ['index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'version.json'];
 
 self.addEventListener('install', (event) => {

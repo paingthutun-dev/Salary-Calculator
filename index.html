@@ -347,6 +347,76 @@
     .settings-grid{gap:16px;}
     .cal-grid{gap:8px;}
   }
+
+  /* ===== Thai Lottery tab (ထိုင်းထီ) ===== */
+  .lt-countdown{margin-bottom:14px; background:linear-gradient(135deg,#23204a,#3a3570); color:#fff; border-radius:var(--radius); padding:14px 16px; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:14px; box-shadow:0 8px 20px rgba(35,32,74,.28);}
+  .lt-countdown b{color:#f0cf7a; font-variant-numeric:tabular-nums;}
+  .lt-subtabs{display:flex; gap:6px; margin-bottom:14px;}
+  .lt-subtabs button{flex:1; padding:10px 2px; border-radius:999px; border:1.5px solid var(--line); background:var(--card); color:var(--muted); font-size:13px; font-weight:600; cursor:pointer; font-family:inherit; white-space:nowrap;}
+  .lt-subtabs button.active{background:var(--blue); border-color:var(--blue); color:#fff;}
+  body.dark .lt-subtabs button.active{color:#0D0D16;}
+  body.premium .lt-subtabs button.active{color:#2E1A47;}
+  .lt-page{display:none;} .lt-page.active{display:block;}
+  .lt-num{font-size:30px !important; letter-spacing:9px; text-align:center; font-weight:800; font-variant-numeric:tabular-nums;}
+  .lt-date, .lt-textarea{width:100%; padding:13px 14px; font-size:16px; border:1.5px solid var(--line); border-radius:12px; outline:none; background:#F8FAFE; color:var(--text); font-family:inherit;}
+  body.dark .lt-date, body.dark .lt-textarea{background:#23233A;}
+  .lt-date:focus, .lt-textarea:focus{border-color:var(--blue); box-shadow:0 0 0 3px rgba(11,94,215,.15);}
+  .lt-field{margin-bottom:14px;}
+  .lt-row{display:flex; gap:12px;} .lt-row .lt-field{flex:1; min-width:0;}
+  .lt-photo-row{display:flex; gap:10px; align-items:center; margin-bottom:14px;}
+  .lt-photo-row img{width:56px; height:56px; object-fit:cover; border-radius:10px; border:1px solid var(--line);}
+  .lt-draw-tabs{display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; margin-bottom:8px; scrollbar-width:none;}
+  .lt-draw-tabs button{white-space:nowrap; background:var(--card); border:1.5px solid var(--line); color:var(--text); padding:8px 14px; font-size:13px; border-radius:999px; cursor:pointer; font-family:inherit; font-weight:600;}
+  .lt-draw-tabs button.active{background:var(--navy); color:#fff; border-color:var(--navy);}
+  body.dark .lt-draw-tabs button.active{background:#f0cf7a; color:#241c05; border-color:#f0cf7a;}
+  .lt-ticket{display:flex; gap:12px; padding:12px; border:1.5px solid var(--line); border-radius:14px; margin-bottom:10px; align-items:flex-start;}
+  .lt-ticket.winner{border-color:var(--green); background:rgba(14,124,75,.08);}
+  .lt-ticket .lt-no{font-size:25px; font-weight:800; letter-spacing:3px; font-variant-numeric:tabular-nums;}
+  .lt-ticket .lt-meta{font-size:12px; color:var(--muted); margin-top:3px; line-height:1.6;}
+  .lt-ticket .lt-grow{flex:1; min-width:0;}
+  .lt-ticket img.lt-thumb{width:52px; height:52px; object-fit:cover; border-radius:10px; border:1px solid var(--line); cursor:pointer;}
+  .lt-badge{display:inline-block; padding:3px 9px; border-radius:999px; font-size:12px; font-weight:700; white-space:nowrap;}
+  .lt-badge.win{background:var(--green); color:#fff;}
+  .lt-badge.lose{background:var(--bg); color:var(--muted); border:1px solid var(--line);}
+  .lt-badge.wait{background:#f3e7c8; color:#7a5c10;}
+  body.dark .lt-badge.wait{background:#3d3418; color:#f0cf7a;}
+  .lt-icon-btn{background:none; border:none; font-size:17px; padding:5px; color:var(--muted); cursor:pointer;}
+  .lt-win-detail{font-size:13px; color:var(--green); margin-top:5px; line-height:1.7; font-weight:600;}
+  .lt-summary{display:flex; gap:10px; text-align:center; margin-top:6px;}
+  .lt-summary .lt-box{flex:1; background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:12px 4px;}
+  .lt-summary .lt-v{font-size:17px; font-weight:800; font-variant-numeric:tabular-nums;}
+  .lt-summary .lt-k{font-size:11px; color:var(--muted); margin-top:2px; line-height:1.4;}
+  .lt-result-main{text-align:center; padding:4px 0 2px;}
+  .lt-result-main .lt-first{font-size:46px; font-weight:900; letter-spacing:6px; color:var(--navy); font-variant-numeric:tabular-nums;}
+  body.dark .lt-result-main .lt-first{color:#f0cf7a;}
+  .lt-result-grid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:12px; text-align:center;}
+  .lt-result-grid .lt-box{background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:10px 2px;}
+  .lt-result-grid .lt-v{font-size:18px; font-weight:800; letter-spacing:1px; font-variant-numeric:tabular-nums;}
+  .lt-result-grid .lt-k{font-size:11px; color:var(--muted); margin-top:2px; line-height:1.4;}
+  .lt-details{margin-top:12px;}
+  .lt-details summary{cursor:pointer; font-size:14px; font-weight:600; color:var(--blue-dark); padding:6px 0;}
+  .lt-prize-list{font-size:14px; line-height:1.9; font-variant-numeric:tabular-nums; word-break:break-all;}
+  .lt-msg{padding:12px; border-radius:12px; font-size:14px; margin-top:12px; line-height:1.65; display:none;}
+  .lt-msg.ok{display:block; background:rgba(14,124,75,.12); color:var(--green);}
+  .lt-msg.err{display:block; background:rgba(179,38,30,.10); color:#b3261e;}
+  body.dark .lt-msg.err{color:#f2a49e;}
+  .lt-msg.info{display:block; background:#f3e7c8; color:#6b520d;}
+  body.dark .lt-msg.info{background:#3d3418; color:#f0cf7a;}
+  .lt-empty{text-align:center; color:var(--muted); padding:20px 6px; font-size:14px; line-height:1.7;}
+  .lt-stats{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .lt-stats .lt-box{background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:14px;}
+  .lt-stats .lt-v{font-size:20px; font-weight:800; font-variant-numeric:tabular-nums;}
+  .lt-stats .lt-k{font-size:12px; color:var(--muted); margin-top:3px;}
+  .lt-hist-row{display:flex; justify-content:space-between; gap:10px; padding:11px 2px; border-bottom:1px solid var(--line); font-size:14px;}
+  .lt-hist-row:last-child{border-bottom:0;}
+  .lt-hist-row .lt-amt{font-weight:800; font-variant-numeric:tabular-nums; text-align:right;}
+  .lt-pos{color:var(--green);} .lt-neg{color:#b3261e;}
+  .lt-modal{position:fixed; inset:0; background:rgba(0,0,0,.85); display:none; align-items:center; justify-content:center; z-index:200; padding:18px;}
+  .lt-modal.open{display:flex;}
+  .lt-modal img{max-width:100%; max-height:88vh; border-radius:14px;}
+  #ltConfetti{position:fixed; inset:0; pointer-events:none; z-index:190;}
+  .lt-btn-danger{background:rgba(179,38,30,.10); color:#b3261e;}
+
 </style>
 </head>
 <body>
@@ -388,6 +458,7 @@
         <button class="linkbtn" onclick="showBudget()" data-t="bgBtn">💰 ဘတ်ဂျက်</button>
         <button class="linkbtn" onclick="showReading()" data-t="readBtn">📖 စာဖတ်ရန်</button>
         <button class="linkbtn" onclick="showNativeSay()" data-t="nsBtn">💬 NativeSay</button>
+        <button class="linkbtn" onclick="showLottery()" data-t="ltBtn">🎟️ ထိုင်းထီ</button>
         <button class="linkbtn" onclick="shareApp()" id="shareBtn" data-t="shareBtn">📤 မျှဝေ</button>
         <button class="linkbtn" onclick="showSettings()" data-t="settingsBtn">⚙️</button>
       </div>
@@ -859,14 +930,169 @@
     </div>
   </div>
 
+  <!-- ===== Thai Lottery (ထိုင်းထီ) ===== -->
+  <div id="lotteryView" class="hidden">
+    <div class="topbar">
+      <h2 data-lt="title">🎟️ ထိုင်းထီ တိုက်စစ်</h2>
+      <button class="linkbtn" onclick="showMain()" data-t="back">← ပြန်သွားမယ်</button>
+    </div>
+    <div class="lt-countdown">
+      <span id="ltNextLabel">—</span>
+      <b id="ltCountdown">—</b>
+    </div>
+    <div class="lt-subtabs">
+      <button type="button" data-ltpage="tickets" class="active" onclick="ltSwitchPage('tickets')">🎟️ <span data-lt="navTickets">လက်မှတ်</span></button>
+      <button type="button" data-ltpage="results" onclick="ltSwitchPage('results')">🏆 <span data-lt="navResults">ထွက်ဂဏန်း</span></button>
+      <button type="button" data-ltpage="history" onclick="ltSwitchPage('history')">📊 <span data-lt="navHistory">မှတ်တမ်း</span></button>
+      <button type="button" data-ltpage="more" onclick="ltSwitchPage('more')">🏅 <span data-lt="navMore">ဆုကြေး</span></button>
+    </div>
+
+    <div class="lt-page active" id="lt-page-tickets">
+      <div class="card">
+        <h2 id="ltFormTitle">➕ <span data-lt="addTicket">လက်မှတ် ထည့်ရန်</span></h2>
+        <div class="lt-field">
+          <label data-lt="drawDate">ထွက်မည့်ရက် (งวดวันที่)</label>
+          <input type="date" id="ltDrawDate" class="lt-date">
+        </div>
+        <div class="lt-field">
+          <label data-lt="ticketNo">ထီနံပါတ် ၆ လုံး</label>
+          <input type="text" id="ltTicketNo" class="lt-num" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="off">
+        </div>
+        <div class="lt-row">
+          <div class="lt-field"><label data-lt="qty">လက်မှတ်အရေအတွက် (ใบ)</label><input type="number" id="ltQty" min="1" max="999" value="1"></div>
+          <div class="lt-field"><label data-lt="price">တစ်စောင်ဈေး (฿)</label><input type="number" id="ltPrice" min="0" value="80"></div>
+        </div>
+        <div class="lt-field">
+          <label data-lt="note">မှတ်ချက် (မထည့်လည်းရ)</label>
+          <input type="text" id="ltNote" data-ltp="notePh" placeholder="ဥပမာ — ကားနံပါတ်၊ မွေးနေ့">
+        </div>
+        <div class="lt-photo-row">
+          <button type="button" class="btn btn-ghost" style="flex:1" onclick="document.getElementById('ltPhotoInput').click()">📷 <span data-lt="addPhoto">လက်မှတ်ပုံ ထည့်ရန်</span></button>
+          <img id="ltPhotoPreview" style="display:none" alt="">
+          <button type="button" class="lt-icon-btn" id="ltPhotoRemove" style="display:none" onclick="ltRemovePhoto()">✕</button>
+        </div>
+        <input type="file" id="ltPhotoInput" accept="image/*" capture="environment" style="display:none">
+        <button type="button" class="btn btn-blue" onclick="ltAddTicket()">💾 <span data-lt="saveTicket">လက်မှတ် သိမ်းမယ်</span></button>
+        <button type="button" class="btn btn-ghost hidden" id="ltCancelEdit" style="margin-top:10px" onclick="ltCancelEdit()">✕ <span data-lt="cancelEdit">ပြင်တာ ရပ်မယ်</span></button>
+        <details class="lt-details">
+          <summary>📋 <span data-lt="bulkAdd">နံပါတ်များစွာ တစ်ခါတည်း ထည့်ရန်</span></summary>
+          <div class="lt-field" style="margin-top:10px">
+            <label data-lt="bulkHint">နံပါတ် ၆ လုံးစီကို space / comma / အသစ်စာကြောင်း ခြားပြီး paste လုပ်ပါ</label>
+            <textarea id="ltBulkText" class="lt-textarea" rows="4" placeholder="062747 123401&#10;605203, 766703"></textarea>
+          </div>
+          <button type="button" class="btn btn-blue" onclick="ltBulkAdd()"><span data-lt="bulkSave">အားလုံး သိမ်းမယ်</span></button>
+        </details>
+        <p class="note" style="margin-top:12px" data-lt="localHint">နံပါတ်နဲ့ ပုံတွေကို ဒီဖုန်းထဲမှာပဲ သိမ်းတယ် — server/cloud ကို မပို့ဘူး။</p>
+      </div>
+
+      <div class="card">
+        <h2>🎟️ <span data-lt="myTickets">ကျွန်တော့်လက်မှတ်များ</span></h2>
+        <div class="lt-draw-tabs" id="ltDrawTabs"></div>
+        <div id="ltSearchRow" style="display:none; margin-bottom:10px">
+          <input type="text" id="ltSearchBox" inputmode="numeric" data-ltp="searchPh" placeholder="🔎 နံပါတ် ရှာရန်">
+        </div>
+        <div id="ltList"></div>
+        <div class="lt-summary" id="ltSummary" style="display:none">
+          <div class="lt-box"><div class="lt-v" id="ltSumTickets">0</div><div class="lt-k" data-lt="ticketsCount">လက်မှတ်</div></div>
+          <div class="lt-box"><div class="lt-v" id="ltSumCost">฿0</div><div class="lt-k" data-lt="cost">ကုန်ကျငွေ</div></div>
+          <div class="lt-box"><div class="lt-v" id="ltSumWin">—</div><div class="lt-k" data-lt="wonGross">ပေါက်ငွေ (အကြမ်း)</div></div>
+        </div>
+        <button type="button" class="btn btn-blue" id="ltCheckBtn" style="margin-top:14px" onclick="ltCheckCurrent()">🔍 <span data-lt="checkNow">ထွက်ဂဏန်းနဲ့ တိုက်စစ်မယ်</span></button>
+        <button type="button" class="btn btn-ghost" id="ltDupBtn" style="margin-top:10px; display:none" onclick="ltDupNext()">⏭️ <span data-lt="dupNext">ဒီအပတ်နံပါတ်တွေကို နောက်အပတ် ထပ်ထိုးထားမယ်</span></button>
+        <div class="lt-msg" id="ltMsg"></div>
+        <p class="note" style="margin-top:12px" data-lt="checkHint">ထွက်ရက် ၁၄:၃၀–၁၆:၀၀ (ထိုင်းအချိန်) နောက်ပိုင်း တိုက်စစ်ပါ။ ရလဒ်ကို GLO official API ကနေ တိုက်ရိုက်ယူတယ်။ app ဖွင့်တိုင်း မစစ်ရသေးတဲ့ အပတ်တွေကို အလိုအလျောက် စစ်ပေးတယ်။</p>
+      </div>
+      <div id="ltResultBox"></div>
+    </div>
+
+    <div class="lt-page" id="lt-page-results">
+      <div class="card">
+        <h2>🏆 <span data-lt="results">ထွက်ဂဏန်း</span></h2>
+        <button type="button" class="btn btn-blue" onclick="ltFetchLatest()">🔄 <span data-lt="fetchLatest">နောက်ဆုံး ထွက်ဂဏန်း ယူမယ်</span></button>
+        <div class="lt-field" style="margin-top:14px">
+          <label data-lt="pastDraw">အရင်အပတ် ရလဒ် ကြည့်ရန်</label>
+          <div class="lt-row">
+            <div class="lt-field" style="margin-bottom:0"><input type="date" id="ltPastDate" class="lt-date"></div>
+            <button type="button" class="btn btn-ghost" style="flex:0 0 110px" onclick="ltFetchPast()"><span data-lt="view">ကြည့်မယ်</span></button>
+          </div>
+        </div>
+        <div class="lt-msg" id="ltMsgResults"></div>
+      </div>
+      <div id="ltLatestBox"></div>
+      <div class="card">
+        <details class="lt-details" style="margin-top:0">
+          <summary>✍️ <span data-lt="manualTitle">ထွက်ဂဏန်း ကိုယ်တိုင် ထည့်တိုက်စစ်ရန် (API မရတဲ့အခါ)</span></summary>
+          <div class="lt-field" style="margin-top:10px"><label data-lt="manualDate">ထွက်ရက်</label><input type="date" id="ltMDate" class="lt-date"></div>
+          <div class="lt-field"><label data-lt="mFirst">ပထမဆု ၆ လုံး</label><input type="text" id="ltMFirst" inputmode="numeric" maxlength="6" placeholder="605203"></div>
+          <div class="lt-row">
+            <div class="lt-field"><label data-lt="mFront">ရှေ့ ၃ လုံး (၂ ခု)</label><input type="text" id="ltMFront" placeholder="062 766"></div>
+            <div class="lt-field"><label data-lt="mBack">နောက် ၃ လုံး (၂ ခု)</label><input type="text" id="ltMBack" placeholder="703 747"></div>
+            <div class="lt-field"><label data-lt="mLast2">နောက် ၂ လုံး</label><input type="text" id="ltMLast2" inputmode="numeric" maxlength="2" placeholder="01"></div>
+          </div>
+          <div class="lt-field"><label data-lt="mSecond">ဒုတိယဆု (၅ ခု၊ space ခြား)</label><textarea id="ltMSecond" class="lt-textarea" rows="2"></textarea></div>
+          <div class="lt-field"><label data-lt="mThird">တတိယဆု (၁၀ ခု)</label><textarea id="ltMThird" class="lt-textarea" rows="2"></textarea></div>
+          <div class="lt-field"><label data-lt="mFourth">စတုတ္ထဆု (၅၀ ခု)</label><textarea id="ltMFourth" class="lt-textarea" rows="3"></textarea></div>
+          <div class="lt-field"><label data-lt="mFifth">ပဉ္စမဆု (၁၀၀ ခု)</label><textarea id="ltMFifth" class="lt-textarea" rows="3"></textarea></div>
+          <button type="button" class="btn btn-blue" onclick="ltManualCheck()"><span data-lt="manualCheck">ဒီဂဏန်းတွေနဲ့ တိုက်စစ်မယ်</span></button>
+          <p class="note" style="margin-top:10px" data-lt="manualHint">ပထမဆုနဲ့ ကပ်လျက် (±1) ဆုကို အလိုအလျောက် တွက်ပေးတယ်။ ၂–၅ ဆု မထည့်ရင် အဲဒီဆုတွေကို မစစ်ဘူး။</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="lt-page" id="lt-page-history">
+      <div class="card">
+        <h2>📊 <span data-lt="stats">စာရင်းချုပ်</span></h2>
+        <div class="lt-stats">
+          <div class="lt-box"><div class="lt-v" id="ltStSpent">฿0</div><div class="lt-k" data-lt="totalSpent">စုစုပေါင်း ထိုးငွေ</div></div>
+          <div class="lt-box"><div class="lt-v" id="ltStWon">฿0</div><div class="lt-k" data-lt="totalWon">စုစုပေါင်း ပေါက်ငွေ</div></div>
+          <div class="lt-box"><div class="lt-v" id="ltStNet">฿0</div><div class="lt-k" data-lt="net">အမြတ် / အရှုံး</div></div>
+          <div class="lt-box"><div class="lt-v" id="ltStBest">฿0</div><div class="lt-k" data-lt="bestWin">အကြီးဆုံး ပေါက်ငွေ</div></div>
+          <div class="lt-box"><div class="lt-v" id="ltStDraws">0</div><div class="lt-k" data-lt="drawsPlayed">ထိုးခဲ့တဲ့ အပတ်</div></div>
+          <div class="lt-box"><div class="lt-v" id="ltStWinTickets">0</div><div class="lt-k" data-lt="winningTickets">ပေါက်တဲ့ လက်မှတ်</div></div>
+        </div>
+        <button type="button" class="btn btn-ghost" style="margin-top:14px" onclick="ltShare()">📤 <span data-lt="share">ရလဒ် မျှဝေမယ် / ကူးမယ်</span></button>
+      </div>
+      <div class="card">
+        <h2>🗂️ <span data-lt="perDraw">အပတ်အလိုက် မှတ်တမ်း</span></h2>
+        <div id="ltHistoryList"></div>
+      </div>
+    </div>
+
+    <div class="lt-page" id="lt-page-more">
+      <div class="card">
+        <h2>🏅 <span data-lt="prizeTable">ဆုကြေးဇယား (တစ်စောင်)</span></h2>
+        <div class="lt-prize-list" id="ltPrizeTable"></div>
+        <p class="note" style="margin-top:10px" data-lt="prizeHint">လက်မှတ်တစ်စောင်က ဆုတစ်ခုထက်ပို ပေါက်နိုင်တယ် — ပေါက်သမျှ အားလုံး ပေါင်းပေးတယ်။ ပေါက်ငွေကနေ အခွန် (stamp duty) ၀.၅% ဖြတ်တယ်။ ဆုကို ထွက်ရက်ကနေ ၂ နှစ်အတွင်း ထုတ်ရတယ်။</p>
+      </div>
+      <div class="card">
+        <h2>🔔 <span data-lt="reminders">သတိပေးချက်များ</span></h2>
+        <button type="button" class="btn btn-ghost" onclick="ltEnableNotify()">🔔 <span data-lt="notify">ပေါက်ရင် သတိပေးချက် ဖွင့်မယ်</span></button>
+        <p class="note" style="margin-top:8px" data-lt="notifyHint">app ဖွင့်ပြီး တိုက်စစ်တဲ့အခါ ပေါက်တာတွေ့ရင် notification ပြပေးမယ်။</p>
+        <button type="button" class="btn btn-ghost" style="margin-top:10px" onclick="ltCalendar()">📅 <span data-lt="calendar">နောက်အပတ် တိုက်စစ်ဖို့ ပြက္ခဒိန် သတိပေးချက် ထည့်မယ်</span></button>
+      </div>
+      <div class="card">
+        <h2>💾 <span data-lt="backup">Backup</span></h2>
+        <button type="button" class="btn btn-ghost" onclick="ltExport()">⬇️ <span data-lt="export">ထီဒေတာ export လုပ်မယ် (JSON)</span></button>
+        <button type="button" class="btn btn-ghost" style="margin-top:10px" onclick="document.getElementById('ltImportInput').click()">⬆️ <span data-lt="import">ထီဒေတာ import လုပ်မယ်</span></button>
+        <input type="file" id="ltImportInput" accept="application/json,.json" style="display:none">
+        <button type="button" class="btn lt-btn-danger" style="margin-top:10px" onclick="ltClearAll()">🗑️ <span data-lt="clearAll">ထီဒေတာအားလုံး ဖျက်မယ်</span></button>
+        <div class="lt-msg" id="ltMsgMore"></div>
+      </div>
+      <p class="note" style="text-align:center" data-lt="footer">ရလဒ်အရင်းအမြစ် — สำนักงานสลากกินแบ่งรัฐบาล (GLO) official API · ဆုထုတ်ခါနီး GLO official ရလဒ်နဲ့ ထပ်အတည်ပြုပါ။ ဒီ tab က ထီရောင်းတာ/ထိုးတာ မလုပ်ဘူး — တိုက်စစ်ပေးရုံပဲ။</p>
+    </div>
+  </div>
+  <canvas id="ltConfetti"></canvas>
+  <div class="lt-modal" id="ltPhotoModal" onclick="this.classList.remove('open')"><img id="ltPhotoModalImg" alt=""></div>
+
 </div>
 
 <div id="printArea"></div>
 
 <script>
   const KEY = 'salaryCalcSettings.v2', OLD_KEY = 'salaryCalcSettings.v1';
-  const APP_VERSION = '1.3.4';
+  const APP_VERSION = '1.4.0';
   const APP_NOTES = [
+    'ထိုင်းထီ တိုက်စစ် tab (🎟️) ထည့်သွင်းခြင်း',
     'Budget tab (ဘတ်ဂျက်) ထည့်သွင်းခြင်း',
     'Slip ကို ပုံအဖြစ် သိမ်းလို့ရခြင်း',
     'Slip မှာ နာမည် ပြခြင်း',
@@ -934,6 +1160,7 @@
       curNames:{ MMK:'မြန်မာကျပ်', THB:'ထိုင်းဘတ်', JPY:'ဂျပန်ယန်း', CNY:'တရုတ်ယွမ်' },
       acctTitle:'အကောင့်', acctLogin:'Google နဲ့ Login', acctNote:'ဖုန်းပြောင်းလည်း data မပျောက်ချင်မှ login လုပ်ပါ — data ကို cloud မှာ သိမ်းပေးမယ်။', acctLogout:'Logout လုပ်မယ်', acctSyncSynced:'✓ Sync ပြီးပါပြီ', acctSyncSyncing:'Sync လုပ်နေသည်…', acctSyncWaiting:'Offline — အင်တာနက်ရရင် sync လုပ်မယ်', acctOffline:'Offline — cloud sync အတွက် အင်တာနက်လိုတယ်',
       nsBtn:"💬 NativeSay",
+      ltBtn:"🎟️ ထိုင်းထီ",
       nsTitle:"💬 NativeSay",
       nsSettingsTitle:"⚙ NativeSay setting — Gemini API",
       nsKeyExplain:"Gemini API key ထည့်ထားရင် NativeSay မှာ native လို သဘာဝကျတဲ့ အရည်အသွေးနဲ့ ဘာသာပြန်ပေးပါမယ်။ Key မရှိရင် အခြေခံ အခမဲ့ engine နဲ့ ပြန်ပေးပါတယ်။",
@@ -1017,6 +1244,7 @@
       curNames:{ MMK:'Myanmar Kyat', THB:'Thai Baht', JPY:'Japanese Yen', CNY:'Chinese Yuan' },
       acctTitle:'Account', acctLogin:'Login with Google', acctNote:'Login only if you want your data saved to the cloud so it survives phone switches.', acctLogout:'Logout', acctSyncSynced:'✓ Synced', acctSyncSyncing:'Syncing…', acctSyncWaiting:'Offline — will sync when back online', acctOffline:'Offline — internet is needed for cloud sync',
       nsBtn:"💬 NativeSay",
+      ltBtn:"🎟️ Lottery",
       nsTitle:"💬 NativeSay",
       nsSettingsTitle:"⚙ NativeSay setting — Gemini API",
       nsKeyExplain:"Add a Gemini API key and NativeSay translates with native-like quality. Without a key it uses the free basic engine.",
@@ -1100,6 +1328,7 @@
       curNames:{ MMK:'缅甸元', THB:'泰铢', JPY:'日元', CNY:'人民币' },
       acctTitle:'账号', acctLogin:'使用 Google 登录', acctNote:'只有希望数据保存到云端、换手机也不丢失时才需要登录。', acctLogout:'退出登录', acctSyncSynced:'✓ 已同步', acctSyncSyncing:'正在同步…', acctSyncWaiting:'离线 — 恢复网络后将同步', acctOffline:'离线 — 云同步需要网络',
       nsBtn:"💬 NativeSay",
+      ltBtn:"🎟️ 泰国彩票",
       nsTitle:"💬 NativeSay",
       nsSettingsTitle:"⚙ NativeSay 设置 — Gemini API",
       nsKeyExplain:"添加 Gemini API 密钥后，NativeSay 将以本地人般的质量翻译。没有密钥时使用免费基础引擎。",
@@ -1183,6 +1412,7 @@
       curNames:{ MMK:'จ๊าดพม่า', THB:'บาทไทย', JPY:'เยนญี่ปุ่น', CNY:'หยวนจีน' },
       acctTitle:'บัญชี', acctLogin:'เข้าสู่ระบบด้วย Google', acctNote:'เข้าสู่ระบบเฉพาะเมื่อต้องการบันทึกข้อมูลไว้บนคลาวด์ เพื่อไม่ให้ข้อมูลหายเมื่อเปลี่ยนโทรศัพท์', acctLogout:'ออกจากระบบ', acctSyncSynced:'✓ ซิงก์แล้ว', acctSyncSyncing:'กำลังซิงก์…', acctSyncWaiting:'ออฟไลน์ — จะซิงก์เมื่อกลับมาออนไลน์', acctOffline:'ออฟไลน์ — การซิงก์คลาวด์ต้องใช้อินเทอร์เน็ต',
       nsBtn:"💬 NativeSay",
+      ltBtn:"🎟️ สลากฯ",
       nsTitle:"💬 NativeSay",
       nsSettingsTitle:"⚙ การตั้งค่า NativeSay — Gemini API",
       nsKeyExplain:"เพิ่มคีย์ Gemini API แล้ว NativeSay จะแปลด้วยคุณภาพเหมือนเจ้าของภาษา หากไม่มีคีย์จะใช้เครื่องแปลพื้นฐานฟรี",
@@ -1272,6 +1502,7 @@
     document.documentElement.lang = S.lang;
     document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
     document.querySelectorAll('[data-tp]').forEach(el => { el.placeholder = t(el.dataset.tp); });
+    if(window.ltRenderAll) ltRenderAll();
     const sel = document.getElementById('sCur');
     sel.innerHTML = '';
     CURS.forEach(c => {
@@ -1860,15 +2091,15 @@
     document.getElementById('days').focus();
   }
   function showSettings(){ fillSettings(); document.getElementById('mainView').classList.add('hidden'); document.getElementById('slipView').classList.add('hidden'); document.getElementById('aboutView').classList.add('hidden'); document.getElementById('ratesView').classList.add('hidden'); document.getElementById('exchangeView').classList.add('hidden'); document.getElementById('budgetView').classList.add('hidden');
-    document.getElementById('readingView').classList.add('hidden'); document.getElementById('nativeSayView').classList.add('hidden'); document.getElementById('settingsView').classList.remove('hidden'); window.scrollTo(0,0); }
+    document.getElementById('readingView').classList.add('hidden'); document.getElementById('nativeSayView').classList.add('hidden'); document.getElementById('lotteryView').classList.add('hidden'); document.getElementById('settingsView').classList.remove('hidden'); window.scrollTo(0,0); }
   function showMain(){ document.getElementById('settingsView').classList.add('hidden'); document.getElementById('slipView').classList.add('hidden'); document.getElementById('aboutView').classList.add('hidden'); document.getElementById('ratesView').classList.add('hidden'); document.getElementById('exchangeView').classList.add('hidden'); document.getElementById('budgetView').classList.add('hidden');
-    document.getElementById('readingView').classList.add('hidden'); document.getElementById('nativeSayView').classList.add('hidden'); document.getElementById('mainView').classList.remove('hidden'); calc(); window.scrollTo(0,0); }
+    document.getElementById('readingView').classList.add('hidden'); document.getElementById('nativeSayView').classList.add('hidden'); document.getElementById('lotteryView').classList.add('hidden'); document.getElementById('mainView').classList.remove('hidden'); calc(); window.scrollTo(0,0); }
   function showSlip(){ calc(); document.getElementById('mainView').classList.add('hidden'); document.getElementById('settingsView').classList.add('hidden'); document.getElementById('aboutView').classList.add('hidden'); document.getElementById('ratesView').classList.add('hidden'); document.getElementById('exchangeView').classList.add('hidden'); document.getElementById('budgetView').classList.add('hidden');
-    document.getElementById('readingView').classList.add('hidden'); document.getElementById('nativeSayView').classList.add('hidden'); document.getElementById('slipView').classList.remove('hidden'); window.scrollTo(0,0); }
+    document.getElementById('readingView').classList.add('hidden'); document.getElementById('nativeSayView').classList.add('hidden'); document.getElementById('lotteryView').classList.add('hidden'); document.getElementById('slipView').classList.remove('hidden'); window.scrollTo(0,0); }
   function showAbout(){ document.getElementById('mainView').classList.add('hidden'); document.getElementById('settingsView').classList.add('hidden'); document.getElementById('slipView').classList.add('hidden'); document.getElementById('ratesView').classList.add('hidden'); document.getElementById('exchangeView').classList.add('hidden'); document.getElementById('budgetView').classList.add('hidden');
-    document.getElementById('readingView').classList.add('hidden'); document.getElementById('nativeSayView').classList.add('hidden'); document.getElementById('aboutView').classList.remove('hidden'); window.scrollTo(0,0); }
+    document.getElementById('readingView').classList.add('hidden'); document.getElementById('nativeSayView').classList.add('hidden'); document.getElementById('lotteryView').classList.add('hidden'); document.getElementById('aboutView').classList.remove('hidden'); window.scrollTo(0,0); }
   function showRates(){ document.getElementById('mainView').classList.add('hidden'); document.getElementById('settingsView').classList.add('hidden'); document.getElementById('slipView').classList.add('hidden'); document.getElementById('aboutView').classList.add('hidden'); document.getElementById('exchangeView').classList.add('hidden'); document.getElementById('budgetView').classList.add('hidden');
-    document.getElementById('readingView').classList.add('hidden'); document.getElementById('nativeSayView').classList.add('hidden'); document.getElementById('ratesView').classList.remove('hidden'); window.scrollTo(0,0); }
+    document.getElementById('readingView').classList.add('hidden'); document.getElementById('nativeSayView').classList.add('hidden'); document.getElementById('lotteryView').classList.add('hidden'); document.getElementById('ratesView').classList.remove('hidden'); window.scrollTo(0,0); }
   /* ===== Exchange ===== */
   const EX_KEY = 'salaryCalcExchange.v1';
   let EX = (function(){
@@ -1990,7 +2221,7 @@
     document.getElementById('aboutView').classList.add('hidden');
     document.getElementById('ratesView').classList.add('hidden');
     document.getElementById('budgetView').classList.add('hidden');
-    document.getElementById('readingView').classList.add('hidden'); document.getElementById('nativeSayView').classList.add('hidden');
+    document.getElementById('readingView').classList.add('hidden'); document.getElementById('nativeSayView').classList.add('hidden'); document.getElementById('lotteryView').classList.add('hidden');
     document.getElementById('exchangeView').classList.remove('hidden');
     exPairChanged();
     fetchCentral();
@@ -2112,7 +2343,7 @@
     document.getElementById('ratesView').classList.add('hidden');
     document.getElementById('exchangeView').classList.add('hidden');
     document.getElementById('budgetView').classList.remove('hidden');
-    document.getElementById('readingView').classList.add('hidden'); document.getElementById('nativeSayView').classList.add('hidden');
+    document.getElementById('readingView').classList.add('hidden'); document.getElementById('nativeSayView').classList.add('hidden'); document.getElementById('lotteryView').classList.add('hidden');
     document.getElementById('bgIncome').value = BG.income ? BG.income : '';
     renderBgCal();
     renderBg();
@@ -2205,6 +2436,7 @@
     document.getElementById('ratesView').classList.add('hidden');
     document.getElementById('exchangeView').classList.add('hidden');
     document.getElementById('budgetView').classList.add('hidden');
+    document.getElementById('nativeSayView').classList.add('hidden'); document.getElementById('lotteryView').classList.add('hidden');
     document.getElementById('readingView').classList.remove('hidden');
     rdOpenId = 0;
     renderReading();
@@ -2239,7 +2471,7 @@
   function nsGetKey(){ try{ return (localStorage.getItem(NS_KEY_LS) || '').trim(); }catch(e){ return ''; } }
   function nsEl(id){ return document.getElementById(id); }
   function showNativeSay(){
-    ['mainView','settingsView','slipView','aboutView','ratesView','exchangeView','budgetView','readingView'].forEach(function(id){
+    ['mainView','settingsView','slipView','aboutView','ratesView','exchangeView','budgetView','readingView','lotteryView'].forEach(function(id){
       nsEl(id).classList.add('hidden');
     });
     nsEl('nativeSayView').classList.remove('hidden');
@@ -2944,5 +3176,766 @@
   fbInit();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "80fa29d416e645e08f4a7a08aa3e07be"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+/* ===== Thai Lottery tab (ထိုင်းထီ) — local-only data, salary data untouched ===== */
+(function(){
+"use strict";
+const LT_I18N = {
+my:{title:"🎟️ ထိုင်းထီ တိုက်စစ်",navTickets:"လက်မှတ်",navResults:"ထွက်ဂဏန်း",navHistory:"မှတ်တမ်း",navMore:"ဆုကြေး",
+addTicket:"လက်မှတ် ထည့်ရန်",editTicket:"လက်မှတ် ပြင်ရန်",drawDate:"ထွက်မည့်ရက် (งวดวันที่)",ticketNo:"ထီနံပါတ် ၆ လုံး",
+qty:"လက်မှတ်အရေအတွက် (ใบ)",price:"တစ်စောင်ဈေး (฿)",note:"မှတ်ချက် (မထည့်လည်းရ)",notePh:"ဥပမာ — ကားနံပါတ်၊ မွေးနေ့",
+addPhoto:"လက်မှတ်ပုံ ထည့်ရန်",saveTicket:"လက်မှတ် သိမ်းမယ်",cancelEdit:"ပြင်တာ ရပ်မယ်",
+bulkAdd:"နံပါတ်များစွာ တစ်ခါတည်း ထည့်ရန်",bulkHint:"နံပါတ် ၆ လုံးစီကို space / comma / အသစ်စာကြောင်း ခြားပြီး paste လုပ်ပါ",bulkSave:"အားလုံး သိမ်းမယ်",
+localHint:"နံပါတ်နဲ့ ပုံတွေကို ဒီဖုန်းထဲမှာပဲ သိမ်းတယ် — server/cloud ကို မပို့ဘူး။",
+myTickets:"ကျွန်တော့်လက်မှတ်များ",searchPh:"🔎 နံပါတ် ရှာရန်",ticketsCount:"လက်မှတ်",cost:"ကုန်ကျငွေ",wonGross:"ပေါက်ငွေ (အကြမ်း)",
+checkNow:"ထွက်ဂဏန်းနဲ့ တိုက်စစ်မယ်",dupNext:"ဒီအပတ်နံပါတ်တွေကို နောက်အပတ် ထပ်ထိုးထားမယ်",
+checkHint:"ထွက်ရက် ၁၄:၃၀–၁၆:၀၀ (ထိုင်းအချိန်) နောက်ပိုင်း တိုက်စစ်ပါ။ ရလဒ်ကို GLO official API ကနေ တိုက်ရိုက်ယူတယ်။ app ဖွင့်တိုင်း မစစ်ရသေးတဲ့ အပတ်တွေကို အလိုအလျောက် စစ်ပေးတယ်။",
+results:"ထွက်ဂဏန်း",fetchLatest:"နောက်ဆုံး ထွက်ဂဏန်း ယူမယ်",pastDraw:"အရင်အပတ် ရလဒ် ကြည့်ရန်",view:"ကြည့်မယ်",
+manualTitle:"ထွက်ဂဏန်း ကိုယ်တိုင် ထည့်တိုက်စစ်ရန် (API မရတဲ့အခါ)",manualDate:"ထွက်ရက်",mFirst:"ပထမဆု ၆ လုံး",
+mFront:"ရှေ့ ၃ လုံး (၂ ခု)",mBack:"နောက် ၃ လုံး (၂ ခု)",mLast2:"နောက် ၂ လုံး",mSecond:"ဒုတိယဆု (၅ ခု၊ space ခြား)",
+mThird:"တတိယဆု (၁၀ ခု)",mFourth:"စတုတ္ထဆု (၅၀ ခု)",mFifth:"ပဉ္စမဆု (၁၀၀ ခု)",manualCheck:"ဒီဂဏန်းတွေနဲ့ တိုက်စစ်မယ်",
+manualHint:"ပထမဆုနဲ့ ကပ်လျက် (±1) ဆုကို အလိုအလျောက် တွက်ပေးတယ်။ ၂–၅ ဆု မထည့်ရင် အဲဒီဆုတွေကို မစစ်ဘူး။",
+stats:"စာရင်းချုပ်",totalSpent:"စုစုပေါင်း ထိုးငွေ",totalWon:"စုစုပေါင်း ပေါက်ငွေ",net:"အမြတ် / အရှုံး",bestWin:"အကြီးဆုံး ပေါက်ငွေ",
+drawsPlayed:"ထိုးခဲ့တဲ့ အပတ်",winningTickets:"ပေါက်တဲ့ လက်မှတ်",share:"ရလဒ် မျှဝေမယ် / ကူးမယ်",perDraw:"အပတ်အလိုက် မှတ်တမ်း",
+prizeTable:"ဆုကြေးဇယား (တစ်စောင်)",reminders:"သတိပေးချက်များ",notify:"ပေါက်ရင် သတိပေးချက် ဖွင့်မယ်",
+notifyHint:"app ဖွင့်ပြီး တိုက်စစ်တဲ့အခါ ပေါက်တာတွေ့ရင် notification ပြပေးမယ်။",
+calendar:"နောက်အပတ် တိုက်စစ်ဖို့ ပြက္ခဒိန် သတိပေးချက် ထည့်မယ်",
+backup:"Backup",export:"ထီဒေတာ export လုပ်မယ် (JSON)",import:"ထီဒေတာ import လုပ်မယ်",clearAll:"ထီဒေတာအားလုံး ဖျက်မယ်",
+prizeHint:"လက်မှတ်တစ်စောင်က ဆုတစ်ခုထက်ပို ပေါက်နိုင်တယ် — ပေါက်သမျှ အားလုံး ပေါင်းပေးတယ်။ ပေါက်ငွေကနေ အခွန် (stamp duty) ၀.၅% ဖြတ်တယ်။ ဆုကို ထွက်ရက်ကနေ ၂ နှစ်အတွင်း ထုတ်ရတယ်။",
+footer:"ရလဒ်အရင်းအမြစ် — สำนักงานสลากกินแบ่งรัฐบาล (GLO) official API · ဆုထုတ်ခါနီး GLO official ရလဒ်နဲ့ ထပ်အတည်ပြုပါ။ ဒီ tab က ထီရောင်းတာ/ထိုးတာ မလုပ်ဘူး — တိုက်စစ်ပေးရုံပဲ။",
+win:"🎉 ပေါက်တယ်",lose:"မပေါက်ဘူး",wait:"မစစ်ရသေး",perTicket:"စောင်",noTickets:"လက်မှတ် မရှိသေးဘူး — အပေါ်မှာ နံပါတ်ထည့်ပြီး သိမ်းလိုက်ပါ 🎟️",
+nextDraw:"နောက်ထွက်မည့်ရက်",drawingNow:"အခု ထွက်နေပြီ — ၁၆:၀၀ နောက်ပိုင်း တိုက်စစ်ပါ",day:"ရက်",hour:"နာရီ",min:"မိနစ်",sec:"စက္ကန့်",
+firstPrize:"ပထမဆု",front3:"ရှေ့ ၃ လုံး",back3:"နောက် ၃ လုံး",last2:"နောက် ၂ လုံး",allPrizes:"ဆုအားလုံး ကြည့်ရန် (၂–၅ ဆု အပါအဝင်)",
+claimBy:"ဆုထုတ်ရန် နောက်ဆုံးရက်",officialPdf:"GLO official ရလဒ်စာရွက် (PDF)",
+checking:"⏳ GLO ကနေ ထွက်ဂဏန်း ယူနေတယ်…",notYet:"အတွက် ရလဒ် မထွက်သေးဘူး (သို့) အဲဒီရက်မှာ ထီမထွက်ဘူး။ ထွက်ရက် ၁၆:၀၀ နောက်ပိုင်း ပြန်စစ်ပါ။",
+incomplete:"ရလဒ် မပြည့်စုံသေးဘူး",tryLater:"ခဏနေမှ ပြန်စစ်ပါ။",apiFail:"GLO API ကို ဆက်သွယ်လို့ မရဘူး။ အင်တာနက် စစ်ပြီး ပြန်ကြိုးစားပါ၊ ဒါမှမဟုတ် ထွက်ဂဏန်း ကိုယ်တိုင်ထည့်ပြီး တိုက်စစ်ပါ။",
+checkedOk:"✅ တိုက်စစ်ပြီးပြီ — ရလဒ်ကို ကြည့်ပါ",totalWonMsg:"စုစုပေါင်း ပေါက်ငွေ",afterTax:"အခွန် ၀.၅% ဖြတ်ပြီးရင်",approx:"လောက် ရမယ်",
+savedMsg:"သိမ်းပြီးပြီ",needDate:"ထွက်မည့်ရက် ရွေးပါ",needNum:"ထီနံပါတ် ၆ လုံး အတိအကျ ထည့်ပါ (ဥပမာ 062747)",
+needTicketFirst:"အရင် လက်မှတ်ထည့်ပါ",bulkSaved:"နံပါတ် သိမ်းပြီးပြီ",bulkNone:"၆ လုံးနံပါတ် မတွေ့ဘူး",
+dupDone:"နောက်အပတ်အတွက် ကူးထည့်ပြီးပြီ",confirmDelete:"ဒီလက်မှတ်ကို ဖျက်မလား?",confirmClear:"ထီဒေတာအားလုံး ဖျက်မလား? ပြန်ယူလို့ မရဘူး။",
+exported:"✅ Export လုပ်ပြီးပြီ",imported:"✅ Import လုပ်ပြီးပြီ",importFail:"⚠️ File ပုံစံ မမှန်ဘူး",cleared:"ဒေတာ ဖျက်ပြီးပြီ",
+notifyOn:"✅ သတိပေးချက် ဖွင့်ပြီးပြီ",notifyOff:"⚠️ သတိပေးချက် ခွင့်မပြုထားဘူး — browser ဆက်တင်မှာ ဖွင့်ပါ",
+copied:"✅ ကူးပြီးပြီ",autoChecked:"အလိုအလျောက် တိုက်စစ်ပြီးပြီ",youWon:"🎉 ပေါက်ပြီ!",manualSource:"ကိုယ်တိုင် ထည့်ထားတာ",
+spent:"ထိုးငွေ",unchecked:"မစစ်ရသေး",noHistory:"မှတ်တမ်း မရှိသေးဘူး",prizesUnit:"ဆု",photoTooBig:"ပုံကြီးလွန်းလို့ မသိမ်းနိုင်ဘူး — ပုံသေးတာ ရွေးပါ"},
+th:{title:"🎟️ ตรวจสลากกินแบ่งรัฐบาล",navTickets:"สลาก",navResults:"ผลรางวัล",navHistory:"ประวัติ",navMore:"รางวัล",
+addTicket:"เพิ่มสลาก",editTicket:"แก้ไขสลาก",drawDate:"งวดวันที่",ticketNo:"เลขสลาก 6 หลัก",
+qty:"จำนวนใบ",price:"ราคาต่อใบ (฿)",note:"หมายเหตุ (ไม่ใส่ก็ได้)",notePh:"เช่น เลขรถ วันเกิด",
+addPhoto:"เพิ่มรูปสลาก",saveTicket:"บันทึกสลาก",cancelEdit:"ยกเลิกการแก้ไข",
+bulkAdd:"เพิ่มหลายเลขพร้อมกัน",bulkHint:"วางเลข 6 หลัก คั่นด้วยช่องว่าง / จุลภาค / บรรทัดใหม่",bulkSave:"บันทึกทั้งหมด",
+localHint:"เลขและรูปเก็บไว้ในเครื่องนี้เท่านั้น — ไม่ส่งไปเซิร์ฟเวอร์/คลาวด์",
+myTickets:"สลากของฉัน",searchPh:"🔎 ค้นหาเลข",ticketsCount:"ใบ",cost:"เงินที่ใช้",wonGross:"เงินรางวัล (ก่อนหักอากร)",
+checkNow:"ตรวจสลาก",dupNext:"คัดลอกเลขงวดนี้ไปงวดหน้า",
+checkHint:"ตรวจหลังเวลา 14:30–16:00 น. วันออกสลาก ผลมาจาก API ทางการของสำนักงานสลากฯ เปิดแอปทุกครั้งจะตรวจงวดที่ยังไม่ได้ตรวจให้อัตโนมัติ",
+results:"ผลรางวัล",fetchLatest:"ดูผลงวดล่าสุด",pastDraw:"ดูผลงวดที่ผ่านมา",view:"ดู",
+manualTitle:"กรอกผลเองเพื่อตรวจ (เมื่อ API ใช้ไม่ได้)",manualDate:"งวดวันที่",mFirst:"รางวัลที่ 1 (6 หลัก)",
+mFront:"เลขหน้า 3 ตัว (2 เลข)",mBack:"เลขท้าย 3 ตัว (2 เลข)",mLast2:"เลขท้าย 2 ตัว",mSecond:"รางวัลที่ 2 (5 เลข)",
+mThird:"รางวัลที่ 3 (10 เลข)",mFourth:"รางวัลที่ 4 (50 เลข)",mFifth:"รางวัลที่ 5 (100 เลข)",manualCheck:"ตรวจด้วยเลขชุดนี้",
+manualHint:"รางวัลข้างเคียงรางวัลที่ 1 (±1) คำนวณให้อัตโนมัติ ถ้าไม่กรอกรางวัลที่ 2–5 จะไม่ตรวจรางวัลเหล่านั้น",
+stats:"สรุป",totalSpent:"ซื้อสลากทั้งหมด",totalWon:"ถูกรางวัลทั้งหมด",net:"กำไร / ขาดทุน",bestWin:"รางวัลใหญ่ที่สุด",
+drawsPlayed:"งวดที่ซื้อ",winningTickets:"ใบที่ถูกรางวัล",share:"แชร์ / คัดลอกสรุป",perDraw:"ประวัติแต่ละงวด",
+prizeTable:"ตารางเงินรางวัล (ต่อใบ)",reminders:"การแจ้งเตือน",notify:"เปิดการแจ้งเตือนเมื่อถูกรางวัล",
+notifyHint:"เมื่อเปิดแอปและตรวจพบว่าถูกรางวัล จะแสดงการแจ้งเตือน",
+calendar:"เพิ่มเตือนในปฏิทินให้ตรวจงวดหน้า",
+backup:"สำรองข้อมูล",export:"ส่งออกข้อมูลสลาก (JSON)",import:"นำเข้าข้อมูลสลาก",clearAll:"ลบข้อมูลสลากทั้งหมด",
+prizeHint:"สลากใบเดียวถูกรางวัลได้หลายประเภท รวมเงินรางวัลทุกประเภท หักอากรแสตมป์ 0.5% ขึ้นเงินรางวัลภายใน 2 ปีนับจากวันออกสลาก",
+footer:"แหล่งข้อมูล — API ทางการสำนักงานสลากกินแบ่งรัฐบาล · โปรดยืนยันผลทางการก่อนขึ้นเงิน แท็บนี้ใช้ตรวจสลากเท่านั้น ไม่ขายสลาก",
+win:"🎉 ถูกรางวัล",lose:"ไม่ถูกรางวัล",wait:"ยังไม่ได้ตรวจ",perTicket:"ใบ",noTickets:"ยังไม่มีสลาก — เพิ่มเลขด้านบนแล้วบันทึก 🎟️",
+nextDraw:"งวดถัดไป",drawingNow:"กำลังออกรางวัล — ตรวจหลัง 16:00 น.",day:"วัน",hour:"ชม.",min:"นาที",sec:"วิ",
+firstPrize:"รางวัลที่ 1",front3:"เลขหน้า 3 ตัว",back3:"เลขท้าย 3 ตัว",last2:"เลขท้าย 2 ตัว",allPrizes:"ดูรางวัลทั้งหมด (รวมรางวัลที่ 2–5)",
+claimBy:"ขึ้นเงินภายใน",officialPdf:"ใบผลรางวัลทางการ (PDF)",
+checking:"⏳ กำลังดึงผลจากสำนักงานสลากฯ…",notYet:"ยังไม่มีผลรางวัล (หรือไม่มีการออกสลากวันนั้น) ลองตรวจหลัง 16:00 น.",
+incomplete:"ผลรางวัลยังไม่ครบ",tryLater:"ลองอีกครั้งภายหลัง",apiFail:"เชื่อมต่อ API ไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่ หรือกรอกผลเอง",
+checkedOk:"✅ ตรวจเรียบร้อย",totalWonMsg:"เงินรางวัลรวม",afterTax:"หลังหักอากร 0.5% ประมาณ",approx:"",
+savedMsg:"บันทึกแล้ว",needDate:"เลือกงวดวันที่",needNum:"กรอกเลข 6 หลักให้ครบ (เช่น 062747)",
+needTicketFirst:"เพิ่มสลากก่อน",bulkSaved:"เลข บันทึกแล้ว",bulkNone:"ไม่พบเลข 6 หลัก",
+dupDone:"คัดลอกไปงวดหน้าแล้ว",confirmDelete:"ลบสลากใบนี้?",confirmClear:"ลบข้อมูลสลากทั้งหมด? กู้คืนไม่ได้",
+exported:"✅ ส่งออกแล้ว",imported:"✅ นำเข้าแล้ว",importFail:"⚠️ ไฟล์ไม่ถูกต้อง",cleared:"ลบข้อมูลแล้ว",
+notifyOn:"✅ เปิดการแจ้งเตือนแล้ว",notifyOff:"⚠️ ยังไม่ได้รับอนุญาตแจ้งเตือน — เปิดในตั้งค่าเบราว์เซอร์",
+copied:"✅ คัดลอกแล้ว",autoChecked:"ตรวจอัตโนมัติเรียบร้อย",youWon:"🎉 ถูกรางวัล!",manualSource:"กรอกเอง",
+spent:"ซื้อ",unchecked:"ยังไม่ได้ตรวจ",noHistory:"ยังไม่มีประวัติ",prizesUnit:"รางวัล",photoTooBig:"รูปใหญ่เกินไป — เลือกรูปเล็กลง"},
+en:{title:"🎟️ Thai Lottery Checker",navTickets:"Tickets",navResults:"Results",navHistory:"History",navMore:"Prizes",
+addTicket:"Add ticket",editTicket:"Edit ticket",drawDate:"Draw date",ticketNo:"6-digit ticket number",
+qty:"Number of tickets",price:"Price per ticket (฿)",note:"Note (optional)",notePh:"e.g. car plate, birthday",
+addPhoto:"Add ticket photo",saveTicket:"Save ticket",cancelEdit:"Cancel editing",
+bulkAdd:"Add many numbers at once",bulkHint:"Paste 6-digit numbers separated by space / comma / new line",bulkSave:"Save all",
+localHint:"Numbers and photos stay on this device only — never sent to a server or cloud.",
+myTickets:"My tickets",searchPh:"🔎 Search number",ticketsCount:"Tickets",cost:"Spent",wonGross:"Won (gross)",
+checkNow:"Check against results",dupNext:"Copy these numbers to next draw",
+checkHint:"Check after 14:30–16:00 Thailand time on draw day. Results come from the official GLO API. Unchecked draws are auto-checked every time you open the app.",
+results:"Results",fetchLatest:"Get latest result",pastDraw:"View a past draw",view:"View",
+manualTitle:"Enter results manually (if API unavailable)",manualDate:"Draw date",mFirst:"First prize (6 digits)",
+mFront:"Front 3 digits (2 numbers)",mBack:"Last 3 digits (2 numbers)",mLast2:"Last 2 digits",mSecond:"Second prize (5 numbers)",
+mThird:"Third prize (10 numbers)",mFourth:"Fourth prize (50 numbers)",mFifth:"Fifth prize (100 numbers)",manualCheck:"Check with these numbers",
+manualHint:"Adjacent-to-first (±1) is calculated automatically. Leave 2nd–5th blank to skip those tiers.",
+stats:"Summary",totalSpent:"Total spent",totalWon:"Total won",net:"Profit / loss",bestWin:"Biggest win",
+drawsPlayed:"Draws played",winningTickets:"Winning tickets",share:"Share / copy summary",perDraw:"History by draw",
+prizeTable:"Prize table (per ticket)",reminders:"Reminders",notify:"Enable win notifications",
+notifyHint:"When the app checks and finds a win, it shows a notification.",
+calendar:"Add calendar reminder to check next draw",
+backup:"Backup",export:"Export lottery data (JSON)",import:"Import lottery data",clearAll:"Delete all lottery data",
+prizeHint:"One ticket can win several prize tiers — all winnings are added up. Stamp duty of 0.5% is deducted. Claim within 2 years of the draw date.",
+footer:"Source — Government Lottery Office (GLO) official API · Confirm with the official result before claiming. This tab only checks tickets; it does not sell them.",
+win:"🎉 Winner",lose:"No prize",wait:"Not checked",perTicket:"ticket(s)",noTickets:"No tickets yet — add a number above and save 🎟️",
+nextDraw:"Next draw",drawingNow:"Drawing now — check after 16:00",day:"d",hour:"h",min:"m",sec:"s",
+firstPrize:"First prize",front3:"Front 3",back3:"Last 3",last2:"Last 2",allPrizes:"All prizes (incl. 2nd–5th)",
+claimBy:"Claim by",officialPdf:"Official GLO result sheet (PDF)",
+checking:"⏳ Fetching result from GLO…",notYet:"has no result yet (or no draw that day). Try after 16:00 on draw day.",
+incomplete:"Result is incomplete",tryLater:"Try again later.",apiFail:"Could not reach the GLO API. Check your connection and retry, or enter results manually.",
+checkedOk:"✅ Checked — see the result",totalWonMsg:"Total won",afterTax:"after 0.5% stamp duty about",approx:"",
+savedMsg:"Saved",needDate:"Pick the draw date",needNum:"Enter exactly 6 digits (e.g. 062747)",
+needTicketFirst:"Add a ticket first",bulkSaved:"number(s) saved",bulkNone:"No 6-digit numbers found",
+dupDone:"Copied to next draw",confirmDelete:"Delete this ticket?",confirmClear:"Delete all lottery data? This cannot be undone.",
+exported:"✅ Exported",imported:"✅ Imported",importFail:"⚠️ Invalid file",cleared:"Data deleted",
+notifyOn:"✅ Notifications on",notifyOff:"⚠️ Notifications not allowed — enable them in browser settings",
+copied:"✅ Copied",autoChecked:"Auto-checked",youWon:"🎉 You won!",manualSource:"Entered manually",
+spent:"Spent",unchecked:"Not checked",noHistory:"No history yet",prizesUnit:"prizes",photoTooBig:"Photo too large to save — pick a smaller one"},
+zh:{title:"🎟️ 泰国彩票核对",navTickets:"彩票",navResults:"开奖结果",navHistory:"记录",navMore:"奖金",
+addTicket:"添加彩票",editTicket:"编辑彩票",drawDate:"开奖日期",ticketNo:"6 位彩票号码",
+qty:"彩票张数",price:"每张价格 (฿)",note:"备注（可选）",notePh:"例如 车牌、生日",
+addPhoto:"添加彩票照片",saveTicket:"保存彩票",cancelEdit:"取消编辑",
+bulkAdd:"一次添加多个号码",bulkHint:"粘贴 6 位号码，用空格 / 逗号 / 换行分隔",bulkSave:"全部保存",
+localHint:"号码和照片只保存在本机 — 不会发送到服务器或云端。",
+myTickets:"我的彩票",searchPh:"🔎 搜索号码",ticketsCount:"张数",cost:"花费",wonGross:"中奖金额（税前）",
+checkNow:"核对开奖结果",dupNext:"把本期号码复制到下一期",
+checkHint:"开奖日泰国时间 14:30–16:00 后核对。结果来自泰国政府彩票局 (GLO) 官方 API。每次打开应用会自动核对未核对的期数。",
+results:"开奖结果",fetchLatest:"获取最新结果",pastDraw:"查看往期结果",view:"查看",
+manualTitle:"手动输入结果核对（API 不可用时）",manualDate:"开奖日期",mFirst:"一等奖（6 位）",
+mFront:"前 3 位（2 个）",mBack:"后 3 位（2 个）",mLast2:"后 2 位",mSecond:"二等奖（5 个）",
+mThird:"三等奖（10 个）",mFourth:"四等奖（50 个）",mFifth:"五等奖（100 个）",manualCheck:"用这些号码核对",
+manualHint:"一等奖相邻奖 (±1) 会自动计算。2–5 等奖留空则不核对。",
+stats:"汇总",totalSpent:"总花费",totalWon:"总中奖",net:"盈利 / 亏损",bestWin:"最大中奖",
+drawsPlayed:"参与期数",winningTickets:"中奖张数",share:"分享 / 复制汇总",perDraw:"按期记录",
+prizeTable:"奖金表（每张）",reminders:"提醒",notify:"开启中奖通知",
+notifyHint:"应用核对发现中奖时显示通知。",
+calendar:"添加日历提醒核对下一期",
+backup:"备份",export:"导出彩票数据 (JSON)",import:"导入彩票数据",clearAll:"删除全部彩票数据",
+prizeHint:"一张彩票可同时中多个奖项 — 奖金全部相加。扣除 0.5% 印花税。开奖后 2 年内领奖。",
+footer:"来源 — 泰国政府彩票局 (GLO) 官方 API · 领奖前请与官方结果确认。本标签只核对彩票，不销售彩票。",
+win:"🎉 中奖",lose:"未中奖",wait:"未核对",perTicket:"张",noTickets:"还没有彩票 — 在上方添加号码并保存 🎟️",
+nextDraw:"下一期开奖",drawingNow:"正在开奖 — 16:00 后核对",day:"天",hour:"时",min:"分",sec:"秒",
+firstPrize:"一等奖",front3:"前 3 位",back3:"后 3 位",last2:"后 2 位",allPrizes:"全部奖项（含 2–5 等奖）",
+claimBy:"领奖截止",officialPdf:"GLO 官方结果单 (PDF)",
+checking:"⏳ 正在从 GLO 获取结果…",notYet:"尚无结果（或当天不开奖）。请在开奖日 16:00 后再试。",
+incomplete:"结果不完整",tryLater:"请稍后再试。",apiFail:"无法连接 GLO API。请检查网络后重试，或手动输入结果。",
+checkedOk:"✅ 核对完成 — 查看结果",totalWonMsg:"总中奖金额",afterTax:"扣 0.5% 印花税后约",approx:"",
+savedMsg:"已保存",needDate:"请选择开奖日期",needNum:"请输入完整的 6 位号码（例如 062747）",
+needTicketFirst:"请先添加彩票",bulkSaved:"个号码已保存",bulkNone:"未找到 6 位号码",
+dupDone:"已复制到下一期",confirmDelete:"删除这张彩票？",confirmClear:"删除全部彩票数据？无法恢复。",
+exported:"✅ 已导出",imported:"✅ 已导入",importFail:"⚠️ 文件无效",cleared:"数据已删除",
+notifyOn:"✅ 通知已开启",notifyOff:"⚠️ 通知未获允许 — 请在浏览器设置中开启",
+copied:"✅ 已复制",autoChecked:"已自动核对",youWon:"🎉 中奖了！",manualSource:"手动输入",
+spent:"花费",unchecked:"未核对",noHistory:"暂无记录",prizesUnit:"个奖",photoTooBig:"照片太大无法保存 — 请选择较小的照片"}
+};
+const LT_PRIZES = [
+  {key:"first",  my:"ပထမဆု",        th:"รางวัลที่ 1",          en:"First prize",       zh:"一等奖",       amount:6000000, count:1,   digits:6},
+  {key:"near1",  my:"ပထမဆုကပ်လျက်", th:"ข้างเคียงรางวัลที่ 1",   en:"Adjacent to first", zh:"一等奖相邻奖", amount:100000,  count:2,   digits:6},
+  {key:"second", my:"ဒုတိယဆု",       th:"รางวัลที่ 2",          en:"Second prize",      zh:"二等奖",       amount:200000,  count:5,   digits:6},
+  {key:"third",  my:"တတိယဆု",       th:"รางวัลที่ 3",          en:"Third prize",       zh:"三等奖",       amount:80000,   count:10,  digits:6},
+  {key:"fourth", my:"စတုတ္ထဆု",      th:"รางวัลที่ 4",          en:"Fourth prize",      zh:"四等奖",       amount:40000,   count:50,  digits:6},
+  {key:"fifth",  my:"ပဉ္စမဆု",       th:"รางวัลที่ 5",          en:"Fifth prize",       zh:"五等奖",       amount:20000,   count:100, digits:6},
+  {key:"last3f", my:"ရှေ့ ၃ လုံး",    th:"เลขหน้า 3 ตัว",        en:"Front 3 digits",    zh:"前 3 位",      amount:4000,    count:2,   digits:3},
+  {key:"last3b", my:"နောက် ၃ လုံး",   th:"เลขท้าย 3 ตัว",        en:"Last 3 digits",     zh:"后 3 位",      amount:4000,    count:2,   digits:3},
+  {key:"last2",  my:"နောက် ၂ လုံး",   th:"เลขท้าย 2 ตัว",        en:"Last 2 digits",     zh:"后 2 位",      amount:2000,    count:1,   digits:2}
+];
+const LT_KEY = "salaryCalcLottery.v1";
+let ltState = ltLoad();
+let ltCurrentDraw = null, ltEditingId = null, ltPendingPhoto = null;
+
+function ltLoad(){
+  try{
+    let s = JSON.parse(localStorage.getItem(LT_KEY));
+    if(!s){
+      const old = JSON.parse(localStorage.getItem("thaiLotteryChecker.v2") || "null");
+      s = old && old.tickets ? {tickets:old.tickets, results:old.results||{}, notified:(old.settings&&old.settings.notified)||{}}
+                              : {tickets:[], results:{}, notified:{}};
+    }
+    s.notified = s.notified || {};
+    return s;
+  }catch(e){ return {tickets:[], results:{}, notified:{}}; }
+}
+function ltSave(){ try{ localStorage.setItem(LT_KEY, JSON.stringify(ltState)); return true; }catch(e){ return false; } }
+function ltLang(){ try{ return (typeof S !== "undefined" && S.lang) || "my"; }catch(e){ return "my"; } }
+function ltT(k){ const d = LT_I18N[ltLang()] || LT_I18N.my; return d[k] || LT_I18N.my[k] || k; }
+function ltPrizeName(p){ return p[ltLang()] || p.my; }
+function ltFmt(n){ return "฿" + Math.round(n).toLocaleString("en-US"); }
+function ltEl(id){ return document.getElementById(id); }
+function ltEsc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function ltUid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+
+/* checking logic (pure) */
+function ltCheckTicket(num, data){
+  const wins = [];
+  for(const p of LT_PRIZES){
+    const list = data[p.key] || [];
+    let hit = false;
+    if(p.digits === 6) hit = list.includes(num);
+    else if(p.key === "last3f") hit = list.includes(num.slice(0,3));
+    else if(p.key === "last3b") hit = list.includes(num.slice(3,6));
+    else if(p.key === "last2")  hit = list.includes(num.slice(4,6));
+    if(hit) wins.push({key:p.key, amount:p.amount});
+  }
+  return {wins, total: wins.reduce((s,w)=>s+w.amount,0)};
+}
+function ltNearFirst(first){
+  const n = parseInt(first,10);
+  const pad = x => String(((x % 1000000)+1000000)%1000000).padStart(6,"0");
+  return [pad(n-1), pad(n+1)];
+}
+function ltValidate(data, strict){
+  for(const p of LT_PRIZES){
+    const list = data[p.key] || [];
+    if(strict && list.length !== p.count) return ltPrizeName(p) + " (" + list.length + "/" + p.count + ")";
+    for(const v of list){
+      if(typeof v !== "string" || v.length !== p.digits || !/^[0-9]+$/.test(v)) return ltPrizeName(p) + ": " + v;
+    }
+  }
+  return null;
+}
+function ltDrawWin(draw){
+  const result = ltState.results[draw];
+  if(!result) return null;
+  let total=0, winTickets=0, best=0;
+  for(const tk of ltState.tickets.filter(x=>x.draw===draw)){
+    const r = ltCheckTicket(tk.num, result.data);
+    const w = r.total * tk.qty;
+    total += w; if(r.wins.length) winTickets += tk.qty; if(w>best) best = w;
+  }
+  return {total, winTickets, best};
+}
+
+/* dates */
+const LT_EXCEPTIONS = {"2027-01-01":"2027-01-02","2026-12-16":"2026-12-17"};
+function ltIso(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function ltNextDraw(from){
+  const now = from || new Date();
+  for(let add=0; add<3; add++){
+    for(const day of [1,16]){
+      const cand = new Date(now.getFullYear(), now.getMonth()+add, day, 14, 30, 0);
+      const iso = LT_EXCEPTIONS[ltIso(cand)] || ltIso(cand);
+      const p = iso.split("-").map(Number);
+      const start = new Date(p[0], p[1]-1, p[2], 14, 30, 0);
+      const end = new Date(p[0], p[1]-1, p[2], 16, 0, 0);
+      if(now < end) return {iso, start, end, drawing: now >= start};
+    }
+  }
+  return null;
+}
+function ltFollowingDraw(iso){
+  const p = iso.split("-").map(Number);
+  const nd = ltNextDraw(new Date(p[0], p[1]-1, p[2], 16, 1, 0));
+  return nd ? nd.iso : iso;
+}
+function ltClaimBy(iso){
+  const p = iso.split("-").map(Number);
+  return ltIso(new Date(p[0]+2, p[1]-1, p[2]));
+}
+
+/* GLO official API */
+function ltParseDraw(draw, fallback){
+  if(!draw || !draw.data) return null;
+  const data = {};
+  for(const p of LT_PRIZES){
+    const arr = (draw.data[p.key] && draw.data[p.key].number) || [];
+    data[p.key] = arr.map(n => String(n.value)).sort();
+  }
+  return {date: draw.date || fallback, data, source:"GLO official API", pdf: draw.pdf_url || null};
+}
+async function ltFetchResult(dateStr){
+  const p = dateStr.split("-");
+  const res = await fetch("https://www.glo.or.th/api/checking/getLotteryResult", {
+    method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({date:p[2], month:p[1], year:p[0]})
+  });
+  if(!res.ok) throw new Error("GLO API " + res.status);
+  const json = await res.json();
+  const draw = json && json.response && json.response.result;
+  if(!draw) return null;
+  return ltParseDraw(draw, dateStr);
+}
+async function ltFetchLatestApi(){
+  const res = await fetch("https://www.glo.or.th/api/lottery/getLatestLottery", {method:"POST"});
+  if(!res.ok) throw new Error("GLO API " + res.status);
+  const json = await res.json();
+  const draw = (json && json.response && (json.response.result || json.response)) || (json && json.result) || json;
+  return ltParseDraw(draw, null);
+}
+
+/* UI */
+function ltShowMsg(id, text, kind){ const m = ltEl(id); if(m){ m.textContent = text; m.className = "lt-msg " + kind; } }
+function ltApplyI18n(){
+  document.querySelectorAll("[data-lt]").forEach(el => { el.textContent = ltT(el.dataset.lt); });
+  document.querySelectorAll("[data-ltp]").forEach(el => { el.placeholder = ltT(el.dataset.ltp); });
+  ltEl("ltFormTitle").innerHTML = (ltEditingId ? "✏️ " : "➕ ") + ltEsc(ltT(ltEditingId ? "editTicket" : "addTicket"));
+}
+function ltDrawDates(){ return [...new Set(ltState.tickets.map(x=>x.draw))].sort().reverse(); }
+function ltResultHtml(result){
+  if(!result) return "";
+  const d = result.data;
+  const claim = result.date ? `<p class="note" style="margin-top:10px">📅 ${ltEsc(ltT("claimBy"))}: <b>${ltEsc(ltClaimBy(result.date))}</b></p>` : "";
+  const pdf = result.pdf ? `<p class="note">📄 <a href="${ltEsc(result.pdf)}" target="_blank" rel="noopener">${ltEsc(ltT("officialPdf"))}</a></p>` : "";
+  return `<div class="card">
+    <h2>🏆 ${ltEsc(ltT("results"))} <span style="color:var(--muted);font-size:13px">· ${ltEsc(result.date||"")} · ${ltEsc(result.source||"")}</span></h2>
+    <div class="lt-result-main">
+      <div style="font-size:13px;color:var(--muted)">${ltEsc(ltT("firstPrize"))} · รางวัลที่ 1 · ฿6,000,000</div>
+      <div class="lt-first">${ltEsc((d.first||[])[0] || "------")}</div>
+    </div>
+    <div class="lt-result-grid">
+      <div class="lt-box"><div class="lt-v">${ltEsc((d.last3f||[]).join(" ") || "--- ---")}</div><div class="lt-k">${ltEsc(ltT("front3"))} · ฿4,000</div></div>
+      <div class="lt-box"><div class="lt-v">${ltEsc((d.last3b||[]).join(" ") || "--- ---")}</div><div class="lt-k">${ltEsc(ltT("back3"))} · ฿4,000</div></div>
+      <div class="lt-box"><div class="lt-v">${ltEsc((d.last2||[])[0] || "--")}</div><div class="lt-k">${ltEsc(ltT("last2"))} · ฿2,000</div></div>
+    </div>
+    ${claim}${pdf}
+    <details class="lt-details"><summary>${ltEsc(ltT("allPrizes"))}</summary>
+      <div class="lt-prize-list">${LT_PRIZES.map(p =>
+        `<div><b>${ltEsc(ltPrizeName(p))}</b> (${ltEsc(p.th)}) · ${ltFmt(p.amount)}<br>${ltEsc((d[p.key]||[]).join(" · ") || "—")}</div>`).join("")}
+      </div>
+    </details>
+  </div>`;
+}
+function ltRenderTabs(){
+  const dates = ltDrawDates(), tabs = ltEl("ltDrawTabs");
+  if(!dates.length){ tabs.innerHTML = ""; ltCurrentDraw = null; return; }
+  if(!ltCurrentDraw || !dates.includes(ltCurrentDraw)) ltCurrentDraw = dates[0];
+  tabs.innerHTML = dates.map(d =>
+    `<button type="button" data-ltdraw="${d}" class="${d===ltCurrentDraw?'active':''}">${d}</button>`).join("");
+  tabs.querySelectorAll("button").forEach(b => b.onclick = () => { ltCurrentDraw = b.dataset.ltdraw; ltRender(); });
+}
+function ltRenderTickets(){
+  ltRenderTabs();
+  const list = ltEl("ltList");
+  const q = (ltEl("ltSearchBox").value || "").replace(/[^0-9]/g,"");
+  let mine = ltState.tickets.filter(x => x.draw === ltCurrentDraw);
+  ltEl("ltSearchRow").style.display = mine.length > 3 ? "block" : "none";
+  ltEl("ltDupBtn").style.display = mine.length ? "block" : "none";
+  if(q) mine = mine.filter(x => x.num.includes(q));
+  const result = ltCurrentDraw ? ltState.results[ltCurrentDraw] : null;
+  if(!mine.length){
+    list.innerHTML = `<div class="lt-empty">${ltEsc(ltT("noTickets"))}</div>`;
+    ltEl("ltSummary").style.display = "none";
+    ltEl("ltResultBox").innerHTML = ltResultHtml(result);
+    return;
+  }
+  let totalQty=0, totalCost=0, totalWin=0;
+  list.innerHTML = mine.map(tk => {
+    totalQty += tk.qty; totalCost += tk.qty * tk.price;
+    let badge, detail = "", cls = "";
+    if(result){
+      const r = ltCheckTicket(tk.num, result.data);
+      const w = r.total * tk.qty;
+      totalWin += w;
+      if(r.wins.length){
+        cls = " winner";
+        badge = `<span class="lt-badge win">${ltEsc(ltT("win"))} ${ltFmt(w)}</span>`;
+        detail = `<div class="lt-win-detail">` + r.wins.map(win => {
+          const p = LT_PRIZES.find(x=>x.key===win.key);
+          return `${ltEsc(ltPrizeName(p))} (${ltEsc(p.th)}) ${ltFmt(win.amount)}` + (tk.qty>1 ? ` × ${tk.qty}` : "");
+        }).join("<br>") + `</div>`;
+      } else badge = `<span class="lt-badge lose">${ltEsc(ltT("lose"))}</span>`;
+    } else badge = `<span class="lt-badge wait">${ltEsc(ltT("wait"))}</span>`;
+    const photo = tk.photo ? `<img class="lt-thumb" src="${tk.photo}" data-ltphoto="${tk.id}" alt="">` : "";
+    return `<div class="lt-ticket${cls}">${photo}
+      <div class="lt-grow">
+        <div class="lt-no">${ltEsc(tk.num)}</div>
+        <div class="lt-meta">${tk.qty} ${ltEsc(ltT("perTicket"))} · ${ltFmt(tk.price)}${tk.note ? " · " + ltEsc(tk.note) : ""}</div>
+        ${detail}
+      </div>
+      <div style="text-align:right">${badge}<br>
+        <button type="button" class="lt-icon-btn" data-ltedit="${tk.id}">✏️</button>
+        <button type="button" class="lt-icon-btn" data-ltdel="${tk.id}">🗑</button>
+      </div>
+    </div>`;
+  }).join("");
+  list.querySelectorAll("[data-ltdel]").forEach(b => b.onclick = () => {
+    if(!confirm(ltT("confirmDelete"))) return;
+    ltState.tickets = ltState.tickets.filter(x => x.id !== b.dataset.ltdel);
+    if(ltEditingId === b.dataset.ltdel) ltResetForm();
+    ltSave(); ltRender();
+  });
+  list.querySelectorAll("[data-ltedit]").forEach(b => b.onclick = () => ltStartEdit(b.dataset.ltedit));
+  list.querySelectorAll("[data-ltphoto]").forEach(img => img.onclick = () => {
+    const tk = ltState.tickets.find(x=>x.id===img.dataset.ltphoto);
+    if(tk && tk.photo){ ltEl("ltPhotoModalImg").src = tk.photo; ltEl("ltPhotoModal").classList.add("open"); }
+  });
+  ltEl("ltSummary").style.display = "flex";
+  ltEl("ltSumTickets").textContent = totalQty;
+  ltEl("ltSumCost").textContent = ltFmt(totalCost);
+  ltEl("ltSumWin").textContent = result ? ltFmt(totalWin) : "—";
+  ltEl("ltResultBox").innerHTML = ltResultHtml(result);
+}
+function ltRenderHistory(){
+  let spent=0, won=0, best=0, winTickets=0;
+  const dates = ltDrawDates();
+  for(const tk of ltState.tickets) spent += tk.qty * tk.price;
+  const rows = dates.map(d => {
+    const mine = ltState.tickets.filter(x=>x.draw===d);
+    const cost = mine.reduce((s,x)=>s+x.qty*x.price,0);
+    const qty = mine.reduce((s,x)=>s+x.qty,0);
+    const dw = ltDrawWin(d);
+    if(dw){ won += dw.total; winTickets += dw.winTickets; if(dw.best>best) best = dw.best; }
+    const right = dw
+      ? `<span class="${dw.total>0?'lt-pos':''}">${ltFmt(dw.total)}</span><div style="font-size:12px;color:var(--muted);font-weight:400">${ltEsc(ltT("spent"))} ${ltFmt(cost)} · ${dw.total-cost>=0?"+":"−"}${ltFmt(Math.abs(dw.total-cost))}</div>`
+      : `<span style="color:var(--muted)">${ltEsc(ltT("unchecked"))}</span><div style="font-size:12px;color:var(--muted);font-weight:400">${ltEsc(ltT("spent"))} ${ltFmt(cost)}</div>`;
+    return `<div class="lt-hist-row"><div><b>${ltEsc(d)}</b><div style="font-size:12px;color:var(--muted)">${qty} ${ltEsc(ltT("perTicket"))} · ${mine.map(x=>ltEsc(x.num)).join(", ")}</div></div><div class="lt-amt">${right}</div></div>`;
+  });
+  ltEl("ltStSpent").textContent = ltFmt(spent);
+  ltEl("ltStWon").textContent = ltFmt(won);
+  const net = won - spent;
+  ltEl("ltStNet").textContent = (net<0?"−":"") + ltFmt(Math.abs(net));
+  ltEl("ltStNet").className = "lt-v " + (net>0 ? "lt-pos" : net<0 ? "lt-neg" : "");
+  ltEl("ltStBest").textContent = ltFmt(best);
+  ltEl("ltStDraws").textContent = dates.length;
+  ltEl("ltStWinTickets").textContent = winTickets;
+  ltEl("ltHistoryList").innerHTML = rows.length ? rows.join("") : `<div class="lt-empty">${ltEsc(ltT("noHistory"))}</div>`;
+}
+function ltRenderPrizeTable(){
+  ltEl("ltPrizeTable").innerHTML = LT_PRIZES.map(p =>
+    `<div><b>${ltEsc(ltPrizeName(p))}</b> (${ltEsc(p.th)}) — ${ltFmt(p.amount)} <span style="color:var(--muted)">(${p.count} ${ltEsc(ltT("prizesUnit"))})</span></div>`
+  ).join("");
+}
+function ltRender(){ ltApplyI18n(); ltRenderTickets(); ltRenderHistory(); ltRenderPrizeTable(); ltUpdateCountdown(); }
+function ltUpdateCountdown(){
+  const nd = ltNextDraw();
+  if(!nd || !ltEl("ltNextLabel")) return;
+  ltEl("ltNextLabel").textContent = "🗓️ " + ltT("nextDraw") + ": " + nd.iso;
+  if(nd.drawing){ ltEl("ltCountdown").textContent = ltT("drawingNow"); return; }
+  let diff = Math.max(0, nd.start - new Date());
+  const d = Math.floor(diff/86400000); diff -= d*86400000;
+  const h = Math.floor(diff/3600000); diff -= h*3600000;
+  const m = Math.floor(diff/60000); const s = Math.floor((diff-m*60000)/1000);
+  ltEl("ltCountdown").textContent = `${d} ${ltT("day")} ${h} ${ltT("hour")} ${m} ${ltT("min")} ${s} ${ltT("sec")}`;
+}
+setInterval(ltUpdateCountdown, 1000);
+
+function ltCelebrate(){
+  if(navigator.vibrate) navigator.vibrate([120,60,120,60,250]);
+  const c = ltEl("ltConfetti"), ctx = c.getContext("2d");
+  c.width = innerWidth; c.height = innerHeight;
+  const colors = ["#c79a2e","#23204a","#0e7c4b","#e05252","#0B5ED7","#f0cf7a"];
+  const parts = Array.from({length:140}, () => ({
+    x: Math.random()*c.width, y: -20-Math.random()*c.height*0.4,
+    w: 6+Math.random()*7, h: 8+Math.random()*8,
+    vy: 2.2+Math.random()*3.2, vx: -1.4+Math.random()*2.8,
+    rot: Math.random()*Math.PI, vr: -0.12+Math.random()*0.24,
+    color: colors[Math.floor(Math.random()*colors.length)]
+  }));
+  const t0 = performance.now();
+  (function frame(now){
+    ctx.clearRect(0,0,c.width,c.height);
+    for(const p of parts){
+      p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+      ctx.fillStyle = p.color; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+      ctx.restore();
+    }
+    if(now - t0 < 3400) requestAnimationFrame(frame);
+    else ctx.clearRect(0,0,c.width,c.height);
+  })(t0);
+}
+function ltNotifyWin(draw, total){
+  if(!("Notification" in window) || Notification.permission !== "granted") return;
+  try{ new Notification(ltT("youWon"), {body: draw + " · " + ltFmt(total)}); }catch(e){}
+}
+function ltAfterCheck(draw, celebrateWin){
+  const dw = ltDrawWin(draw);
+  if(dw && dw.total > 0){
+    ltShowMsg("ltMsg", `🎉 ${ltT("totalWonMsg")} ${ltFmt(dw.total)} (${ltT("afterTax")} ${ltFmt(dw.total*0.995)} ${ltT("approx")}) · 📅 ${ltT("claimBy")}: ${ltClaimBy(draw)}`, "ok");
+    if(celebrateWin && !ltState.notified[draw]){
+      ltState.notified[draw] = true; ltSave();
+      ltCelebrate(); ltNotifyWin(draw, dw.total);
+    }
+  }
+  return dw;
+}
+
+/* actions */
+function ltResetForm(){
+  ltEl("ltTicketNo").value = ""; ltEl("ltNote").value = ""; ltEl("ltQty").value = 1;
+  ltPendingPhoto = null;
+  ltEl("ltPhotoPreview").style.display = "none"; ltEl("ltPhotoRemove").style.display = "none";
+  ltEditingId = null; ltEl("ltCancelEdit").classList.add("hidden");
+  ltApplyI18n();
+}
+function ltStartEdit(id){
+  const tk = ltState.tickets.find(x=>x.id===id);
+  if(!tk) return;
+  ltEditingId = id;
+  ltEl("ltDrawDate").value = tk.draw; ltEl("ltTicketNo").value = tk.num;
+  ltEl("ltQty").value = tk.qty; ltEl("ltPrice").value = tk.price; ltEl("ltNote").value = tk.note || "";
+  ltPendingPhoto = tk.photo || null;
+  ltEl("ltPhotoPreview").style.display = ltPendingPhoto ? "block" : "none";
+  if(ltPendingPhoto) ltEl("ltPhotoPreview").src = ltPendingPhoto;
+  ltEl("ltPhotoRemove").style.display = ltPendingPhoto ? "block" : "none";
+  ltEl("ltCancelEdit").classList.remove("hidden");
+  ltApplyI18n();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+function ltUpsert(draw, num, qty, price, note, photo){
+  const existing = ltState.tickets.find(x => x.draw===draw && x.num===num && x.price===price && x.id!==ltEditingId);
+  if(existing && !ltEditingId){
+    existing.qty += qty;
+    if(note) existing.note = note;
+    if(photo) existing.photo = photo;
+    return existing;
+  }
+  const tk = {id: ltEditingId || ltUid(), draw, num, qty, price, note, photo: photo || null};
+  if(ltEditingId){
+    const i = ltState.tickets.findIndex(x=>x.id===ltEditingId);
+    if(i>=0) ltState.tickets[i] = tk; else ltState.tickets.push(tk);
+  } else ltState.tickets.push(tk);
+  return tk;
+}
+async function ltCheckDraw(draw, msgId, celebrateWin){
+  ltShowMsg(msgId, ltT("checking"), "info");
+  try{
+    const result = await ltFetchResult(draw);
+    if(!result){ ltShowMsg(msgId, `ℹ️ ${draw} ${ltT("notYet")}`, "info"); return null; }
+    const err = ltValidate(result.data, true);
+    if(err){ ltShowMsg(msgId, `⚠️ ${ltT("incomplete")} — ${err} ${ltT("tryLater")}`, "err"); return null; }
+    ltState.results[draw] = result;
+    ltSave(); ltRender();
+    const dw = ltAfterCheck(draw, celebrateWin);
+    if(!dw || dw.total === 0) ltShowMsg(msgId, ltT("checkedOk"), "ok");
+    return result;
+  }catch(e){
+    ltShowMsg(msgId, "⚠️ " + ltT("apiFail"), "err");
+    return null;
+  }
+}
+function ltDownload(blob, name){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+}
+
+window.showLottery = function(){
+  ["mainView","settingsView","slipView","aboutView","ratesView","exchangeView","budgetView","readingView","nativeSayView"]
+    .forEach(id => { const el = ltEl(id); if(el) el.classList.add("hidden"); });
+  ltEl("lotteryView").classList.remove("hidden");
+  ltRender();
+  window.scrollTo(0,0);
+};
+window.ltSwitchPage = function(page){
+  document.querySelectorAll(".lt-page").forEach(p => p.classList.toggle("active", p.id === "lt-page-"+page));
+  document.querySelectorAll("[data-ltpage]").forEach(b => b.classList.toggle("active", b.dataset.ltpage === page));
+};
+window.ltAddTicket = function(){
+  const draw = ltEl("ltDrawDate").value;
+  const num = ltEl("ltTicketNo").value.trim();
+  const qty = Math.max(1, parseInt(ltEl("ltQty").value,10) || 1);
+  const price = Math.max(0, parseFloat(ltEl("ltPrice").value) || 0);
+  const note = ltEl("ltNote").value.trim();
+  if(!draw){ alert(ltT("needDate")); return; }
+  if(!/^[0-9]{6}$/.test(num)){ alert(ltT("needNum")); return; }
+  ltUpsert(draw, num, qty, price, note, ltPendingPhoto);
+  if(!ltSave()) alert(ltT("photoTooBig"));
+  ltCurrentDraw = draw;
+  ltResetForm(); ltRender();
+  ltShowMsg("ltMsg", `✅ ${num} (${qty} ${ltT("perTicket")}) · ${draw} · ${ltT("savedMsg")}`, "ok");
+};
+window.ltCancelEdit = function(){ ltResetForm(); };
+window.ltRemovePhoto = function(){
+  ltPendingPhoto = null;
+  ltEl("ltPhotoPreview").style.display = "none"; ltEl("ltPhotoRemove").style.display = "none";
+};
+window.ltBulkAdd = function(){
+  const draw = ltEl("ltDrawDate").value;
+  if(!draw){ alert(ltT("needDate")); return; }
+  const nums = ltEl("ltBulkText").value.match(/[0-9]{6}/g) || [];
+  if(!nums.length){ ltShowMsg("ltMsg", "⚠️ " + ltT("bulkNone"), "err"); return; }
+  const price = Math.max(0, parseFloat(ltEl("ltPrice").value) || 0);
+  for(const num of nums) ltUpsert(draw, num, 1, price, "", null);
+  ltSave(); ltCurrentDraw = draw; ltEl("ltBulkText").value = "";
+  ltRender();
+  ltShowMsg("ltMsg", `✅ ${nums.length} ${ltT("bulkSaved")} · ${draw}`, "ok");
+};
+window.ltCheckCurrent = async function(){
+  if(!ltCurrentDraw){ ltShowMsg("ltMsg", ltT("needTicketFirst"), "info"); return; }
+  ltEl("ltCheckBtn").disabled = true;
+  await ltCheckDraw(ltCurrentDraw, "ltMsg", true);
+  ltEl("ltCheckBtn").disabled = false;
+};
+window.ltDupNext = function(){
+  if(!ltCurrentDraw) return;
+  const next = ltFollowingDraw(ltCurrentDraw);
+  for(const tk of ltState.tickets.filter(x=>x.draw===ltCurrentDraw))
+    ltUpsert(next, tk.num, tk.qty, tk.price, tk.note, null);
+  ltSave(); ltCurrentDraw = next; ltEl("ltDrawDate").value = next;
+  ltRender();
+  ltShowMsg("ltMsg", `⏭️ ${next} · ${ltT("dupDone")}`, "ok");
+};
+window.ltFetchLatest = async function(){
+  ltShowMsg("ltMsgResults", ltT("checking"), "info");
+  try{
+    const result = await ltFetchLatestApi();
+    if(!result || ltValidate(result.data, true)){
+      ltShowMsg("ltMsgResults", `⚠️ ${ltT("incomplete")} ${ltT("tryLater")}`, "err"); return;
+    }
+    if(result.date) ltState.results[result.date] = result;
+    ltSave(); ltRender();
+    ltEl("ltLatestBox").innerHTML = ltResultHtml(result);
+    ltShowMsg("ltMsgResults", ltT("checkedOk"), "ok");
+    if(result.date && ltState.tickets.some(x=>x.draw===result.date)) ltAfterCheck(result.date, true);
+  }catch(e){ ltShowMsg("ltMsgResults", "⚠️ " + ltT("apiFail"), "err"); }
+};
+window.ltFetchPast = async function(){
+  const d = ltEl("ltPastDate").value;
+  if(!d){ alert(ltT("needDate")); return; }
+  if(ltState.results[d]){
+    ltEl("ltLatestBox").innerHTML = ltResultHtml(ltState.results[d]);
+    ltShowMsg("ltMsgResults", ltT("checkedOk"), "ok");
+    return;
+  }
+  ltShowMsg("ltMsgResults", ltT("checking"), "info");
+  try{
+    const result = await ltFetchResult(d);
+    if(!result){ ltShowMsg("ltMsgResults", `ℹ️ ${d} ${ltT("notYet")}`, "info"); return; }
+    const err = ltValidate(result.data, true);
+    if(err){ ltShowMsg("ltMsgResults", `⚠️ ${ltT("incomplete")} — ${err}`, "err"); return; }
+    ltState.results[d] = result; ltSave(); ltRender();
+    ltEl("ltLatestBox").innerHTML = ltResultHtml(result);
+    ltShowMsg("ltMsgResults", ltT("checkedOk"), "ok");
+  }catch(e){ ltShowMsg("ltMsgResults", "⚠️ " + ltT("apiFail"), "err"); }
+};
+window.ltManualCheck = function(){
+  const draw = ltEl("ltMDate").value || ltCurrentDraw;
+  if(!draw){ alert(ltT("needDate")); return; }
+  const first = ltEl("ltMFirst").value.trim();
+  if(!/^[0-9]{6}$/.test(first)){ alert(ltT("needNum")); return; }
+  const parse = (id, digits) => ltEl(id).value.match(new RegExp("[0-9]{"+digits+"}","g")) || [];
+  const data = {
+    first:[first], near1: ltNearFirst(first),
+    second: parse("ltMSecond",6), third: parse("ltMThird",6),
+    fourth: parse("ltMFourth",6), fifth: parse("ltMFifth",6),
+    last3f: parse("ltMFront",3), last3b: parse("ltMBack",3), last2: parse("ltMLast2",2)
+  };
+  const err = ltValidate(data, false);
+  if(err){ ltShowMsg("ltMsgResults", "⚠️ " + err, "err"); return; }
+  ltState.results[draw] = {date:draw, data, source:ltT("manualSource")};
+  ltSave(); ltCurrentDraw = draw; ltRender();
+  ltEl("ltLatestBox").innerHTML = ltResultHtml(ltState.results[draw]);
+  const dw = ltAfterCheck(draw, true);
+  if(!dw || dw.total === 0) ltShowMsg("ltMsgResults", ltT("checkedOk"), "ok");
+  window.ltSwitchPage("tickets");
+};
+window.ltShare = async function(){
+  let spent=0, won=0;
+  for(const tk of ltState.tickets) spent += tk.qty*tk.price;
+  const lines = ["🎟️ " + ltT("title")];
+  for(const d of ltDrawDates()){
+    const mine = ltState.tickets.filter(x=>x.draw===d);
+    const dw = ltDrawWin(d);
+    if(dw) won += dw.total;
+    lines.push(`${d}: ${mine.map(x=>x.num+"×"+x.qty).join(", ")} → ${dw ? ltFmt(dw.total) : ltT("unchecked")}`);
+  }
+  lines.push(`${ltT("totalSpent")}: ${ltFmt(spent)} · ${ltT("totalWon")}: ${ltFmt(won)} · ${ltT("net")}: ${ltFmt(won-spent)}`);
+  const text = lines.join("\n");
+  if(navigator.share){
+    try{ await navigator.share({title:ltT("title"), text}); return; }catch(e){ if(e.name==="AbortError") return; }
+  }
+  try{ await navigator.clipboard.writeText(text); ltShowMsg("ltMsgMore", ltT("copied"), "ok"); window.ltSwitchPage("more"); }
+  catch(e){ prompt(ltT("share"), text); }
+};
+window.ltEnableNotify = async function(){
+  if(!("Notification" in window)){ ltShowMsg("ltMsgMore", ltT("notifyOff"), "err"); return; }
+  const perm = await Notification.requestPermission();
+  ltShowMsg("ltMsgMore", perm === "granted" ? ltT("notifyOn") : ltT("notifyOff"), perm === "granted" ? "ok" : "err");
+};
+window.ltCalendar = function(){
+  const nd = ltNextDraw();
+  if(!nd) return;
+  const dt = new Date(nd.end.getTime() + 5*60000);
+  const stamp = x => x.toISOString().replace(/[-:]/g,"").split(".")[0] + "Z";
+  const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//SalaryCalculatorLottery//EN","BEGIN:VEVENT",
+    "UID:" + ltUid() + "@salary-calculator-lottery",
+    "DTSTAMP:" + stamp(new Date()), "DTSTART:" + stamp(dt),
+    "DTEND:" + stamp(new Date(dt.getTime()+15*60000)),
+    "SUMMARY:🎟️ " + ltT("checkNow") + " (" + nd.iso + ")",
+    "BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:" + ltT("checkNow"),"END:VALARM",
+    "END:VEVENT","END:VCALENDAR"].join("\r\n");
+  ltDownload(new Blob([ics], {type:"text/calendar"}), "thai-lottery-" + nd.iso + ".ics");
+};
+window.ltExport = function(){
+  ltDownload(new Blob([JSON.stringify(ltState, null, 2)], {type:"application/json"}),
+    "thai-lottery-backup-" + ltIso(new Date()) + ".json");
+  ltShowMsg("ltMsgMore", ltT("exported"), "ok");
+};
+window.ltClearAll = function(){
+  if(!confirm(ltT("confirmClear"))) return;
+  ltState = {tickets:[], results:{}, notified:{}};
+  ltSave(); ltCurrentDraw = null; ltResetForm(); ltRender();
+  ltEl("ltLatestBox").innerHTML = "";
+  ltShowMsg("ltMsgMore", ltT("cleared"), "info");
+};
+window.ltRenderAll = ltRender;
+
+/* init + auto-check */
+async function ltAutoCheck(){
+  const today = ltIso(new Date());
+  const pending = ltDrawDates().filter(d => d <= today && !ltState.results[d]).slice(0,4);
+  for(const d of pending){
+    try{
+      const result = await ltFetchResult(d);
+      if(result && !ltValidate(result.data, true)){
+        ltState.results[d] = result; ltSave(); ltRender();
+        const dw = ltDrawWin(d);
+        if(dw && dw.total > 0 && !ltState.notified[d]){
+          ltState.notified[d] = true; ltSave();
+          ltCelebrate(); ltNotifyWin(d, dw.total);
+          ltShowMsg("ltMsg", `🎉 ${d} · ${ltT("autoChecked")} · ${ltT("totalWonMsg")} ${ltFmt(dw.total)}`, "ok");
+        } else {
+          ltShowMsg("ltMsg", `✅ ${d} · ${ltT("autoChecked")}`, "ok");
+        }
+      }
+    }catch(e){ /* offline / API blocked: stay silent */ }
+  }
+}
+(function ltInit(){
+  const nd = ltNextDraw();
+  if(nd){ ltEl("ltDrawDate").value = nd.iso; ltEl("ltMDate").value = nd.iso; }
+  ltEl("ltPastDate").value = ltIso(new Date());
+  ltCurrentDraw = ltDrawDates()[0] || null;
+  ltEl("ltTicketNo").addEventListener("input", e => { e.target.value = e.target.value.replace(/[^0-9]/g,"").slice(0,6); });
+  ltEl("ltMFirst").addEventListener("input", e => { e.target.value = e.target.value.replace(/[^0-9]/g,"").slice(0,6); });
+  ltEl("ltSearchBox").addEventListener("input", ltRenderTickets);
+  ltEl("ltPhotoInput").addEventListener("change", e => {
+    const file = e.target.files[0];
+    if(!file) return;
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, 900 / Math.max(img.width, img.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.width*scale); canvas.height = Math.round(img.height*scale);
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      ltPendingPhoto = canvas.toDataURL("image/jpeg", 0.72);
+      ltEl("ltPhotoPreview").src = ltPendingPhoto;
+      ltEl("ltPhotoPreview").style.display = "block"; ltEl("ltPhotoRemove").style.display = "block";
+      URL.revokeObjectURL(img.src);
+    };
+    img.src = URL.createObjectURL(file);
+    e.target.value = "";
+  });
+  ltEl("ltImportInput").addEventListener("change", e => {
+    const file = e.target.files[0];
+    if(!file) return;
+    file.text().then(text => {
+      try{
+        const s = JSON.parse(text);
+        if(!s || !Array.isArray(s.tickets)) throw new Error("bad");
+        ltState.tickets = s.tickets.filter(x => x && /^[0-9]{6}$/.test(x.num) && x.draw);
+        ltState.results = s.results || {};
+        ltState.notified = s.notified || {};
+        ltSave(); ltCurrentDraw = null; ltRender();
+        ltShowMsg("ltMsgMore", ltT("imported"), "ok");
+      }catch(err){ ltShowMsg("ltMsgMore", ltT("importFail"), "err"); }
+    });
+    e.target.value = "";
+  });
+  ltRender();
+  ltAutoCheck();
+})();
+})();
+</script>
+
 </body>
 </html>
