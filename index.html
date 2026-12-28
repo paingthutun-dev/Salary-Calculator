@@ -636,28 +636,97 @@ body.dark .lt-ticket.winner{background:var(--m3-success-container);}
 body.dark .ns-settingspanel,body.dark .cal-edit,body.dark .sp-notes{background:var(--m3-surface-container);}
 body.dark .read-today{background:var(--m3-primary-container);}
 
-/* Bottom navigation (Material 3 navigation bar) */
+/* Bottom navigation (glass floating bar, raised 3D glossy orb + notch, reel style) */
+@property --bn-x{syntax:'<length>'; inherits:true; initial-value:40px;}
 #mainView .topbar .actions{display:none;}
-.wrap{padding-bottom:104px;}
+.wrap{padding-bottom:124px;}
 #bottomNav{
-  position:fixed; left:0; right:0; bottom:0; z-index:200;
-  display:flex; overflow-x:auto; scrollbar-width:none;
-  background:var(--m3-surface-container); border-top:none;
-  box-shadow:0 -2px 12px rgba(103,80,164,.10);
-  padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+  position:fixed; left:12px; right:12px;
+  bottom:calc(10px + env(safe-area-inset-bottom)); z-index:200;
+  display:flex; overflow-x:auto; overflow-y:hidden; scrollbar-width:none;
+  background:transparent; padding:27px 6px 6px;
+  transition:--bn-x .35s cubic-bezier(.32,.72,.24,1);
 }
 #bottomNav::-webkit-scrollbar{display:none;}
+#bnBarShadow,#bnBarBg{
+  position:absolute; left:6px; top:27px; bottom:0; width:600px;
+  border-radius:999px; pointer-events:none;
+  -webkit-mask-image:radial-gradient(circle 34px at var(--bn-x) 0, transparent 33px, #000 34.5px);
+  mask-image:radial-gradient(circle 34px at var(--bn-x) 0, transparent 33px, #000 34.5px);
+}
+#bnBarShadow{
+  background:rgba(103,80,164,.24); filter:blur(14px); transform:translateY(9px);
+}
+#bnBarBg{
+  background:rgba(255,255,255,.34);
+  -webkit-backdrop-filter:blur(20px) saturate(170%);
+  backdrop-filter:blur(20px) saturate(170%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.65), inset 0 1px 0 rgba(255,255,255,.8);
+}
+#bnIndicator{
+  position:absolute; top:0; left:0; width:54px; height:54px; z-index:1;
+  border-radius:50%; pointer-events:none;
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255,255,255,.95) 0%, rgba(255,255,255,.5) 13%, rgba(255,255,255,0) 36%),
+    radial-gradient(circle at 50% 118%, rgba(220,205,255,.35) 0%, rgba(220,205,255,0) 55%),
+    radial-gradient(circle at 35% 30%, #c9b3f5 0%, #9a7fe0 36%, #6750a4 70%, #3d2870 100%);
+  border:2px solid rgba(255,255,255,.92);
+  box-shadow:
+    0 14px 26px rgba(79,55,139,.5),
+    0 4px 9px rgba(79,55,139,.38),
+    inset 0 2px 3px rgba(255,255,255,.85),
+    inset 0 -9px 15px rgba(36,18,78,.6),
+    inset 4px 0 9px rgba(255,255,255,.16),
+    inset -5px 0 11px rgba(36,18,78,.28);
+  transform:translateX(13px);
+  transition:transform .35s cubic-bezier(.32,.72,.24,1);
+}
+#bnIndicator::before{
+  content:""; position:absolute; left:9px; top:6px; width:19px; height:12px;
+  border-radius:50%; transform:rotate(-28deg);
+  background:radial-gradient(ellipse at center, rgba(255,255,255,.95) 0%, rgba(255,255,255,.45) 55%, rgba(255,255,255,0) 100%);
+}
+#bnIndicator::after{
+  content:""; position:absolute; left:11px; right:11px; bottom:3px; height:13px;
+  border-radius:50%;
+  background:radial-gradient(ellipse at center, rgba(226,212,255,.5) 0%, rgba(226,212,255,0) 100%);
+}
 #bottomNav button{
+  position:relative; z-index:2;
   flex:1 0 68px; background:none; border:none; cursor:pointer;
   display:flex; flex-direction:column; align-items:center; gap:2px;
-  padding:6px 2px; border-radius:8px; color:var(--muted);
-  font-size:12px; line-height:1.4; font-family:inherit; transition:color .2s;
+  padding:6px 2px; border-radius:999px; color:var(--muted);
+  font-size:12px; line-height:1.4; font-family:inherit; transition:color .25s;
 }
-#bottomNav button .bn-ico{font-size:20px; line-height:1.2;}
+#bottomNav button .bn-ico{font-size:20px; line-height:1.2; transition:transform .35s cubic-bezier(.32,.72,.24,1);}
 #bottomNav button:hover{color:var(--m3-primary);}
-#bottomNav button.active{color:var(--m3-on-primary-container); font-weight:600; background:var(--m3-primary-container); border-radius:999px;}
-body.dark #bottomNav{background:var(--m3-surface-container); box-shadow:none;}
-body.dark #bottomNav button.active{color:var(--m3-on-primary-container);}
+#bottomNav button.active{color:var(--m3-primary); font-weight:600;}
+#bottomNav button.active .bn-ico{transform:translateY(-18px) scale(1.08);}
+body.dark #bnBarBg{
+  background:rgba(29,27,32,.45);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14), inset 0 1px 0 rgba(255,255,255,.12);
+}
+body.dark #bnBarShadow{background:rgba(0,0,0,.55);}
+body.dark #bnIndicator{
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255,255,255,.9) 0%, rgba(255,255,255,.42) 13%, rgba(255,255,255,0) 36%),
+    radial-gradient(circle at 50% 118%, rgba(200,180,255,.3) 0%, rgba(200,180,255,0) 55%),
+    radial-gradient(circle at 35% 30%, #b39ae8 0%, #7b5fc0 38%, #4f378b 72%, #2c1c52 100%);
+  border-color:rgba(234,221,255,.88);
+  box-shadow:
+    0 14px 26px rgba(0,0,0,.6),
+    0 4px 9px rgba(0,0,0,.5),
+    inset 0 2px 3px rgba(255,255,255,.7),
+    inset 0 -9px 15px rgba(16,6,40,.7),
+    inset 4px 0 9px rgba(255,255,255,.13),
+    inset -5px 0 11px rgba(16,6,40,.35);
+}
+body.dark #bottomNav button.active{color:#eaddff;}
+@media (prefers-reduced-motion: reduce){
+  #bottomNav{transition:none;}
+  #bnIndicator{transition:none;}
+  #bottomNav button, #bottomNav button .bn-ico{transition:none;}
+}
 @media print{ #bottomNav{display:none;} }
 
 </style>
@@ -4163,6 +4232,9 @@ async function ltAutoCheck(){
 </script>
 
 <nav id="bottomNav" aria-label="Main">
+  <span id="bnBarShadow" aria-hidden="true"></span>
+  <span id="bnBarBg" aria-hidden="true"></span>
+  <span id="bnIndicator" aria-hidden="true"></span>
   <button type="button" data-bn="home" onclick="showMain()"><span class="bn-ico">🏠</span><span class="bn-lbl"></span></button>
   <button type="button" data-bn="slip" onclick="showSlip()"><span class="bn-ico">🧾</span><span class="bn-lbl"></span></button>
   <button type="button" data-bn="exchange" onclick="showExchange()"><span class="bn-ico">💱</span><span class="bn-lbl"></span></button>
@@ -4200,11 +4272,32 @@ async function ltAutoCheck(){
     document.querySelectorAll('#bottomNav button').forEach(function(b){
       var on = b.dataset.bn === active;
       b.classList.toggle('active', on);
-      if(on) b.scrollIntoView({block:'nearest', inline:'center', behavior:'smooth'});
+      if(on){
+        bnMoveIndicator(b);
+        b.scrollIntoView({block:'nearest', inline:'center', behavior:'smooth'});
+      }
     });
   }
+  function bnMoveIndicator(btn){
+    var ind = document.getElementById('bnIndicator');
+    var nav = document.getElementById('bottomNav');
+    if(!ind || !btn || !nav) return;
+    var cx = btn.offsetLeft + btn.offsetWidth / 2;
+    ind.style.transform = 'translateX(' + (cx - 27) + 'px)';
+    nav.style.setProperty('--bn-x', (cx - 6) + 'px');
+    var w = (nav.scrollWidth - 12) + 'px';
+    var bg = document.getElementById('bnBarBg');
+    var sh = document.getElementById('bnBarShadow');
+    if(bg) bg.style.width = w;
+    if(sh) sh.style.width = w;
+  }
+  window.addEventListener('resize', function(){
+    bnMoveIndicator(document.querySelector('#bottomNav button.active'));
+  });
   document.addEventListener('click', function(){ setTimeout(bnSync, 0); });
   bnRender();
+  setTimeout(bnSync, 60);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ bnSync(); });
 })();
 </script>
 </body>
