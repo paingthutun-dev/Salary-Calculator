@@ -3635,7 +3635,30 @@ function ltParseDraw(draw, fallback){
   }
   return {date: draw.date || fallback, data, source:"GLO official API", pdf: draw.pdf_url || null};
 }
+/* The GLO API sends no CORS header, so browsers block direct calls.
+   Primary source is same-origin lottery.json (refreshed by a scheduled
+   GitHub Action on draw days); direct GLO is only a fallback. */
+let ltLotteryJsonPromise = null;
+function ltFetchLotteryJson(){
+  if(!ltLotteryJsonPromise){
+    ltLotteryJsonPromise = fetch("lottery.json", {cache:"no-store"})
+      .then(res => { if(!res.ok) throw new Error("lottery.json " + res.status); return res.json(); })
+      .catch(e => { ltLotteryJsonPromise = null; throw e; });
+  }
+  return ltLotteryJsonPromise;
+}
+function ltFromLotteryJson(entry, fallback){
+  if(!entry || !entry.data) return null;
+  const data = {};
+  for(const p of LT_PRIZES) data[p.key] = (entry.data[p.key] || []).map(String).sort();
+  return {date: entry.date || fallback, data, source: entry.source || "GLO official", pdf: entry.pdf || null};
+}
 async function ltFetchResult(dateStr){
+  try{
+    const file = await ltFetchLotteryJson();
+    const hit = file && file.draws && ltFromLotteryJson(file.draws[dateStr], dateStr);
+    if(hit) return hit;
+  }catch(e){ /* fall through to direct GLO */ }
   const p = dateStr.split("-");
   const res = await fetch("https://www.glo.or.th/api/checking/getLotteryResult", {
     method:"POST", headers:{"Content-Type":"application/json"},
@@ -3648,6 +3671,13 @@ async function ltFetchResult(dateStr){
   return ltParseDraw(draw, dateStr);
 }
 async function ltFetchLatestApi(){
+  try{
+    const file = await ltFetchLotteryJson();
+    const entry = file && file.draws && (file.draws[file.latest] ||
+      file.draws[Object.keys(file.draws).sort().pop()]);
+    const hit = ltFromLotteryJson(entry, null);
+    if(hit) return hit;
+  }catch(e){ /* fall through to direct GLO */ }
   const res = await fetch("https://www.glo.or.th/api/lottery/getLatestLottery", {method:"POST"});
   if(!res.ok) throw new Error("GLO API " + res.status);
   const json = await res.json();

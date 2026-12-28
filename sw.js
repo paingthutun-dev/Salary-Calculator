@@ -2,7 +2,7 @@
    Navigation (index.html) is network-first so updates appear immediately
    when online, with the cached copy as the offline fallback.
    Static assets are cache-first. Bump CACHE when an asset changes. */
-const CACHE = 'salary-calc-v4';
+const CACHE = 'salary-calc-v5';
 const ASSETS = ['index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'version.json'];
 
 self.addEventListener('install', (event) => {
@@ -24,10 +24,10 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // version.json and rates.json are network-first: the splash update check
-  // and the centrally set exchange rate must see the freshest file, with
+  // version.json, rates.json and lottery.json are network-first: the splash
+  // update check, exchange rate and lottery results must see the freshest file, with
   // the cached copy only as an offline fallback.
-  if (url.pathname.endsWith('version.json') || url.pathname.endsWith('rates.json')) {
+  if (url.pathname.endsWith('version.json') || url.pathname.endsWith('rates.json') || url.pathname.endsWith('lottery.json')) {
     event.respondWith(
       fetch(event.request)
         .then((response) => {
